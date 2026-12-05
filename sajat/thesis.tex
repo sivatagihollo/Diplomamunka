@@ -1,0 +1,189 @@
+%--------------------------------------------------------------------------------------
+% Dokumentum formátuma [Document format]
+%--------------------------------------------------------------------------------------
+
+%TODO Válaszd ki, hogy egyoldalas vagy kétoldalas legyen! [Choose format]
+\documentclass[12pt,a4paper,oneside]{report}             % Egyoldalas [Single-side]
+%\documentclass[12pt,a4paper,twoside,openright]{report}  % Kétoldalas [Duplex]  NYOMTATÁSHOZ!!!
+
+
+%--------------------------------------------------------------------------------------
+% Csomagok inicializálása [Initializing packages]
+%--------------------------------------------------------------------------------------
+\input{include/packages}
+
+
+%--------------------------------------------------------------------------------------
+% Dokumentum nyelve [Language]
+%--------------------------------------------------------------------------------------
+
+%TODO Válaszd ki a nyelvet! [Select language]
+\input{include/language-setup-hu} % Beállítások magyar nyelvű dolgozathoz
+%\input{include/language-setup-en}    % Settings for English document
+
+% Megjegyzés: 
+%         Ez a beállítás az automatikusan létrehozott címek, hivatkozások
+%         nyelvét adja meg, valamint a nyelvre jellemző behúzási távolságot
+%         használja a bekezdések elején.
+%
+% Note: 
+%         This setting controls the language of generated titles and citations,
+%         moreover the paragraph indentation.
+
+
+%--------------------------------------------------------------------------------------
+% Preambulum (LaTeX beállítások, makrók) [Preamble (LaTeX settings)]
+%--------------------------------------------------------------------------------------
+\input{include/preamble}
+
+
+%--------------------------------------------------------------------------------------
+% Munkatípus [Thesis type]
+%--------------------------------------------------------------------------------------
+
+%TODO Válaszd ki a munkatípust [Select thesis type]
+%\selectbsc    % Szakdolgozat [Bachelor's]
+\selectmsc   % Diplomaterv [Master's]
+%\tdk
+
+%--------------------------------------------------------------------------------------
+% Változók beállítása [Setting variables]
+%--------------------------------------------------------------------------------------
+
+%TODO Állítsd be az alábbi változókat [Set these variables]
+
+% Szerző [Author]
+\def\authorFamilyName{Kovács}
+\def\authorGivenName{Botond Bendegúz}
+\def\neptun{DTQD3R}
+
+% Konzulens 1 [Consulent 1]
+\def\consulentATitle{}
+\def\consulentAFamilyName{Olosz}
+\def\consulentAGivenName{Balázs}
+\def\consulentARank{okl. villamosmérnök}
+
+% Konzulens 2 [Consulent 2], ha nincs hagyd üresen
+\def\consulentBTitle{}
+\def\consulentBFamilyName{}
+\def\consulentBGivenName{}
+\def\consulentBRank{}
+
+% Konzulens 3 [Consulent 3], ha nincs hagyd üresen 
+\def\consulentCTitle{}
+\def\consulentCFamilyName{}
+\def\consulentCGivenName{}
+\def\consulentCRank{}
+
+% Témavezető
+\def\supervisorTitle{}
+\def\supervisorFamilyName{Lukács}
+\def\supervisorGivenName{Kristóf}
+\def\supervisorRank{egyetemi tanársegéd}
+
+% Dolgozat címe [Thesis title]
+\def\thesisTitle{Aktív fékpad elektronika fejlesztése energiahatékonysági versenyautók teszteléséhez}
+
+% Kulcsszavak (a PDF-be) [Keywords (to PDF)]
+\def\keywords{HiL, PCB design, Circuit design, Mechanical Modelling, Vehicle dynamics, Measurement, Embeded systems, Micorcontroller programming}
+
+% Tanszék [Department]
+%TODO Válassz az alábbiak közül
+% \bmeatt    \bmeara  \bmeenergia  \bmeepget  \bmegtharom 
+% \bmemanuf  \bmehds  \bmemogi     \bmemm     \bmept
+\def\department{\bmeenergia}
+
+%TODO Cseréld le a figures/tanszek_logo.pdf képet a tanszéked logójára!
+%     [Replace figures/tanszek_logo.pdf with the logo of your department]
+
+% Elzártan kezelendő dolgozat [Restricted access]
+%TODO Töltsd ki a korlátozás lejártának dátumát! 
+%     [Fill in the end date of the restriction]
+\def\endOfRestrictedAccess{2029. év szeptember hónap 2. nap}
+
+
+% Változók beállítása a PDF fájlhoz [Apply variables for the PDF file]
+\applyvariables
+
+
+%--------------------------------------------------------------------------------------
+% Dokumentum törzse [Document body]
+%--------------------------------------------------------------------------------------
+
+\begin{document}
+
+\pagenumbering{gobble}
+\selectthesislanguage
+
+% Címoldal [Titlepage]
+\include{include/titlepage-thesis}  % Szakdolgozat/Diplomaterv címlap [Thesis]
+
+
+% Copytightoldal [Copyright page]
+%TODO Válaszd ki a megfelelőt! [Choose one]
+\include{include/copyrightpage}             % Nyílt kezelésű [Open access]
+%\include{include/copyrightpage-restricted}   % Elzárt kezelésű [Restricted access]
+
+
+% Feladatkiírás [Project page]
+%TODO A nyomtatott verzóban ne szerepeljen! [Remove before printing]
+%\include{chapters/project}
+\includepdf[pages=-]{EGR_DM_kiiras.pdf}
+
+% Nyilatkozatok [Declarations]
+\include{include/declaration}
+%\includepdf[pages=1]{beadhatosagi_alairt.pdf}
+
+\selectthesislanguage
+% Tartalomjegyzék [Table of Contents]
+\setcounter{tocdepth}{3}  % Tartalomjegyzék mélysége [ToC depth]
+\tableofcontents\vfill
+
+
+% Ábrák és táblázatok jegyzéke [List of Figures, Tables]
+%TODO Kommenteld ki, ha használni szeretnéd. [Uncomment to use]
+\listoffigures\addcontentsline{toc}{chapter}{\listfigurename}   % Ábrák jegyzéke - opcionális
+\listoftables\addcontentsline{toc}{chapter}{\listtablename}     % Táblázatok jegyzéke - opcionális
+
+
+% Előszó [Preface]
+\include{chapters/eloszo}
+
+
+% Jelölések jegyzéke [Table of Symbols]
+\include{chapters/jelolesjegyzek}
+
+
+% Főszöveg [The main part of the thesis]
+\cleardoublepage
+\pagenumbering{arabic}
+%TODO Importáld a saját fejezeteidet [Import your own content]
+\include{chapters/bevezetes}              %Bevezetés
+\include{chapters/irodalomkutatas}        %2. fejezet
+\include{chapters/virtualis_kornyezet}    %3. fejezet
+\include{chapters/feature_detection}      %4. fejezet
+\include{chapters/feature_matching}       %5. fejezet
+\include{chapters/pose_estimation}        %6. fejezet
+\include{chapters/ertekeles}              %Összefoglalás
+
+
+% Bibliográfia [Bibliography]
+\addcontentsline{toc}{chapter}{\bibname}
+{
+    \footnotesize  % Kisebb betűméret [Smaller font size]
+    \bibliography{bib/mybib}
+}
+
+
+% Idegen nyelvű (angol) összefoglaló [Foreign language summary]
+\include{chapters/angol_osszefoglalo}
+
+
+% Függelék és mellékletek [Appendices]
+%\excludeFromLocAndLot % A következő ábrákat és a táblázatokat hagyja ki a jegyzékből
+                      % [Exclude following figures and tables from List Of Figures/Tables]
+
+%\include{chapters/fuggelekek}        % Függelék - opcionális  Nekem nincs rá szükségem most
+\include{chapters/mellekletek}        % Mellékletek
+
+\end{document}

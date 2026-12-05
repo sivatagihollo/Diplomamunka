@@ -1,0 +1,435 @@
+%----------------------------------------------------------------------------
+\appendix
+%----------------------------------------------------------------------------
+\chapter*{\melleklet}\addcontentsline{toc}{chapter}{\melleklet}
+%----------------------------------------------------------------------------
+\setcounter{chapter}{\annexletter} % M betű
+\setcounter{section}{0}
+%\setcounter{equation}{0}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{lstlisting}{section}
+%\numberwithin{tabular}{section}
+
+%----------------------------------------------------------------------------
+\section{A méréshez kapcsolódó táblázatok, képek}
+%----------------------------------------------------------------------------
+
+\begin{table}[!h]
+  \centering
+  \begin{tabular}{|l|c|c|}
+      \hline
+      \rowcolor{lightgray}
+      Eszköz&Mérési tartomány&Felbontás\\
+      \hline
+      RYODEL HM7459 szálkereszt-lézer&-&-\\
+      \hline
+      Egyenes vonalzó&0 - 300  [mm]&1 [mm]\\
+      \hline
+      Derékszögű vonalzó&0 - 145  [mm]&1 [mm]\\
+      \hline
+      Mérőszalag&0 - 3000 [mm]&1 [mm]\\
+      \hline
+  \end{tabular}
+  \caption{Felhasznált mérőeszközök}
+  \label{tab:meroeszkozok}
+\end{table}
+
+\begin{table}[!ht]
+  \centering 
+  \begin{tabular}[t]{lr}
+      \begin{minipage}[t]{.4\linewidth}
+          \begin{tabular}[t]{|c|c|c|}
+              \hline
+              \cellcolor{lightgray}a1 [mm]&\cellcolor{lightgray}$x_{rel}$ [mm]&\cellcolor{lightgray}\vtop{\hbox{\strut $x$ [mm]}\hbox{\strut ($x_{rel}-$b)}} \\
+              \hline
+              14&-10&-60\\
+              \hline
+              14&-50&-100\\
+              \hline
+              14&-60&-110\\
+              \hline
+              14&-70&-120\\
+              \hline
+              14&-80&-130\\
+              \hline
+              13&-90&-140\\
+              \hline
+              13&-100&-150\\
+              \hline
+              13&-140&-190\\
+              \hline
+          \end{tabular}
+      \end{minipage}&%
+      \multirow{2}{*}{%
+          \begin{minipage}[t]{.25\linewidth}
+              \begin{tabular}[t]{|c|c|}
+                  \hline
+                  \cellcolor{lightgray}a2 [mm]&\cellcolor{lightgray}$y$ [mm]\\
+                  \hline
+                  47&20\\
+                  \hline
+                  47&30\\
+                  \hline
+                  46&40\\
+                  \hline
+                  46&50\\
+                  \hline
+                  46&60\\
+                  \hline
+                  46&70\\
+                  \hline
+                  46&80\\
+                  \hline
+                  46&90\\
+                  \hline
+                  46&100\\
+                  \hline
+                  46&110\\
+                  \hline
+                  46&120\\
+                  \hline
+                  46&130\\
+                  \hline
+                  46&140\\
+                  \hline
+              \end{tabular}
+          \end{minipage}}\\%
+      \begin{minipage}[t]{.4\linewidth}
+          \begin{tabular}[t]{|>{\centering\arraybackslash}p{2.75cm}|>{\centering\arraybackslash}p{2.75cm}|}
+              \hline
+              \multicolumn{2}{|c|}{\cellcolor{lightgray}A többi mért paraméter [mm]}\\
+              \hline
+              b&50\\
+              \hline
+              d&215\\
+              \hline
+              c1&972\\
+              \hline
+              c2&2020\\
+              \hline
+          \end{tabular}
+      \end{minipage} & \\
+  \end{tabular}  
+  \captionsetup{justification=centering}
+  \caption[Getout elhelyezkedése a lézerrel felvett koordináta-rendszerben]{Getout elhelyezkedése a lézerrel felvett koordináta-rendszerben (jelölések: \ref{fig:meres}. ábra) }
+  \label{tab:getout_meres}
+\end{table}
+
+\begin{table}[!ht]
+  \centering 
+  \begin{tabular}[t]{c|c|c|c|}
+      \cline{2-4}
+      &\cellcolor{lightgray}v\textsubscript{X\textsubscript{g}}&\cellcolor{lightgray}v\textsubscript{X\textsubscript{g}}+$\Delta$&\cellcolor{lightgray}v\textsubscript{X\textsubscript{g}}-$\Delta$\\
+      \hline
+      \multicolumn{1}{|c|}{x [mm]}&0,9999176&0,9999454&0,9998354\\
+      \hline
+      \multicolumn{1}{|c|}{y [mm]}&-0,0128382&-0,0104517&-0,0181422\\
+      \hline
+      \multicolumn{1}{|c|}{$\gamma$\footnote{A vektor X tengelytől vett szöge} [°]}&-0,7356&-0,5988&-1,0395\\
+      \hline
+      \multicolumn{1}{|c|}{x\textsubscript{c1} [mm]}&-169,35&-171,80&-163,89\\
+      \hline
+      \multicolumn{1}{|c|}{x\textsubscript{c2} [mm]}&-155,89&-160,85&-144,87\\
+      \hline
+  \end{tabular}
+  \captionsetup{justification=centering}
+  \caption[A getout koordináta-rendszer X tengelyének egységvektorai]{A getout koordináta-rendszer X tengelyének egységvektorai }
+  \label{tab:getout_meres2}
+\end{table}
+
+\begin{table}[!ht]
+  \centering 
+  \begin{tabular}[t]{|c|c|c|c|}
+      \hline
+      \rowcolor{lightgray}
+      \multicolumn{2}{|c|}{c1}&\multicolumn{2}{|c|}{c2}\\
+      \hline
+      \rowcolor{lightgray}
+      $x$ [mm]&$x_g$ [mm]&$x$ [mm]&$x_g$ [mm]\\
+      \hline
+      -   & -    &-155& 0,89 \\\hline
+      -   & -    &-153& 2,89 \\\hline
+      -173& -3,65&-155& 0,89 \\\hline
+      -177& -7,65&-160&-4,11 \\\hline
+      -166&  3,35&-137&18,89 \\\hline
+      -173& -3,65&-153& 2,89 \\\hline
+      -176& -6,65&-157&-1,11 \\\hline
+      -175& -5,65&-155& 0,89 \\\hline
+      -175& -5,65&-154& 1,89 \\\hline
+      -175& -5,65&-152& 3,89 \\\hline
+      -165&  4,35&-132&23,89 \\\hline
+      -162&  7,35&-127&28,89 \\\hline
+      -172& -2,65&-147& 8,89 \\\hline
+      -169&  0,35&-141&14,89 \\\hline
+      -174& -4,65&-153& 2,89 \\\hline
+      -175& -5,65&-153& 2,89 \\\hline
+      -176& -6,65&-155& 0,89 \\\hline
+      -163&  6,35&-125&30,89 \\\hline
+      -183&-13,65&-172&-16,11\\\hline
+      -185&-15,65&-177&-21,11\\\hline
+      -174& -4,65&-146& 9,89 \\\hline
+      -186&-16,65&-174&-18,11\\\hline
+      -169&  0,35&-136&19,89 \\\hline
+      -167&  2,35&-130&25,89 \\\hline
+      -167&  2,35&-132&23,89 \\\hline
+      \hline
+      \multicolumn{1}{|r|}{\cellcolor{lightgray}      átlag:}&-3,56&\multicolumn{1}{|r|}{\cellcolor{lightgray}      átlag:}& 6,65\\\hline
+      \multicolumn{1}{|r|}{\cellcolor{lightgray}     szórás:}& 6,27&\multicolumn{1}{|r|}{\cellcolor{lightgray}     szórás:}&13,79\\\hline
+      \multicolumn{1}{|r|}{\cellcolor{lightgray}$\Delta$max:}& 24  &\multicolumn{1}{|r|}{\cellcolor{lightgray}$\Delta$max:}&  52 \\\hline
+  \end{tabular}
+  \captionsetup{justification=centering}
+  \caption[A rover pályájának mért adatai]{A rover pályájának mért adatai (jelölések: \ref{fig:meres_kepek1}. ábra)}
+  \label{tab:rover_meres}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}{0.28\textwidth}
+    \frame{\includegraphics[width=\textwidth, keepaspectratio]{figures/blank.png}}
+  \end{subfigure}
+  \begin{subfigure}{0.29\textwidth}
+    \frame{\includegraphics[width=\textwidth, keepaspectratio]{figures/blank.png}}
+  \end{subfigure}
+  \begin{subfigure}{0.325\textwidth}
+    \frame{\includegraphics[width=\textwidth, keepaspectratio]{figures/blank.png}}
+  \end{subfigure}
+  \captionsetup{justification=centering}
+  \caption[\quad A mérés képei]{A mérés képei\\\scriptsize A szálkereszt-lézer c2 távolságba beállítva (balra), 
+  a leszorító görgő rugója bal oldalt beakasztva (középen), a1 és a2 értékek feljelölve a getout előtt (jobbra)}
+  \label{fig:meres_kepek1}
+\end{figure}
+
+%----------------------------------------------------------------------------
+\clearpage
+\section{A képek és mélység adatok készítését, és küldését végző program} \label{sec:Camera-tcp-cs}
+%----------------------------------------------------------------------------
+
+\begin{lstlisting}[language={[Sharp]C}, caption={Camera\_TCP.cs}]
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Collections;
+using UnityEngine;
+using System.Threading;
+using System;
+using System.Globalization;
+using Unity.VisualScripting;
+using Cysharp.Threading.Tasks;
+
+public class MyListener : MonoBehaviour
+{
+    [SerializeField] GameObject depthCameraObject;
+    Thread thread;
+    public int connectionPort = 25001;
+    TcpListener server;
+    TcpClient client;
+    bool running;
+    byte[] searchImageSerialized;
+    byte[] searchDepthSerialized;
+    static Mutex mux = new Mutex();
+    Camera searchCamera;
+    Camera depthCamera;
+    Vector3 position;
+    Quaternion rotation;
+    bool imgRequest, updated;
+
+    void Start(){
+        position = Vector3.zero;
+        rotation = Quaternion.identity;
+        //Get camera object
+        searchCamera = this.GetComponent<Camera>();
+        depthCamera = depthCameraObject.GetComponent<Camera>();
+        depthCamera.depthTextureMode = DepthTextureMode.Depth;
+        // Receive on a separate thread so Unity doesn't freeze waiting for data
+        ThreadStart ts = new ThreadStart(GetData);
+        thread = new Thread(ts);
+        thread.Start();
+        imgRequest = false;
+        updated = false;
+    }
+
+    private void Update(){
+        if (imgRequest)
+        {
+            transform.position = position;
+            transform.localRotation = rotation;
+            if (updated){
+                TakeScreenShot();
+                imgRequest = false;
+                updated = false;
+            }
+            else{
+                updated = true;
+            }
+        }  
+    }
+
+    void GetData(){
+        // Create the server
+        server = new TcpListener(IPAddress.Parse("127.0.0.1"), connectionPort);
+        server.Start();
+        // Create a client to get the data stream
+        client = server.AcceptTcpClient();
+        // Start listening
+        running = true;
+        while (running)
+        {
+            Connection();
+        }
+        server.Stop();
+    }
+
+    void Connection(){
+        // Read data from the network stream
+        NetworkStream nwStream = client.GetStream();
+        byte[] buffer = new byte[client.ReceiveBufferSize];
+        int bytesRead = nwStream.Read(buffer, 0, client.ReceiveBufferSize);
+
+        // Decode the bytes into a string
+        string dataReceived = Encoding.UTF8.GetString(buffer, 0, bytesRead);
+
+        // Make sure we're not getting an empty string
+        //dataReceived.Trim();
+        if (dataReceived != null && dataReceived != ""){
+            (position,rotation) = ParseData(dataReceived);
+
+            imgRequest = true;
+            while (imgRequest) { UniTask.Delay(10); }
+            
+            string header  = "" + searchImageSerialized.Length.ToString() 
+                        + "," 
+                        + searchDepthSerialized.Length.ToString() 
+                        + "\0";
+            byte[] bHeader = Encoding.UTF8.GetBytes(header);
+            nwStream.Write(bHeader, 0, bHeader.Length);
+            nwStream.Write(searchImageSerialized, 0, searchImageSerialized.Length);
+            nwStream.Write(searchDepthSerialized, 0, searchDepthSerialized.Length);
+            nwStream.Flush();
+            //mux.ReleaseMutex();
+        }
+    }
+
+    public static (Vector3,Quaternion) ParseData(string dataString){
+        Debug.Log(dataString);
+        // Remove brackets
+        if (dataString.StartsWith("[") && dataString.EndsWith("]")){
+            dataString = dataString.Substring(1, dataString.Length - 3);
+        }
+
+        string[] stringArray = dataString.Split(',');
+
+        //These are the search position identifiers
+        CultureInfo ci = (CultureInfo)CultureInfo.CurrentCulture.Clone();
+        ci.NumberFormat.CurrencyDecimalSeparator = ".";
+        float x = float.Parse(stringArray[0], NumberStyles.Any, ci);
+        float y = float.Parse(stringArray[1], NumberStyles.Any, ci);
+        //rotation of y axis around z
+        float fi = -float.Parse(stringArray[2], NumberStyles.Any, ci);
+        float r = float.Parse(stringArray[3], NumberStyles.Any, ci);
+
+        float pos_x = -x - r * (float)Math.Sin(fi);
+        float pos_y = -y - r * (float)Math.Cos(fi);
+        // Store as a Vector3
+        Vector3 result_pos = new Vector3( //x,z,y
+            pos_x,
+            0.29f,
+            pos_y);
+
+        Quaternion result_rot = Quaternion.Euler(0, (float)(fi/Math.PI*180), 0);
+
+        return (result_pos, result_rot);
+    }
+
+    public void TakeScreenShot(){
+        RenderTexture currentRT = RenderTexture.active;
+        RenderTexture.active = searchCamera.targetTexture;
+        searchCamera.Render();
+        Texture2D searchImage = new Texture2D(searchCamera.targetTexture.width, 
+                                    searchCamera.targetTexture.height, 
+                                    TextureFormat.RGB24, 
+                                    false);
+        searchImage.ReadPixels(new Rect(0, 0, 
+                                    searchCamera.targetTexture.width,
+                                    searchCamera.targetTexture.height), 
+                                    0, 0);
+        searchImage.Apply();
+        
+        depthCamera.Render();
+        Texture2D searchDepth = new Texture2D(depthCamera.targetTexture.width, 
+                                    depthCamera.targetTexture.height, 
+                                    TextureFormat.RGB24, 
+                                    false);
+        searchDepth.ReadPixels(new Rect(0, 0, 
+                                        depthCamera.targetTexture.width, 
+                                        depthCamera.targetTexture.height),
+                                        0, 0);
+        searchDepth.Apply();
+        RenderTexture.active = currentRT;
+
+        // Encode texture into PNG
+        searchImageSerialized = searchImage.EncodeToPNG();
+        searchDepthSerialized = searchDepth.EncodeToPNG();
+    }
+}
+\end{lstlisting}
+
+%----------------------------------------------------------------------------
+\clearpage
+\section{Detector() osztály a feature-pontok kereséséhez} \label{sec:DetectFeatures.py}
+%----------------------------------------------------------------------------
+
+\begin{lstlisting}[language={Python}, caption={DetectFeatures.py}]
+import cv2 as cv
+import numpy as np
+
+class Detector():
+  def __init__(this, nfeatures = 300, scaleFactor = 1.2, nlevels = 8, fastThreshold = 20, detector_mask = None):
+    this.__nfeatures     = nfeatures    
+    this.__scaleFactor   = scaleFactor  
+    this.__nlevels       = nlevels      
+    this.__fastThreshold = fastThreshold
+    this.__orb = cv.ORB_create(nfeatures, scaleFactor, nlevels, fastThreshold) (*\label{line:ORB_create}*)
+    this.__detector_mask = detector_mask
+
+  def __str__(this):
+    return "Detector object:\n\tMax number of feature points: " 
+              + str(this.__nfeatures) 
+              + "\n\tPyramid representation scale factor: " 
+              + str(this.__scaleFactor) + "\n\tPyramid levels: " 
+              + str(this.__nlevels) 
+              + "\n\tFast threshold value: " 
+              + str(this.__fastThreshold)
+  
+  def configORB(this, nfeatures = None, scaleFactor = None, nlevels = None, fastThreshold = None):
+    if(nfeatures != None):
+      this.__nfeatures = nfeatures
+    if(scaleFactor != None):
+      this.__scaleFactor = scaleFactor
+    if(nlevels != None):
+      this.__nlevels = nlevels
+    if(fastThreshold != None):
+      this.__fastThreshold = fastThreshold
+    this.__orb = cv.ORB_create(this.__nfeatures, this.__scaleFactor, this.__nlevels, this.__fastThreshold)
+
+  def loadMask(this, detector_mask):
+    this.__detector_mask = detector_mask
+
+  def extractKeypoints(this,image):
+    keypoints, descriptors = this.__orb.detectAndCompute(image,this.__detector_mask) (*\label{line:ORB_detect}*)
+    return keypoints, descriptors
+
+if __name__ == "__main__":
+  myDetector = Detector()
+  print("Testing __str__: ")
+  print(myDetector)
+
+  img = cv.imread("./Programkod/testimage_mid.jpg")
+  kp,des = myDetector.extractKeypoints(img)
+  rich_img=np.zeros((img.shape[0],img.shape[1],3),dtype=np.uint8)
+  cv.drawKeypoints(img,kp,rich_img,flags=cv.DRAW_MATCHES_FLAGS_DEFAULT)
+  cv.imshow("rich",rich_img)
+  cv.imshow("original",img)
+  cv.waitKey()
+  print("hello MOGI")
+\end{lstlisting}
