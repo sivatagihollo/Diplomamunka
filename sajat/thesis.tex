@@ -78,7 +78,7 @@
 % Témavezető
 \def\supervisorTitle{}
 \def\supervisorFamilyName{Lukács}
-\def\supervisorGivenName{Kristóf}
+\def\supervisorGivenName{Kristóf László}
 \def\supervisorRank{egyetemi tanársegéd}
 
 % Dolgozat címe [Thesis title]
@@ -158,13 +158,12 @@
 \cleardoublepage
 \pagenumbering{arabic}
 %TODO Importáld a saját fejezeteidet [Import your own content]
-\include{chapters/bevezetes}              %Bevezetés
-\include{chapters/irodalomkutatas}        %2. fejezet
-\include{chapters/virtualis_kornyezet}    %3. fejezet
-\include{chapters/feature_detection}      %4. fejezet
-\include{chapters/feature_matching}       %5. fejezet
-\include{chapters/pose_estimation}        %6. fejezet
-\include{chapters/ertekeles}              %Összefoglalás
+\include{chapters/bevezetes}            %Bevezetés
+\include{chapters/irodalomkutatas}      %2. fejezet
+\include{chapters/hardver}              %3. fejezet
+\include{chapters/szoftver}             %4. fejezet
+\include{chapters/egyebek}              %5. fejezet
+\include{chapters/ertekeles}            %Összefoglalás
 
 
 % Bibliográfia [Bibliography]
@@ -183,7 +182,7 @@
 %\excludeFromLocAndLot % A következő ábrákat és a táblázatokat hagyja ki a jegyzékből
                       % [Exclude following figures and tables from List Of Figures/Tables]
 
-%\include{chapters/fuggelekek}        % Függelék - opcionális  Nekem nincs rá szükségem most
+\include{chapters/fuggelekek}         % Függelék - opcionális  Nekem nincs rá szükségem most
 \include{chapters/mellekletek}        % Mellékletek
 
 \end{document}
