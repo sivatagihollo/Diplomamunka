@@ -5,12 +5,36 @@
 %----------------------------------------------------------------------------
     \section{A téma általános bemutatása}
 %----------------------------------------------------------------------------
+A feladatom a BMS SharkTeam versenycsapat számára egy aktív fékpadi mérőbrendezés elektronikájának koncepciós 
+tervezése, és az adatgyűjtést és szabályozást végző elektronika megtervezése és programozása volt.\par
 
+Az aktív fékpadi mérőberendezés alapvetően egy forgó villamos gépből, illetve a tengelyén végzett szögsebesség 
+és nyomaték mérő műszerekből áll. Motorfékpad kialakítás esetén a tengelyre közvetlenül csatlakozik a vizsgált erőforrás, 
+és ezzel közvetlenül a tengelyen leadott teljesítményt lehet mérni. Belső égésű motorok teszteléséhez rendszerint 
+ilyen kialakítású berendezést szoktak használni, viszont egy ilyen rendszer forgó villamos gépek, és az őket 
+meghajtó elektronika tesztelésére is alkalmas. A versenycsapat rendelkezik egy ilyen kialakítású mérőrendszerrel, 
+ami viszont nem rendelkezik az egységes vezérléshez és mérési adatgyűjtéshez szükséges elektronikával.\par
 
+A motorfékpadok mellett létezik egy másik kialakítás, a görgős fékpad, ami versenyautó kerekein leadott 
+teljesítményt képes mérni, és így a járműnek a teljes hajtásláncát lehet vele vizsgálni. Amíg a motorfékpaddal 
+égési paramétereket, időzítéseket lehet hangolni, addig a görgős fékpadon a teljes hajtáslánc hatásfokát, illetve 
+a jármű verseny közben mutatott viselkedését lehet vizsgálni.\par
+
+A versenyautók teljesítményének felméréséhez és finomhangolásához mindkét fajta mérésre, így mindkét féle fékpadra 
+szükség van. Ezen kívül fontos, hogy a mérési adatokat automatikusan lehessen menteni, a mérőrendszer részeit 
+pedig központilag lehessen irányítani. Így egy olyan áramkört terveztem meg, ami képes ezeket a funkciókat a 
+már meglévő motorfékpad elemein is ellátni, illetve egy, még tervezés alatt lévő görgős fékpadba is ugyanígy 
+beépíthető lesz.
 
 %----------------------------------------------------------------------------
     \section{A verseny és a járművek ismertetése}
 %----------------------------------------------------------------------------
+A csapat a Shell Eco-marathon nevű, világszerte megrendezett energiahatékonysági versenyre fejleszt két 
+versenyautót. A versenyen az autóknak egy 14,6 km-es távot kell teljesíteniük 35 perc alatt (ezek az adatok 
+kontintensenként némiképp eltérnek egymástól), ami nagyjából 25 km/h-ás átlagsebeséget igényel. A versenyt 
+az a csapat nyeri, akinek az autója a legkevesebb üzemanyagot fogyasztja ez alatt az idő alatt. A versenyen 
+összesen hat próbálkozási lehetőség áll a csapatok rendelkezésére a legjobb köreik megfutására, így lehetőség 
+van több versenystratéga, beállítás kipróbálására is.\par
 
 \begin{figure}[!ht]
     \centering
@@ -20,6 +44,27 @@
     \label{fig:lena}
 \end{figure}
 
+A csapat első versenyautója, Léna, a \textit{prototípus} versenykategóriának a szabályai \cite{SEM2026} szerint készült, és belső égésű 
+motorral rendelkezik. Léna motorja egy egyedi gyártású, nagyjából 70 $\text{cm}^3$ lökettérfogatú négyütemű 
+Dízelmotor, aminek a névleges teljesítménye 1 kW. Maga az autó pilótával együtt 85 kg-ot nyom, így ezzel a 
+teljesítménnyel néhány másodperc alatt képes elérni az előírt átlagsebességet. Mivel a motort hatásfoka 
+drasztikusan lecsökken, ha folyamatosan alacsony teljesítményen üzemeltetik, ezért úgynevezett impulzus üzemben 
+üzemeltetjük a verseny során. Ez annyit jelent, hogy a motorral nagyjából 35km/h-ás sebességre gyorsítunk 
+néhány másodperc alatt, és utána percekig hagyjuk a versenyautót gurulni kikapcsolt motorral, ameddig nagyjából 
+18 km/h-ra nem lassul. Persze ez azzal jár, hogy magasabb sebességeknél az autóra ható közegellenállási erő 
+jelentősen megnő, ami miatt egy optimumot kell találni aközött, hogy sokszor indítsuk be a motort rövidebb időkre, 
+hogy a sebesség fluktuációja alacsony legyen, vagy kevesebbszer járassuk a motort hosszabb időn keresztül, hogy az 
+indítással járó veszteségeket minimalizáljuk.\\
+Ahhoz, hogy a teljesítmény leadását egyenletesebben lehessen elosztani, 
+az autóba beépítésre került egy hibrid hajtáslánc is. Ez egy villanymotorból, egy szuperkondenzátor telepből és 
+a hozzájuk tartozó vezérlőelektronikából áll. A villanymotor generátoros üzemben tölti a szuperkondenzátorokat 
+amikor a Dízelmotor hajt, így részben a Dízel impulzust nyújtja el, részben energiát raktároz. Később a 
+kondenzátorokban tárolt energiát újra fel lehet használni elektromos hajtásra, a pálya egy másik pontján, 
+ahol épp a legnagyobb szükség van rá. Ezzel, mivel a villamos hajtás is a Dízelmotortól kapja az energiát a 
+működéshez, nem sértjük a belső égésű motors kategóriára vonatkozó szabályokat.\\
+A versenyautó hajtott kereke szabadonfutó mechanizmussal van ellátva, hogy az autó a lehető legkevesebb energiát veszítse 
+a hajtáslánc súrlódása miatt. Így a hibrid hajtást nem lehet regeneratív fékezésre használni, amire azonban 
+nincs is szükség, mivel a verseny alatt a prototípus járműveknek optimális esetben egyáltalán nem kell fékeznie.\par
 
 \begin{figure}[!ht]
     \centering
@@ -29,26 +74,77 @@
     \label{fig:lena}
 \end{figure}
 
-részletes versenyszabályok esetleg függelékbe
+A csapat második versenyautója, Luna, a \textit{városi autó} kategória versenyére készült, és egy hidrogén 
+üzemanyagcella az erőforrása. \textit{Városi autóként} annyiban különbözik a versenye a \textit{prototípus} 
+autókétól, hogy minden egyes körben le kell húzódnia a pálya szélére, állóra fékeznie, majd onnan tovább 
+indulnia, ezzel szimulálva a városi közlekedés dinamikáját.\\
+Ezt az autót egy 750 W névleges teljesítményű villanymotor hajtja egy fogaskerék áttételen keresztül, ami 
+képes az autót fékezni is, amikor szükséges. A hajtásláncban így helyet kapott egy nagy kapacitású lítium-ion 
+hibrid-szuperkondenzátor \cite{HybridSuperCap} telep is, ami a fékezésből szerzett energiát tudja tárolni, 
+valamint pufferként szolgál a hidrogén üzemanyagcella mellé, aminek a degradációját azzal lehet minimalizálni, 
+ha csak konstans, vagy időben lassan változó terhelést adunk rá. Mivel a villanymotor, a szuperkondenzátor 
+telep és az üzemanyagcella is ugyan azon a nagyfeszültségű tápsínen van rajta, ezért a fizikai paramétereikből 
+adódó különböző korlátokat is figyelembe véve, a terhelés elosztása köztük szintén egy komoly optimalizálási 
+probléma.\par
 
+Mindkét bemutatott versenyautónak a hajtáslánca kellően bonyolult, melyet akár részenként, akár egészében is érdemes 
+tesztelni. A felvázolt optimalizálási problémákat nem lehet mérések, laborkürölmények között végzett tesztek nélkül 
+megoldani. Ezek teszik szükségessé az általam tervezett mérőrendszert.
 
 %----------------------------------------------------------------------------
     \section{Célkitűzések}
 %----------------------------------------------------------------------------
+A célom tehát egy olyan mérőrendszer megalkotása volt, ami képes:
+\begin{itemize}
+    \item mindkét autón méréseket végezni,
+    \item a hajtásláncok tranziens jelenségeinek vizsgálatához megfelelő sebességgel adatokat gyűjteni,
+    \item a mérési adatokat ismert és megfelelően alacsony mérési bizonytalanság mellett előállítani,
+    \item a mérési adatokat automatikusan menteni,
+    \item a mérési adatokat valamilyen formában valós időben megjeleníteni, valamint
+    \item grafikus felületen keresztül vezérelhető, illetve
+    \item megfelelő mind a jelenlegi motorfékpad, mind a tervezett görgős fékpad részegységeinek a kezeléséhez.
+\end{itemize}
 
+Mivel a belső égésű motorok égési paramétereinek hangolása rendszerint állandó fordulatszámon történik, ezért 
+szükséges, hogy a fékpad elég teljesítményt tudjon leadni a járó motor fékentartásához. Ehhez a Dízelmotor 
+1 kW néveleges teljesítményének a kétszeresét, 2 kW-ot írtam elő a fékpad minimális fékező teljesítményének. 
+Ez elegendő a másik autó hajtásláncának teszteléséhez is, mivel annak az elektromos teljesítménye 400 W-ban 
+van maximalizálva a belső áramkorlátok által, a leadott mechanikai teljesítmény pedig ennél biztosan kisebb lesz.\par
 
+A Dízelmotor maximálisan megengedett fordulatszáma 4000 rpm, a városi autó villanymotorját pedig a 
+versenyen kötelezően előírt 40 km/h-ás maximális sebesség korlátozza be 2600 rpm alá. Az autók kerekei a rajtuk 
+lévő lassító áttételek miatt ennél hétszer lassabban forognak, így feltételezve, hogy a tervezett görgős fékpad 
+görgőinek az átmérője nem lesz kisebb a motorok tengelyén lévő szíjtárcsa/fogaskerék átmérőjénél, a fékpad görgői sem 
+fogják átlépni az előbb említett korlátokat. Így a mérőrendszert 4000 rpm maximális fordulatszámhoz terveztem.\par
 
+Jelenleg mindkét autó esetében a gyorsítások, lassítások hatásfokát, és a különböző versenystratégiák illetve
+optimalizáló algoritmusok hatásait szeretnénk vizsgálni a konstans fordulatszámon végzett mérések mellett. Ezeknek 
+a jelenségeknek több másodperces időállandói vannak, így a mérési adatgyűjtés sebességét is ehhez igazítottam 
+szoftveresen.\\
+A jövőben felmerülhet az igény a Dízelmotor nemlineáris nyomaték leadásának vizsgálatára is, amihez egy fordulaton 
+belül, akár néhány tized fok pontossággal is szükség lehet a nyomaték mérésére. Ehhez jóval nagyobb, 10-15 kHz-es mérési 
+sebesség szükséges, amit figyelembe vettem a hardver tervezésekor.\par
+
+Végezetül, a görgős fékpadnak szállíthatónak kell lennie, hogy a csapat magával vihesse a versenyre is, hogy ott helyben 
+is lehessen finomítani a stratégián, a helyszíni körülményeknek megfelelően. Ezt a koncepcionális tervezésnél figyelembe vettem.\par
 
 %----------------------------------------------------------------------------
     \section{A dolgozat felépítése}
 %----------------------------------------------------------------------------
-Lorem ipsum dolor sit amet:
+A dolgozatom tehát bemutatja az itt leírt mérőrendszer tervezésének lépéseit, és a tervezés eredményét is. A főbb pontok 
+a következők:
 \begin{enumerate}
-    \item a menetszél,
-    \item a valós szél.
+    \item Az ide vonatkozó szakirodalom ismertetése.
+    \item A két fékpad koncepciójának részletes bemutatása, és a választott alkatrészek bemutatása.
+    \item A tervezés során figyelembe vett biztonsági szempontok ismertetése.
+    \item A vezérlő elektronika részegységeinek, és az azokhoz választott áramköri elemek bemutatása.
+    \item A tervezett nyomtatott áramkör kapcsolási rajzának és megvalósításának bemutatása.
+    \item A szoftverarchitektúra és programozási irányelvek ismertetése.
+    \item A megvalósított szoftveres komponensek leírása.
+    \item A vezérlés blokkdiagrammjának bemutatása.
+    \item A tervezett mérést segítő és szimulációs módszerek bemutatása.
+    \item A feladathoz kapcsolódó további fejlesztési irányok felvázolása. 
 \end{enumerate}
-
-
 
 \FloatBarrier
 
