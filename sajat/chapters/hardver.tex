@@ -1,63 +1,437 @@
 %----------------------------------------------------------------------------
 \chapter{Hardver tervezés}
 %----------------------------------------------------------------------------
+%----------------------------------------------------------------------------
+    \section{Főkomponensek kiválasztása}
+%----------------------------------------------------------------------------
 
-
+Ahogy azt korábban említettem, a fékpad fő alkatrészei maga a fékgép, illetve a nyomaték és sebesség mérésre 
+alkalmas szenzorok. A csapat által jelenleg használt motorfékpad esetében egy aszinkron gép látja el a fékgép 
+feladatát, a sebességmérést egy kvadratikus enkóder végzi, a nyomatékot pedig egy mérlegcella méri.\par
 
 
 %----------------------------------------------------------------------------
-    \section{Nagyobb alkatrészek kiválasztása}
+        \subsection{Meghajtás}
 %----------------------------------------------------------------------------
-motor
-inverter
-cella
-enkóder
-(táp)
+
+\begin{figure}[!ht]
+    \centering
+    \frame{\includegraphics[width=150mm, keepaspectratio]{figures/blank.png}}
+    \captionsetup{justification=centering}
+    \caption[Motorfékpadja]{A csapat által jelenleg használt motorfékpad}
+    \label{fig:motorfekpad}
+\end{figure}
+
+Az aszinkron gép típusa Transtechno T3A 90L1-2\cite{}, kétpólusú, illetve 2,2 kW a névleges teljesítménye. A vezérlését egy 
+Yaskawa CIMR-VZ4A0038FAA frekvenciaváltó végzi, melynek a maximális terhelhetősége 18,5 kW, névleges árama 38 A és  
+háromfázisú villamos hálózatról üzemel. A frekvenciaváltó egy V1000 sorozatú kompakt, általános célú ipari frekvenciaváltó, 
+amely aszinkron és jeladó nélküli állandó mágneses motorok vektoros frekvencia-szabályozására szolgál. Ezt a típust a 
+Yaskawa és az Omron is sokáig gyártotta többféle kivitelben is\cite{}\cite{}, és a legtöbb modell a mai napig kapható.\\
+A frekvenciaváltó rendelkezik Modbus RTU kommunikációs interfésszel, ami RS-485 szabványú fizikai interfész felett működik. 
+Ezen kívül több más funkció mellett, rendelkezik vészleállító (STO) funkcióval, és lehet rá kapcsolni dinamikus 
+fékezőellenállást is. Ezeket a funkciókat találtam elengedhetetlennek a fékpad működéséhez, így egyrészt ezeket kerestem a 
+második, görgős fékpad koncepciós tervezésénél, másrészt a vezérlő elektronikába is RS-485 buszt alakítottam ki a 
+frekvenciaváltó kezeléséhez.\par
+
+A görgős fékpad esetében fontos szempont a hordozhatóság. Ehhez fontosnak tartottam megvizsgálni, hogy lehetséges-e a fékpadot 
+egyfázisú villamos hálózatról működtetni, mivel ez elősegítené azt, hogy a rendszert bárhol lehessen használni. A lakossági 
+villamos hálózatokban széles körben elterjedt a C16 besorolású kismegszakítók\cite{} használata, ahol a C a kioldási 
+karakterisztikát, a 16 pedig a 16 amperes termikus áramkorlátot jelöli. Ezzel az áramkorláttal az európai (230V-os) lakossági 
+hálózaton 3,68 kW maximális teljesítmény érhető el. A specifikációban 2 kW-os minimális teljesítményt írtam elő 
+a fékgépnek, azaz ez a kritérium kényelmesen teljesíthető.\\
+A C karakterisztika azt jelöli, hogy az indítási áramlökés nem lehet több, mint a 16 
+amperes korlát 5-10-szerese, azaz 80-160 A. Ezt a felfutási idők helyes beállításával lehet elérni. Mivel a fékpadnak nem 
+lesz nagy az ellenállása, valamint főként generátoros üzemben fog működni, ez elegendő is a megfelelően kicsi áramlökések 
+eléréséhez.\\
+A V1000 sorozatú frekvenciaváltók között találhatók egyfázisú modellek. Ezek közül az Omron CIMR-VZAB2P2BAA / Yaskawa CIMR-VUBA0012FAA 
+modellt választottam (a két modell valójában teljesen egyforma). Ez egy egyfázisú frekvenciaváltó, 3,0 kW maximális 
+teljesítménnyel, és 12 A névleges motor árammal. Megfelel mind a motor minimális, mind a hálózat maximális követelményeinek, 
+valamint a vezérlője megegyezik a motorfékpadéval, így közel azonos programkóddal lehet kezelni a frekvenciaváltókat a két 
+fékpadon.\\
+Fékgépnek megfelel egy azonos (Transtechno T3A 90L1-2) típusú aszinkron gép, mivel a 2,2 kW-os teljesítménye megfelel mind a 
+minimum teljesítmény követelménynek, mind a frekvenciaváltó korlátainak. Mivel ez a motor kétpólusú, a szinkronfordulatszáma 
+50 Hz-es gerjesztő feszültségél 3000 rpm, ami egy megfelelő névleges fordulatszám, ha a maximális fordulatszám 4000 rpm-ben 
+van megállapítva.\par
+
+\begin{figure}[!ht]
+    \centering
+    \frame{\includegraphics[width=150mm, keepaspectratio]{figures/blank.png}}
+    \captionsetup{justification=centering}
+    \caption[Görgős fékpad]{A tervezett görgős fékpad modellje}
+    \label{fig:ujfekpad}
+\end{figure}
+
+Amennyiben ez a konkrét típusú aszinkron gép, illetve frekvenciaváltó már nem lesz kapható, megfelel bármilyen 2 - 3,2 kW 
+teljesítményű kétpólusú aszinkron gép, valamint egy ehhez megfelelő maximális teljesítményű egyfázisú fekvenciaváltó, ami 
+rendelkezik Modbus RTU / RS-485 kommunikációval, vészleállító funkcióval, illetve fékező ellenállás bekötési pontokkal.\par
+
+A fékező ellenállás megválasztásának két fő szempontja van. Egyrészt el kell tudnia viselni minimum 2 kW terhelést, másrészt 
+meg kell felelnie a frekvenciaváltó adatlapjában specifikált ellenállás értéknek. A V1000 sorozatú frekvenciaváltók beépített 
+fékező tranzisztora a konstans terheléshez tartozó maximális teljesítmény \textasciitilde10\%-át képesek folyamatos üzemben 
+kezelni. Ez a motorfékpad esetében 1560 W átlagos fékező teljesítményt jelent. Ez ugyan nem éri el az általam meghatározott 
+2 kW biztonsági értéket, azonban így is másfélszeresen meghaladja a legnagyobb névleges terhelés értékét, így ezt a rendszert 
+elfogadhatónak találtam. A motorfékpadot eddig is ezzel a beépített fékező tranzisztorral, és egy megfelelő külső fékező 
+ellenállással használtuk.\par
+
+A görgős fékpadba választott frekvenciaváltó azonban sokkal kisebb teljesítményű. Itt a folyamatos üzemben maximálisan leadható 
+átlagos fékező teljesítmény 260 W, ami közel sem elegendő a jelenlegi alkalmazásban. Ezért ebben az esetben egy külső dinamikus 
+fékező tranzisztor modult választottam, a frekvenciaváltó adatlapjában található ajánlás alapján. A választásom így a Yaskawa 
+CDBR-2022D modulra\cite{} esett. Ennek a maximális teljesítménye 22 kW, a névleges folyamatos árama 20 A, megengedett maximális 
+árama 60 A és az ajánlott feszültség érték 230 V-os hálózat esetén, amikor a fékező tranzisztornak el kell kezdenie működni 
+380 V. Ezek alapján a fékező ellenállás értéke:
+
+\[
+    R_{ch,min} = \frac{U_{BTR}}{I_{max}} = \frac{380 [\text{V}] }{60 [\text{A}]} = 6,33 [\Omega]
+\]
+
+felett kell, hogy legyen valamekkora biztonsági tényezővel. Az ellenállás érték felső korlátja a minimális terhelésből adódik:
+
+\[
+    R_{ch,max} = \frac{U_{BTR}^2}{P_{min}} = \frac{( 380 [\text{V}] )^2 }{2000 [\text{W}]} = 72,2 [\Omega]
+\]
+
+azaz a dinamikus fékező tranzisztor modul mellé egy 10-70 $\Omega$-os, legalább 2000 W megengedett teljesítményű ellenállást, 
+vagy több ellenállásból álló összeállítást kell beépíteni.\par
+
+Az álatlam választott fékező ellenállás egy egyedileg legyártott, 22 $\Omega$ névleges értékű, 500 W maximális terhelhetőségű ellenállás. 
+Ebből négy darabot kötök be a rendszerbe, kettőt-kettőt párhuzamosan, és a két köteget pedig sorosan egymás mögé, így az eredő 
+ellenállásuk is 22 $\Omega$ lesz, az összesített terhelhetőségük pedig 2 kW. A választásom azért erre esett, mert azon kívül, hogy 
+kifejezetten erre a célra gyártották, és így gyárilag megfelelő érintés védelemmel ellátott, jól szellőző tokozása van, ebből az 
+ellenállásból a csapat rendelkezésére áll pont négy darab.\\
+Fontos még elvégezni az ellenőrzést, hogy a választott 22 $\Omega$ nagyságú ellenállás mellett mekkora árammal és kitöltési 
+tényezővel fog működni a fékező modul, és ez megfelel-e az adatlapban leírt korlátozásoknak.
+
+\[
+    ED = \frac{P_{min}}{P_{ch}} = \frac{P_{min}}{\frac{U_{BTR}^2}{R_{ch}}} = \frac{2000 [\text{W}]}{\frac{(380 [\text{V}])^2}{ 22 [\Omega]}} = 30,5 [\%]
+\]
+
+\[
+    I = \frac{U_{BTR}}{R_{ch}} = \frac{380 [\text{V}] }{22 [\Omega]} = 17,27 [\text{A}]
+\]
+
+A kapott áram érték alacsonyabb, mint az adatlapban folyamatos érték, így a modul biztonságosan használható bármilyen (így az ebben 
+az esetben kapott 30,5\%-os) bekapcsolási időtartam esetében.
+
+Mivel a fékező modul komoly pluszköltséget ró a projektre, és a pénzügyi kérdéseket nem az én tisztem eldönteni, készítettem egy 
+alternatív koncepciót is. Ebben az esetben egy olyan frekvenciaváltót kell választanom, amelynek a beépített fékező tranzisztora 
+képes folyamatos üzemben 2 kW teljesítményt eldisszipálni. Az egyfázisú modellek között nincs olyan, amelyik erre képes lenne, így 
+azt a kompromisszumot kell elfogadnunk, hogy a görgős fékpad is háromfázisú villamos hálózatról lesz csak képes működni. Ebben az 
+esetben a motorfékpaddal azonos modellt választhatom, mivel ez a legnagyobb teljesítményű tagja a V1000 sorozatnak. Így 1560 W 
+teljesítményt lesz képes a rendszer eldisszipálni egy 40 $\Omega$-os fékező ellenálláson keresztül. Ez utóbbi lehet ugyanaz az 
+ellenállás, amit a motorfékpadnál is használunk.\par
 
 
 %----------------------------------------------------------------------------
-    \section{Biztonság}
+        \subsection{Sebesség mérés}
 %----------------------------------------------------------------------------
-piros gomb
-kismegszakító
-fusek nyákon
-leválasztott IO
-védő diódák
-érintésvédelem
-hővédelem
+\label{sec:sebessegmeres}
+A sebesség méréséhez egy kvadratikus enkódert választottam. Ez egy széles körben elterjedt enkóder típus, ami az iparban is 
+bevett technológiának számít. A \ref{sec:encoder} fejezetben részletesen foglalkozok a jelfeldolgozással, ami egyelőre fontos, 
+hogy az enkóder felbontása 600 és 21600 ppr közé kell, hogy essen. Az alsó korlátozást az adja, hogy az enkódert pozíció mérésre 
+is szeretném használni, és a 600 ppr nagyjából 0,01 radiános felbontást tesz lehetővé. A felső korlátozás a mintavételezési időből, 
+és a jelfeldolgozás módjából adódik, de ekkora felbontásra közel sem lesz szükség.\par
+
+A választásom egy Autonics E40S6-1024-6-L-5 típusú\cite{} enkóderre esett. Ennek a felbontása 1024 ppr, 5 V tápfeszültségről 
+üzemel, és RS-422 szabványnak megfelelő jelszinteket ad a csatornáin. Az A, A' illetve B, B' csatornák mellett rendelkezik I, I' 
+differenciáis index kimenettel is, ami a pozíció mérés nullpontját képes megadni.\par
+
+\begin{figure}[!ht]
+    \centering
+    \frame{\includegraphics[width=150mm, keepaspectratio]{figures/blank.png}}
+    \captionsetup{justification=centering}
+    \caption[A motofékpad enkóder jelalakjai]{A motofékpad enkóder jelalakja gyári állapotban (balra), és egy ferritgyűrű beépítése után}
+    \label{fig:TTL_hiba}
+\end{figure}
+
+A motorfékpadon jelenleg egy LPA3806-600BM típusú, 600 ppr felbontású enkóder található, ami 5 V tápfeszültségről üzemel, azonban 
+open-collectoros kialakítású. Emiatt, ahogy az a \ref{fig:TTL_hiba}. ábrán is látszik, a jel erősen zajjal terhelt, ebben 
+a környezetben nem alkalmas precíz mérések végzésére. A differenciális jel zajvédettsége sokkal magasabb, így ezen a fékpadon is az általam választott enkóderre tervezem lecserélni a 
+jelenlegit.
 
 %----------------------------------------------------------------------------
-    \section{Áramköri elemek és funkcióik}
+        \subsection{Nyomaték mérés}
 %----------------------------------------------------------------------------
-IC-k főleg
+\label{sec:nyomatekmeres}
+A nyomaték mérését egy mérlegcella vagy erőmérő cella segítségével valósítom meg. A kettőt az különbözteti meg, hogy a gyártó a 
+méréshatárt kilogrammban, vagy newtonban adja meg, felépítésükben megegyeznek. Az erőmérést egy speciálisan kialakított karra 
+szerelt nyúlásmérő bélyeg valósítja meg, aminek az ellenállás-változását Wheatstone-hidas mérési elrendezéssel mérjük.\par
+
+\begin{figure}[!ht]
+    \centering
+    \frame{\includegraphics[width=150mm, keepaspectratio]{figures/blank.png}}
+    \captionsetup{justification=centering}
+    \caption[A nyomaték mérés módja]{A nyomaték mérés módja}
+    \label{fig:cella_beszereles}
+\end{figure}
+
+Az erőmérő cella, a \ref{fig:cella_beszereles}. ábrán látható módon kerül beszerelésre. A cella egyik fele a vázszerkezethez, a 
+másik fele pedig egy konzol segítségével a fékezést végző motorhoz csatlakozik. A motor úgy kerül beépítésre, hogy a saját tengelye 
+körül képes legyen görgős csapágyak segítségével elfordulni, így a motor tengelyén megjelenő nyomaték átadódik az erőmérő cellára 
+a konzol által meghatározott erőkaron. A motorfékpadon az erőkar és a mért erő szorzataként lehet a vizsgált energiaforrás nyomatékát 
+megkapni, a görgős fékpadon pedig a konzol erőkarja és a görgő sugara adják meg az arányt a versenyautó kerekéről átadódó erő 
+számításához.\par
+
+A motorfékpadra szerelt Kaliber 8961 típusú\cite{} mérlegcella $\pm$20 kg méréshatárral rendelkezik, 2 mV/V a névleges érzékenysége 
+és 350 $\Omega$ a hídellenállása. Ipari környezetben a 350 $\Omega$-os cellák széleskörben elterjedtek, de 1000 $\Omega$ hídellenállású 
+cellákat is gyártanak, így egy ilyen cella választását is megfontoltam. Végül egy 350 $\Omega$-os cella mellett döntöttem, mivel 
+az elektromágneses zajra való érzékenysége ezeknek a celláknak kisebb. Az alacsony ellánállás érték okozta esetleges melegedést, 
+és az ebből adódó mérési hibát a cella hőmérsékletének mérésével, és egy ebből számolt hibataggal kompenzálom.\par
+
+Mivel a görgős fékpad mechanikai tervei még nincsenek kész, a méréshatárt nem tudom pontosan megállapítani. Feltételezve, hogy 
+közel azonos méréshatárokra lehet számítani, a Sauter CP 20-2Y1 típusú mérlegcelláját választottam. Ennek a méréshatára 
+$\pm$20 kg, viszont a CP Y1 sorozaton belül $\pm$3-30 kg-os méréshatárig lehet cellákat választani, így mindenképp fogunk majd 
+találni megfelelőt, ha a mechanikai tervek is elkészülnek. Ezeknek a celláknak is 2mV/V a névleges érzékenysége.
+
+%----------------------------------------------------------------------------
+        \subsection{Egyéb alkatrészek}
+%----------------------------------------------------------------------------
+
+A saját tervezésű vezérlő elektronikámat egy Phoenix Contact QUINT-PS-100-240AC/24DC/5 típusú 24 V-os DIN sínre szerelhető 
+egyenáramú tápegységről hajtom meg. A vezetékezéshez DIN sínre szerelehtő sorkapcsokat illetve biztonsági berendezéseket 
+használok.\par
+
+A fékpadba szerelendő egyéb elektronikai alkatrészek közé tartozik egy 230 V 16 A vagy ennél nagyobb névleges terhelhetőségű 
+főkapcsoló, és egy ugyan ilyen terhelhetőségre tervezett tápcsatlakozó is. Ez utóbbi egy CEE17 szabványú külső csatlakozó dugó 
+lesz, ami lakóautók vagy házak külső betápaljazataként terjedt el, így könnyen lehet belőle por és fröccsenés álló változatot, 
+illetve hozzá tartozó hosszabbító kábelt is találni.\par
+
+Ezeken kívül egy mechanikus reteszelőfunkcióval ellátott vészleállító nyomógomb és egy porvédő kupakkal ellátott USB-C csatlakozó 
+lesz még megtalálható a fékpadon, az utóbbi a HMI feladatát ellátó számítógéphez való csatlakozást szolgálja.\par
+
+A szereléshez 2,5 $\text{mm}^2$ keresztmetszetű rézvezetéket használok a tápcsatlakozótól a frekvenciaváltóig, és 1,5 
+$\text{mm}^2$ keresztmetszetű rézvezetéket használok a tápcsatlakozótól a 24 V-os tápegységig, és a 24V-os tápsínen is.
+
+\begin{figure}[!ht]
+    \centering
+    \frame{\includegraphics[width=150mm, keepaspectratio]{figures/blank.png}}
+    \captionsetup{justification=centering}
+    \caption[A görgős fékpad egyvonalas kapcsolási rajza]{A görgős fékpad egyvonalas kapcsolási rajza}
+    \label{fig:fekpad_kapcsolas}
+\end{figure}
 
 
+\begin{table}[!ht]
+	\footnotesize
+	\centering
+	\begin{tabular}{ m{3cm} | m{5cm} | m{4.3cm} | m{1.2cm} }
+		\toprule
+		Alkatrész & Típus & Tulajdonságok & Rajzjel \\
+		\midrule
+        Aszinkron gép & Transtechno T3A 90L1-2 & 2,2 kW \newline 2 pólus & M \\
+        \hline
+		Frekvenciaváltó & Omron CIMR-VZAB2P2BAA /\newline Yaskawa CIMR-VUBA0012FAA & 3,0 kW \newline 12A \newline 230V, egyfázis & INV \\
+        \hline
+		\shortstack{Dinamikus fékező \\ tranzisztor modul} & Yaskawa CDBR-2022D & 22 kW \newline 60A @ 10\% ED \newline 20A @ 100\% ED & BRT \\
+        \hline
+        Fékező ellenállás & Egyedi (4 db) & 22 $\Omega$ \newline 4x500 W & $\text{R}_{\text{ch}}$ \\
+        \hline
+		Frekvenciaváltó \newline (alternatív) & Yaskawa CIMR-VZ4A0038FAA & 18,5 kW \newline 38A \newline 400V  háromfázis \newline Folyamtos féküzem: 1560 W & INV \\
+        \hline
+        Fékező ellenállás \newline (alternatív) & ... & 40 $\Omega$ \newline ... W & $\text{R}_{\text{ch}}$ \\
+        \hline
+        Kvadratikus \newline enkóder & Autonics E40S6-1024-6-L-5 & 1024 ppr \newline 5 V \newline csatornák: A, A', B, B', I, I' & ENC \\
+        \hline
+        Mérlegcella & Sauter CP 20-2Y1 & $\pm$20 kg \newline 350$\pm$3 $\Omega$ \newline 2$\pm$0,2 mV/V & WHB \\
+        \hline
+        DC tápegység & Phoenix Contact QUINT-PS-100-240AC/24DC/5 & 100-240 VAC \newline 24 VDC \newline 5 A & PSU \\
+        \hline
+        Kismegszakító \newline (Frekvenciaváltó) & Schneider 1P C 16A RESI9 & C karakterisztika \newline 16 A \newline 230 VAC & Q1 \\
+        \hline
+        Kismegszakító \newline (DC tápegység) & Schneider 1P C 1A RESI9 & C karakterisztika \newline 1 A \newline 230 VAC & Q2 \\
+        \hline
+        Sorkapocs & - & DIN sínre szerelhető \newline min. 230 VAC \newline min. 16 A & X1-8 \\
+        \hline
+        Főkapcsoló & - & min. 230 VAC \newline min. 16 A & S1 \\
+        \hline
+        Vészleállító nyomógomb & - & NC kontakt & SF \\
+        \hline
+        Hőkapcsoló & - & NC kontakt \newline 350 °C & BT1-4 \\
+		\bottomrule
+	\end{tabular}
+	\caption[A választott alkatrészek]{A választott alkatrészek}
+	\label{tab:nagy_alkatreszek}
+\end{table}
+
+\FloatBarrier
+
+%----------------------------------------------------------------------------
+    \section{Villamos védelmek}
+%----------------------------------------------------------------------------
+
+Először is az egyvonalas kapcsolási rajzon található kapcsoló- és védelmi készülékeket mutatom be. A főkapcsoló után közvetlenül 
+kerülnek beszerelésre a kismegszakítók. A frekvenciaváltó felé a korábban említett C16-os kismegszakítót használom. A DC tápegység, 
+és a vezérlőelektronika felé egy CEE17-os, azaz 1 A-es, C karakterisztikájú kismegszakítót választottam. Itt a névleges áramot a DC 
+tápegység maximális indítási áramlökését figyelembe véve választottam. Mivel a vezérlőelektronika a tapsztalatok szerint néhány 
+milliampert fogyaszt csak, így ez az ág elhanyagolhatóan kevés teljesítményt fog fogyasztani a frekvenciaváltó ágához képest.\\
+A vészleállító nyomógomb a fékpad burkolatára lesz elhelyezve egy könnyen elérhető helyre, és a frekvenciaváltó STO bemenetére lesz 
+rákötve. A vezérlőelektronika a frekvenciaváltó státuszbitjeinek kiolvasásával fog értesülni a vészleállító gomb megnyomásáról.\\
+A vészleállító nyomógombbal sorba kötve kapnak helyet a fékező ellenállások hőkapcsolói, melyek 350 °C-os hőmérseklet felett 
+bontják az áramkört. A vezérlőelektronikában helyet kapott négy PT100 hőmérő is, amik közül egy szintén az egyik fékező ellenállásra 
+lesz kötve, hogy monitorozni lehessen üzem közben a hőmérsékletet. A frekvenciaváltó és a fékező modul saját hővédelemmel rendelkezik, 
+így azokkal nem foglalkoztam külön.\par
+
+A vezérlőelektronikában is elhelyeztem biztonsító eszközöket, amiket a \ref{sec:aramkortervezes}. fejezetben fogok részletesen 
+bemutatni.\\
+Végezetül, az elektronikai alkatrészek (a megfelelő szellőzés biztosítása mellett) el lesznek zárva a fékpad belsejében úgy, hogy 
+kívülről ne lehessen hozzájuk férni. A tápcsatlakozó védőföldje hozzá lesz csatlakoztatva a fékpad vázához, így minden statikus 
+töltés, amit az autó kerekeinek a forgása generálhat, biztonságosan el lesz vezetve. Ez egyben megoldja azt is, ha egy esetleges 
+rövidzárlat esetén valamelyik alkatrésznek a háza áramütés veszélyével fenyegetne.
 
 
 %----------------------------------------------------------------------------
     \section{Áramkör tervezés}
 %----------------------------------------------------------------------------
-minden egyes oldal részletesen
+\label{sec:aramkortervezes}
+A vezérlő elektronikát a korábban bemutatott funkciók és korlátozások alapján terveztem meg. A tervezés során szem előtt tartottam 
+azt is, hogy a csapat által az elmúlt két évben tervezett több, mint tíz különböző elektronikai eszköz elemeivel minél nagyobb 
+legyen az átfedés. Ennek az okai első sorban, hogy kevés különböző típusú, már jól bevált alkatrészből kelljen nagyobb darabszámot 
+rendelni, ezzel csökkentve az anyagköltséget és a komplexitást, valamint növelve a megbízhatóságot. További indok volt, hogy ahhoz, 
+hogy ezt a projektet könnyű legyen mind hardveres, mind szoftveres oldalon folytatni, nagy segítséget jelent a csapattagok számára, 
+ha ismerős eszközökkel és szoftveres megoldásokkal kell dolgozniuk.\par
+
+Az áramkör legfontosabb eleme a méréseket kiértékelő és a beavatkozó jeleket előállító mikrokontroller. A mikrokontroller, és az 
+ahhoz közvetlenül kapcsolódó áramkörök mellett a vezérlő áramkör a következő segédáramkörökre bontható:
+
+\begin{itemize}
+    \item CAN-FD busz interfész
+    \item PT100 hőmérséklet mérés
+    \item Erőmérő cella illesztés
+    \item Általános (digitális) bemenetek
+    \item Általános (digitális) kimenetek
+    \item RS-485 busz interfész
+    \item Kvadratikus enkóder illesztés
+    \item USB kapcsolat
+    \item SD kártya illesztés
+    \item Teszt és állapot visszajelző LED-ek
+    \item Tápellátás 
+\end{itemize}
+
+A következőkben ezeket az áramköröket fogom részletesen bemutatni abban a sorrendben, ahogy a \ref{} mellékletben található 
+sematikus ábrákon is következnek.
+
+%----------------------------------------------------------------------------
+        \subsection{CAN-FD busz interfész}
+%----------------------------------------------------------------------------
+
+A CAN-FD busz interfész első sorban az autók elektronikájával való interoperabilitás végett lett beépítve. Az autók elektronikai 
+rendszerének ez a fő kommunikációs hálózata, valamint a gyenge áramú tápellátás is ezen keresztül érkezik a legtöbb komponenshez. 
+Így CAN-H és CAN-L jelvezetékeken kívül helyet kapott még a csatlakozókban egy 12 V buszfeszültséget szolgáltató vezeték és egy 
+föld vezeték is. Az interfészhez két párhuzamosan kötött csatlakozó is tartozik, hogy a különböző elektronikai eszközöket fel 
+lehessen fűzni egy láncba.\par
+
+A CAN kommunikáció fizikai rétegének fontos eleme a vonalak végét lezáró 120 $\Omega$-os ellenállás. Ezt egy tüskés átkötővel 
+(jumperrel) sorba kötve helyeztem el a rendszerben, hogy a vezérlő elektronika láncban elfoglalt helyének megfelelően lehessen 
+alkalmazni. A jelfeldolgozó áramkör védelmének érdekében beépítettem mindkét jelvezetékre egy-egy 5 V zárófeszültségű ESD diódát. 
+Továbbá a zajszűrés éredekében elláttam a jelvezetékeket egy közös módusú fojtótekerccsel, és egy-egy 10 pF nagyságú kondenzátorral.\par
+
+A CAN buszon jövő differenciális jel átalakítását egy MCP254FD típusú\cite{} vonalillesztő IC végzi. Ugyan ezt a modell került 
+beépítésre a csapat által készített korábbi NYÁK-okba is. Megbízhatóan működik akár 8 Mbps sebességnél is, és a mikrokontroller 
+felőli oldala megtáplálható az 5 V-os buszfeszültségénél alacsonyabb feszültségekről is, egészen 1,7 V-ig. A mostani alkalmazásban 
+mindkét oldala 5 V-os tápfeszültséget kapott. Ennek oka, hogy a CAN interfész galvanikusan le lett választva a NYÁK többi részéről 
+egy esetleges földhurok kialakításának elkerülése érdekében.\par 
+
+Az 5 V-os tápfeszültség előállítását egy AP63205 típusú\cite{} Buck-konverterrel oldottam meg. Ez is egy jól bevált típus, ami máshol is 
+elő fog még fordulni a NYÁK tervben. Ez az IC 3,8-32 V feszültségből képes 5 V feszültséget előállítani\footnote{Az adatlap nem 
+specifikálja, hogy mi az a legalacsonyabb feszültség, ahol az 5V-ot már stabilan képes előállítani. Saját feltételezésem szerint ez 
+nagyjából 6 V lehet.}, és egészen \mbox{2 A} áramerősségig terhelhető. A 
 
 
 
+%----------------------------------------------------------------------------
+        \subsection{Mikrokontroller}
+%----------------------------------------------------------------------------
+
+
+%----------------------------------------------------------------------------
+        \subsection{PT100 hőmérséklet mérés}
+%----------------------------------------------------------------------------
+
+
+
+%----------------------------------------------------------------------------
+        \subsection{Erőmérő cella illesztés}
+%----------------------------------------------------------------------------
+
+
+%----------------------------------------------------------------------------
+        \subsection{Általános (digitális) bemenetek}
+%----------------------------------------------------------------------------
+
+
+
+%----------------------------------------------------------------------------
+        \subsection{Általános (digitális) kimenetek}
+%----------------------------------------------------------------------------
+
+
+
+%----------------------------------------------------------------------------
+        \subsection{RS-485 busz interfész}
+%----------------------------------------------------------------------------
+
+
+
+%----------------------------------------------------------------------------
+        \subsection{Kvadratikus enkóder illesztés}
+%----------------------------------------------------------------------------
+
+
+
+%----------------------------------------------------------------------------
+        \subsection{USB kapcsolat}
+%----------------------------------------------------------------------------
+
+
+%----------------------------------------------------------------------------
+        \subsection{SD kártya illesztés}
+%----------------------------------------------------------------------------
+
+
+
+%----------------------------------------------------------------------------
+        \subsection{Teszt és állapot visszajelző LED-ek}
+%----------------------------------------------------------------------------
+
+
+
+%----------------------------------------------------------------------------
+        \subsection{Tápellátás}
+%----------------------------------------------------------------------------
+
+
+
+
+
+
+A vezérlőelektronikában is elhelyeztem biztonsító eszközöket, amik első sorban az áramkört védik az elektrosztatikus kisülések ellen, 
+de túláram illetve negatív és túl magas tápfeszültség elleni védelemmel el van látva az áramkör.\\
+Az összes kimenő jelvezetékre beépítettem egy-egy ESD diódát a megfelelő 3.3 V vagy 5V-os feszültségszintel.\\
+A NYÁK három helyen kap kívülről tápot: a belső tápkonvertereknél és a digitális kimeneteknél 24 V-ot, illetve a CAN-buszon 
+keresztül 12 V-ot. A tápkonverterek és a CAN esetében 500 mA, a digitális kimeneteknél pedig 2 A értékű olvadóbiztosítót helyeztem 
+el. Ezen kívül a 24 V-os bementek 28 V-os, a 12 V-os bemenet pedig 15 V-os maximális záróirányú üzemi feszültségű TVS diódát kaptak, 
+amik mind a túlfeszültség, mind a negatív feszültség ellen védenek. A negatív feszültség elleni védelmet mindhárom betápnál 
+kiegészítettem egy 100 V megengedett maximális zárófeeszültségű Schottky-diódával, amit sorosan helyeztem el a TVS dióda és a védett 
+áramkörök közé.\\
+A NYÁK-on található digitális ki- és bemenetek, amelyek 24 V feszültségről működnek, galvanikusan le vannak választva az áramkör 
+röbbi részéről 1,5 kV feszültségig. Hasonlóan van leválasztva a CAN-busz és az RS-485 kommunikációs modul is. Ezeknél az elsődleges 
+megfontolás a földhurkok létrejöttének elkerülése volt.\par
 
 %----------------------------------------------------------------------------
     \section{A nyomtatott áramköri lap elrendezése}
 %----------------------------------------------------------------------------
-miért pont oda hánytam le az alkatrészeket
-rétegek
-RS485 földkitöltési része
-szűrőkondik közel
-ne legyen nagy földhurok
-DRC, földkitöltés levéve
+miért pont oda hánytam le az alkatrészeket,
+rétegek,
+RS485 földkitöltési része,
+szűrőkondik közel,
+ne legyen nagy földhurok,
+DRC (földkitöltés levéve)
 
 
 %----------------------------------------------------------------------------
     \section{Gyártási és összeszerelési megfontolások}
 %----------------------------------------------------------------------------
-kézi összeszereelés
-JLC irányelvek
+kézi összeszereelés,
+JLC ellenőrző
 
 
 

@@ -1,6 +1,25 @@
 rpm
-PC
+PC - őersonal computer
 km/h
 kW
 W
 km
+STO - Safe Torwue Off (V1000 frekiváltó)
+R_ch - chopper ellenállás
+A - amper
+V - volt
+\Omega - ohm
+U_BTR - félező tranzisztor bekapcs fesz.
+I - áram
+ED - a chopper kitöltési tényezője (Einschaltdauer)
+ppr - pulse per rotation
+TTL - tranzisztor-tranzisztor logika (forrás is)
+HMI - human machine interface
+NC - normally closed
+mA - miliamper
+ESD - electro-static discharge
+NYÁK -  nyomtatott áramkör
+LED - light emitting diode
+SD (kártya) - 
+CAN-FD - Controll Area Network Flexible Data-rate
+Mbps - Megabit / sec
