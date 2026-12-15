@@ -128,8 +128,9 @@ ellenállás, amit a motorfékpadnál is használunk.\par
 A sebesség méréséhez egy kvadratikus enkódert választottam. Ez egy széles körben elterjedt enkóder típus, ami az iparban is 
 bevett technológiának számít. A \ref{sec:encoder} fejezetben részletesen foglalkozok a jelfeldolgozással, ami egyelőre fontos, 
 hogy az enkóder felbontása 600 és 21600 ppr közé kell, hogy essen. Az alsó korlátozást az adja, hogy az enkódert pozíció mérésre 
-is szeretném használni, és a 600 ppr nagyjából 0,01 radiános felbontást tesz lehetővé. A felső korlátozás a mintavételezési időből, 
-és a jelfeldolgozás módjából adódik, de ekkora felbontásra közel sem lesz szükség.\par
+is szeretném használni, például a dugattyúk felső holtpontjának beállításához, vagy a nyomatéklüktetés méréséhez. Ehhez legalább 1°
+pontossággal kell a szöghelyzetet ismerni, és a 600 ppr nagyjából 0,01 radiános felbontást tesz lehetővé. A felső korlátozás a 
+mintavételezési időből, és a jelfeldolgozás módjából adódik, de ilyen nagy felbontásra közel sem lesz szükség.\par
 
 A választásom egy Autonics E40S6-1024-6-L-5 típusú\cite{} enkóderre esett. Ennek a felbontása 1024 ppr, 5 V tápfeszültségről 
 üzemel, és RS-422 szabványnak megfelelő jelszinteket ad a csatornáin. Az A, A' illetve B, B' csatornák mellett rendelkezik I, I' 
@@ -237,7 +238,7 @@ $\text{mm}^2$ keresztmetszetű rézvezetéket használok a tápcsatlakozótól a
         \hline
         Kismegszakító \newline (Frekvenciaváltó) & Schneider 1P C 16A RESI9 & C karakterisztika \newline 16 A \newline 230 VAC & Q1 \\
         \hline
-        Kismegszakító \newline (DC tápegység) & Schneider 1P C 1A RESI9 & C karakterisztika \newline 1 A \newline 230 VAC & Q2 \\
+        Kismegszakító \newline (DC tápegység) & Schneider 1P B 6A RESI9 & B karakterisztika \newline 6 A \newline 230 VAC & Q2 \\
         \hline
         Sorkapocs & - & DIN sínre szerelhető \newline min. 230 VAC \newline min. 16 A & X1-8 \\
         \hline
@@ -248,7 +249,7 @@ $\text{mm}^2$ keresztmetszetű rézvezetéket használok a tápcsatlakozótól a
         Hőkapcsoló & - & NC kontakt \newline 350 °C & BT1-4 \\
 		\bottomrule
 	\end{tabular}
-	\caption[A választott alkatrészek]{A választott alkatrészek}
+	\caption[A választott főkomponensek]{A választott főkomponensek}
 	\label{tab:nagy_alkatreszek}
 \end{table}
 
@@ -260,9 +261,9 @@ $\text{mm}^2$ keresztmetszetű rézvezetéket használok a tápcsatlakozótól a
 
 Először is az egyvonalas kapcsolási rajzon található kapcsoló- és védelmi készülékeket mutatom be. A főkapcsoló után közvetlenül 
 kerülnek beszerelésre a kismegszakítók. A frekvenciaváltó felé a korábban említett C16-os kismegszakítót használom. A DC tápegység, 
-és a vezérlőelektronika felé egy CEE17-os, azaz 1 A-es, C karakterisztikájú kismegszakítót választottam. Itt a névleges áramot a DC 
-tápegység maximális indítási áramlökését figyelembe véve választottam. Mivel a vezérlőelektronika a tapsztalatok szerint néhány 
-milliampert fogyaszt csak, így ez az ág elhanyagolhatóan kevés teljesítményt fog fogyasztani a frekvenciaváltó ágához képest.\\
+és a vezérlőelektronika felé egy B6-os, azaz 6 A-es, B karakterisztikájú kismegszakítót választottam, a tápegység adatlapjában leírt 
+ajánlás alapján. Mivel a vezérlőelektronika a tapsztalatok szerint néhány milliampert fogyaszt csak, így ez az ág elhanyagolhatóan 
+kevés teljesítményt fog fogyasztani a frekvenciaváltó ágához képest.\\ 
 A vészleállító nyomógomb a fékpad burkolatára lesz elhelyezve egy könnyen elérhető helyre, és a frekvenciaváltó STO bemenetére lesz 
 rákötve. A vezérlőelektronika a frekvenciaváltó státuszbitjeinek kiolvasásával fog értesülni a vészleállító gomb megnyomásáról.\\
 A vészleállító nyomógombbal sorba kötve kapnak helyet a fékező ellenállások hőkapcsolói, melyek 350 °C-os hőmérseklet felett 
@@ -307,7 +308,7 @@ ahhoz közvetlenül kapcsolódó áramkörök mellett a vezérlő áramkör a k�
 \end{itemize}
 
 A következőkben ezeket az áramköröket fogom részletesen bemutatni abban a sorrendben, ahogy a \ref{} mellékletben található 
-sematikus ábrákon is következnek.
+sematikus ábrákon is következnek. A sematikus ábrákon az invertált jeleket \#-el jelöltem az elnevezésükben.
 
 %----------------------------------------------------------------------------
         \subsection{CAN-FD busz interfész}
@@ -321,33 +322,234 @@ lehessen fűzni egy láncba.\par
 
 A CAN kommunikáció fizikai rétegének fontos eleme a vonalak végét lezáró 120 $\Omega$-os ellenállás. Ezt egy tüskés átkötővel 
 (jumperrel) sorba kötve helyeztem el a rendszerben, hogy a vezérlő elektronika láncban elfoglalt helyének megfelelően lehessen 
-alkalmazni. A jelfeldolgozó áramkör védelmének érdekében beépítettem mindkét jelvezetékre egy-egy 5 V zárófeszültségű ESD diódát. 
-Továbbá a zajszűrés éredekében elláttam a jelvezetékeket egy közös módusú fojtótekerccsel, és egy-egy 10 pF nagyságú kondenzátorral.\par
+alkalmazni. A jelfeldolgozó áramkör védelmének érdekében beépítettem mindkét jelvezetékre egy-egy 5 V zárófeszültségű ESD ellen 
+védő diódát. Továbbá a zajszűrés éredekében elláttam a jelvezetékeket egy közös módusú fojtótekerccsel, és egy-egy 10 pF nagyságú 
+kondenzátorral.\par
 
 A CAN buszon jövő differenciális jel átalakítását egy MCP254FD típusú\cite{} vonalillesztő IC végzi. Ugyan ezt a modell került 
 beépítésre a csapat által készített korábbi NYÁK-okba is. Megbízhatóan működik akár 8 Mbps sebességnél is, és a mikrokontroller 
 felőli oldala megtáplálható az 5 V-os buszfeszültségénél alacsonyabb feszültségekről is, egészen 1,7 V-ig. A mostani alkalmazásban 
 mindkét oldala 5 V-os tápfeszültséget kapott. Ennek oka, hogy a CAN interfész galvanikusan le lett választva a NYÁK többi részéről 
-egy esetleges földhurok kialakításának elkerülése érdekében.\par 
+egy esetleges földhurok kialakításának elkerülése érdekében, így nem kapcsolódik közvetlenül a mikrokontroller 3,3 V-os rendszeréhez.\par 
 
-Az 5 V-os tápfeszültség előállítását egy AP63205 típusú\cite{} Buck-konverterrel oldottam meg. Ez is egy jól bevált típus, ami máshol is 
-elő fog még fordulni a NYÁK tervben. Ez az IC 3,8-32 V feszültségből képes 5 V feszültséget előállítani\footnote{Az adatlap nem 
-specifikálja, hogy mi az a legalacsonyabb feszültség, ahol az 5V-ot már stabilan képes előállítani. Saját feltételezésem szerint ez 
-nagyjából 6 V lehet.}, és egészen \mbox{2 A} áramerősségig terhelhető. A 
+Az 5 V-os tápfeszültség előállítását egy AP63205 típusú\cite{} Buck-konverterrel oldottam meg. Ez is egy jól bevált típus, ami 
+máshol is elő fog még fordulni a NYÁK tervben. Ez az IC 3,8-32 V feszültségből képes 5 V feszültséget előállítani\footnote{Az 
+adatlap nem specifikálja, hogy mi az a legalacsonyabb feszültség, ahol az IC az 5V-ot már stabilan képes előállítani. Saját feltételezésem 
+szerint ez nagyjából 6 V lehet.}, és egészen \mbox{2 A} áramerősségig terhelhető. Az adatlap ad ajánlásokat a bemenet és a kimenet 
+szűrésére. Ezeket az ajánlásokat igyekeztem betartani, illetve kiegészíteni további védő áramkörökkel.\\
+A bemenetre így került egy 500 mA-es olvadó biztosító túláram védelem gyanánt, egy Schottky-dióda negatív tápfeszültség elleni 
+védelemként, és egy 15 V maximális záróirányú üzemi feszültségű TVS dióda a túlfeszültség, illetve a negatív tápfeszültség elvezetése 
+érdekében. Az ajánlott 10 \textmu F nagyságú bemeneti kapacitást kibővítettem 2x10 \textmu F-ra a magasfrekvenciás zavarások 
+kiszűrése érdekében, illetve megtoldottam még két darab 47 \textmu F kapacitású elektrolit kondenzátorral is, az alacsony frekvenciás 
+buszfeszültség ingadozások kisikítására.\\
+Az engedélyező bemenetet az adatlapi leírás szerint egy ellenállás-osztóval csatoltam a bemenő ághoz. A választott 100 k$\Omega$ 
+illetve 20 k$\Omega$ értékű ellenállásokkal a bekapcsoláshoz szükséges feszültség szint 6,93 V, míg a kikapcsolás 6,05 V bemeneti 
+feszültség alatt történik.\\
+A kimenő ágra az adatlap egy LC szűrő hozzáadását javasolta. Az induktivitást az adatlap ajánlása szerint 4,7 \textmu H nagyságúra 
+választottam, a kapacitást pedig 2x22 \textmu F-ról 4x10\textmu F-ra cseréltem azért, hogy az alkatrész költségeken spóroljak.\par
 
+A galvanikus leválasztás egy ADUM131D típusú\cite{} három csatornás induktív csatolóval valósítottam meg. Ez az IC 3,75 kV-ig képes 
+izolálni, és 150 Mbps garantált átviteli sebességgel rendelkezik. A leválasztott CAN interfészt nagyfrekvenciásan összekötöttem az 
+elektronika többi részével egy 1 M$\Omega$ nagyságú ellenállás és egy 1000 pF nagyságú kondenzátor segítségével, amik együttesen 
+1,5 kV feszültségkülönbséget képesek elviselni.
 
+\begin{table}[!ht]
+	\footnotesize
+	\centering
+	\begin{tabular}{ m{3cm} | m{5cm} | m{3.5cm} | m{0.7cm} }
+		\toprule
+		Alkatrész kód & Típus & Tulajdonságok & Db \\
+		\midrule
+        \hline
+		\textbf{J-BUS1, J-BUS2} & \textbf{Molex Micro-Fit 3.0 csatlakozó} & \textbf{4 pin, 2 sor, 90° \newline 43045-0400} & \textbf{2} \\
+        \hline
+		C100             & Kerámia kondenzátor     & 1000 pF / 2000 V  \newline SMD1206  & 1 \\
+        \hline
+		R100             & Ellenállás              & 1 M$\Omega$ / 1500 V \newline SMD1206  & 1 \\
+        \hline
+		F100             & Olvadó biztosító        & 500 mA            \newline SMD2512  & 1 \\
+        \hline
+		C101, C102       & Elektrolit kondenzátor  & 47 \textmu F / 35 V \newline D8       & 2 \\
+        \hline
+		D101             & TVS dióda               & 15V               \newline SMB      & 1 \\
+        \hline
+		D102             & Schottky-dióda          & 100V              \newline SMA      & 1 \\
+        \hline
+        \hline
+		\textbf{IC11} & \textbf{MCP254FD} & \textbf{CAN szintillesztő \newline SOIC8 }     & \textbf{1} \\
+        \hline
+		C111             & Kerámia kondenzátor     & 1 \textmu F / 50 V  \newline SMD0603  & 1 \\
+        \hline
+		C112, C113       & Kerámia kondenzátor     & 100 nF / 100 V      \newline SMD0603  & 2 \\
+        \hline
+		C114, C115       & Kerámia kondenzátor     & 10 pF / 50 V        \newline SMD0603  & 2 \\
+        \hline
+		R114             & Ellenállás              & 120 $\Omega$        \newline SMD1206  & 1 \\
+        \hline 
+		D114             & ESD védő dióda          & 5 V                 \newline SOT23-3  & 1 \\
+        \hline
+		L114             & Közös módusú fojtótekercs & 1 k$\Omega$ @ 100MHz \newline 2,5x2,0 mm & 1 \\
+        \hline
+        \hline
+		\textbf{IC12} & \textbf{ADUM131D} & \textbf{Induktív csatoló \newline SOIC16 }     & \textbf{1} \\
+        \hline
+		C121, C122       & Kerámia kondenzátor     & 100 nF / 100 V      \newline SMD0603  & 2 \\
+        \hline
+        \hline
+		\textbf{IC13} & \textbf{AP63205}  & \textbf{Buck-konverter (5V) \newline SOT23-6 } & \textbf{1} \\
+        \hline
+		C132             & Kerámia kondenzátor     & 100 nF / 100 V      \newline SMD0603  & 1 \\
+        \hline
+		C131, C133, C134 & Kerámia kondenzátor     & 10 \textmu F / 50 V \newline SMD1206  & 6 \\
+        \hline
+		R131             & Ellenállás              & 100 k$\Omega$       \newline SMD0603  & 1 \\
+        \hline
+		R132             & Ellenállás              & 20 k$\Omega$        \newline SMD0603  & 1 \\
+        \hline
+		L131             & Tekercs                 & 4,7 \textmu H       \newline 2,5x2,0 mm & 1 \\
+		\bottomrule
+	\end{tabular}
+	\caption[A választott alkatrészek (CAN)]{A választott alkatrészek: CAN-FD busz interfész}
+	\label{tab:CAN_alkatreszek}
+\end{table}
 
+\FloatBarrier
 %----------------------------------------------------------------------------
         \subsection{Mikrokontroller}
 %----------------------------------------------------------------------------
 
+A vezérlő központi eleme egy 32 bites STM32G474MET3 típusú\cite{} mikrokontroller. Ez az eszköz egy Arm\textsuperscript{\textregistered} 
+Cortex\textsuperscript{\textregistered}-M4 maggal, 512 KB flashmemóriával és 128 kB SRAM-mal rendelkezik. Az STM32G4-es sorozatú 
+mikrokontrollerek kifejezetten valós idejű szabályozó rendszerek igényeihez lettek fejlesztve, nagy mennyiségű analóg perifériával, 
+nagy felbontású timer (időzítő-számláló) perifériákkal és erős DSP utasítás készlettel vannak felszerelve. Ezt a sorozatot használta 
+a csapat az autókba fejlesztett összes elektronikai eszközben, és erre lett lefejlesztve a csapat által használt funkcióblokkos 
+szoftver rendszer is, amiről bővebben a \ref{sec:funkcioblokk}. fejezetben írok. Így adta magát, hogy ehhez a projekthez is ugyanezt 
+a mikrovezérlő családot használjam.\par
 
+A mikrovezérlőnek egy Würth CFXP-180 típusú\cite{} MHz-es saját frekvenciával rendelkező kvarc kristály oszcillátor adja a külső 
+órajelet, melynek a maximális hibája \mbox{$\pm$50,00 ppm}. Az oszcillátort a mikrokontroller erre a funkcióra kialakított 
+\mbox{OSC-IN} és \mbox{OSC-OUT} lábaira kötöttem rá, és mindkettőt elláttam egy 10 pF-os hangoló kondenzátorral.\par
+
+A boot mód hardveresen történő kiválasztásához a BOOT0 lábat egy 1 k$\Omega$-os ellenállással földpotenciálra húztam.\par
+
+A mikrokontroller programozása SWD-n keresztül történik. Ehhez a NRST, SWCLK és SWDIO lábakat 
+összekötöttem a programozó port megfelelő érintkezőivel. Az NRST-t 3,3 V feszültségre, az SWCLK-t földpotenciálra húztam egy-egy 
+\mbox{20 k$\Omega$}-os ellenállás segítségével, valamint mindhárom vonal el van látva 3,3 V-os ESD védő diódával.\par
+
+A tápfeszültség szűréséhez minden táp bemeneti lábnál elhelyeztem egy 100 nF nagyságú kondenzátort. Ezen kívül a táp oldalról egy 
+ferritgyöngyön keresztül vezettem a tápfeszültséget, illetve egy további ferritgyöngyöt és egy 10 nF-os kondenzátort alkalmaztam 
+a mikrokontroller analóg tápfeszültségének előállításához. A ferritgyöngyök mindkét oldalán egy-egy 1 \textmu F-os kondenzátort 
+helyeztem el. Az analóg tápnak a földjét is különválasztottam a mikrokontroller általános földelésétől, a zajcsökkentés, illetve 
+földhurkok kialakulásának megakadályozása érdekében. A mikrokontroller feszültség referenciáját a 100 nF-os kondenzátoron kívül 
+egy 1 \textmu F-ossal is elláttam.\par
+
+Az USB periféria a mikrokontroller \mbox{USB-DM} és \mbox{USB-DP} 5 V toleráns lábaira van kivezetve. A CAN-FD busz 
+interfészt az FDCAN2 perifériára kötöttem rá. A hőmérérséklet méréshez az SPI2, az SD kártyához az SPI3 és a nyomaték méréshez az 
+SPI4 perifériákat rendeltem hozzá. Az RS-485 busz interfésszel való kapcsolatot az USART2 periféria valósítja meg. Az enkóder 
+csatornáit a TIM3 timer kezeli, ez a timer rendelkezik speciális enkóder üzemmóddal. A digitális bemenetekre a TIM1 timer csatornáit 
+lehet rákötni opcionálisan. A digitális outputokon a PWM jelet külön timerek állítják elő, hogy felxibilisen lehessen állítani a 
+kimenő jel frekvenciáját. Ezekhez a TIM2, TIM16 és TIM17 timereket használtam fel.\par
+
+A perifériák kiosztása sornán (az USB-n kívül) sehol nem találtam szükségesnek 5 V toleráns lábak használatát, így ha vannak is 
+ilyenek a választott lábak között, ezt külön nem jelöltem.
+
+
+\begin{table}[!ht]
+	\footnotesize
+	\centering
+	\begin{tabular}{ m{3cm} | m{4cm} | m{4.5cm} | m{0.7cm} }
+		\toprule
+		Alkatrész kód & Típus & Tulajdonságok & Db \\
+		\midrule
+        \hline
+		\textbf{IC21} & \textbf{STM32G474MET3} & \textbf{32 bites mikrokontroller \newline LQFP80 }     & \textbf{1} \\
+        \hline
+		C211, C212, C221, C222, C231 & Kerámia kondenzátor     & 1 \textmu F / 50 V   \newline SMD0603  & 5 \\
+        \hline
+		C213-8, C223, C232, C261     & Kerámia kondenzátor     & 100 nF / 100 V       \newline SMD0603  & 9 \\
+        \hline
+		C223                         & Kerámia kondenzátor     & 10 nF / 100 V        \newline SMD0603  & 1 \\
+        \hline
+		R221                         & Ellenállás              & 0 $\Omega$           \newline SMD0603  & 1 \\
+        \hline
+		R241                         & Ellenállás              & 1 k$\Omega$          \newline SMD0603  & 1 \\
+        \hline
+		R261, R262                   & Ellenállás              & 20 k$\Omega$         \newline SMD0603  & 2 \\
+        \hline 
+		D261, D262                   & ESD védő dióda          & 3,3 V                \newline SOT23-3  & 2 \\
+        \hline
+		L211, L221                   & Ferritgyöngy            & 1 k$\Omega$ @ 100MHz \newline SMD0603  & 2 \\
+        \hline
+        \hline
+		\textbf{Q25} & \textbf{Kristály osszcillátor} & \textbf{8 MHz \newline 3,2x2,5 mm}              & \textbf{1} \\
+        \hline
+		C251, C252                   & Kerámia kondenzátor     & 10 pF / 50 V         \newline SMD0603  & 2 \\
+		\bottomrule
+	\end{tabular}
+	\caption[A választott alkatrészek (MCU)]{A választott alkatrészek: Mikrokontroller}
+	\label{tab:MCU_alkatreszek}
+\end{table}
+
+\FloatBarrier
 %----------------------------------------------------------------------------
         \subsection{PT100 hőmérséklet mérés}
 %----------------------------------------------------------------------------
 
+A vezérlőhöz 4db PT100-as ellenállás-hőmérő (RTD) kapcsolható, melyekkel a fékező ellenállások, csapágyak, illetve az erőmérő cella 
+hőmérsékletét lehet mérni biztonsági, illetve hőkompenzációs célból. Erre a feladatra egy ADS1248IPW típusú\cite{} 24 bites precíziós 
+delta-szigma átalakítót (ADC-t) használok, ami SPI buszon képes kommunikálni a mikrokontrollerrel.\par
+
+Az ADC ugyan olyan ferritgyöngyökből és kondenzátorokból álló tápszűrést kapott, mint a mikrokontroller. Az analóg részének 
+megtáplálását itt is leválasztottam az általános földelésről a zajszűrés és a földhurkok kialakulásának megelőzése végett.\par
+
+A mikrokontroller és az ADC közötti digitális kommunikációs vonalakra a nagyfrekvenciás zaj csökkentése, és a buszkonfliktus elleni 
+védelem érdekében 33 $\Omega$-os ellenállásokat tettem. A $\overline{\text{CS}}$ (chip select) és a $\overline{\text{RESET}}$ lábakat 
+a normál működéshez megfelelő logikai szintre húztam 20 k$\Omega$-os fel- illetve lehúzó ellenállások segítségével.\par
+
+A 
 
 
+\begin{table}[!ht]
+	\footnotesize
+	\centering
+	\begin{tabular}{ m{3cm} | m{5cm} | m{3.5cm} | m{0.7cm} }
+		\toprule
+		Alkatrész kód & Típus & Tulajdonságok & Db \\
+		\midrule
+        \hline
+		\textbf{IC31} & \textbf{ADS1248IPW} & \textbf{ 24bit ($\Delta$-$\Sigma$) ADC \newline TSSOP28 }     & \textbf{1} \\
+        \hline
+		C311, C312, C321, C322, C331 & Kerámia kondenzátor     & 1 \textmu F / 50 V   \newline SMD0603  & 5 \\
+        \hline
+		C313, C323, C332, C350, C360, C370, C380, C390 & Kerámia kondenzátor & 100 nF / 100 V \newline SMD0603  & 8 \\
+        \hline
+		C324, C351, C352, C361, C362, C371, C372, C381, C382, C391, C392 & Kerámia kondenzátor & 10 nF / 100 V \newline SMD0603 & 11 \\
+        \hline
+		R321                         & Ellenállás              & 0 $\Omega$           \newline SMD0603  & 1 \\
+        \hline
+		R342-8                       & Ellenállás              & 33 $\Omega$          \newline SMD0603  & 7 \\
+        \hline
+		R393                         & Ellenállás              & 470 $\Omega$         \newline SMD0603  & 1 \\
+        \hline
+		R391, R392                   & Ellenállás              & 5,1 k$\Omega$        \newline SMD0603  & 2 \\
+        \hline
+		R351, R352, R361, R362, R371, R372, R381, R382 & Ellenállás & 5,6 k$\Omega$   \newline SMD0603  & 8 \\
+        \hline
+		R390                         & Ellenállás              & 1 k$\Omega$ / 0.05\% \newline SMD0603  & 1 \\
+        \hline
+		R341, R349                   & Ellenállás              & 20 k$\Omega$         \newline SMD0603  & 2 \\
+        \hline
+		L311, L321                   & Ferritgyöngy            & 1 k$\Omega$ @ 100MHz \newline SMD0603  & 2 \\
+		\hline
+        \hline
+		\textbf{J-RTD} & \textbf{Molex Micro-Fit 3.0 csatlakozó} & \textbf{8 pin, 2 sor, 90° \newline 43045-0800} & \textbf{1} \\
+        \bottomrule
+	\end{tabular}
+	\caption[A választott alkatrészek (RTD)]{A választott alkatrészek: PT100 hőmérseklet mérés}
+	\label{tab:RTD_alkatreszek}
+\end{table}
+
+\FloatBarrier
 %----------------------------------------------------------------------------
         \subsection{Erőmérő cella illesztés}
 %----------------------------------------------------------------------------
@@ -401,20 +603,6 @@ nagyjából 6 V lehet.}, és egészen \mbox{2 A} áramerősségig terhelhető. A
 
 
 
-
-
-A vezérlőelektronikában is elhelyeztem biztonsító eszközöket, amik első sorban az áramkört védik az elektrosztatikus kisülések ellen, 
-de túláram illetve negatív és túl magas tápfeszültség elleni védelemmel el van látva az áramkör.\\
-Az összes kimenő jelvezetékre beépítettem egy-egy ESD diódát a megfelelő 3.3 V vagy 5V-os feszültségszintel.\\
-A NYÁK három helyen kap kívülről tápot: a belső tápkonvertereknél és a digitális kimeneteknél 24 V-ot, illetve a CAN-buszon 
-keresztül 12 V-ot. A tápkonverterek és a CAN esetében 500 mA, a digitális kimeneteknél pedig 2 A értékű olvadóbiztosítót helyeztem 
-el. Ezen kívül a 24 V-os bementek 28 V-os, a 12 V-os bemenet pedig 15 V-os maximális záróirányú üzemi feszültségű TVS diódát kaptak, 
-amik mind a túlfeszültség, mind a negatív feszültség ellen védenek. A negatív feszültség elleni védelmet mindhárom betápnál 
-kiegészítettem egy 100 V megengedett maximális zárófeeszültségű Schottky-diódával, amit sorosan helyeztem el a TVS dióda és a védett 
-áramkörök közé.\\
-A NYÁK-on található digitális ki- és bemenetek, amelyek 24 V feszültségről működnek, galvanikusan le vannak választva az áramkör 
-röbbi részéről 1,5 kV feszültségig. Hasonlóan van leválasztva a CAN-busz és az RS-485 kommunikációs modul is. Ezeknél az elsődleges 
-megfontolás a földhurkok létrejöttének elkerülése volt.\par
 
 %----------------------------------------------------------------------------
     \section{A nyomtatott áramköri lap elrendezése}

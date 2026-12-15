@@ -18,8 +18,27 @@ HMI - human machine interface
 NC - normally closed
 mA - miliamper
 ESD - electro-static discharge
+TVS - transient voltage supressor
 NYÁK -  nyomtatott áramkör
 LED - light emitting diode
 SD (kártya) - 
 CAN-FD - Controll Area Network Flexible Data-rate
 Mbps - Megabit / sec
+IC - integrált áramkör
+MCU - mikrokontroller
+PSU - power supply unit
+timer - időzítő-számlámló periféria
+DSP utasítás készlet - 
+ppm - part per million
+pin - tű/érintkező/láb
+SWD - serial wire debug
+PWM - impulzus szélesség moduláció
+RTD - ellenállás-hőmérő
+ENC - enkóder
+WHB - Wheatdtone-híd
+DI - digitális bemenet
+DO - digitális kimenet
+USB - univeral serial bus
+MB - modbus
+ADC - analóg-digitális átalakító
+SPI - 
