@@ -1,0 +1,39 @@
+(x: [0,7] vagy [0,15], y:[1,7])
+ADC_CTRL: _INAV | _CCV | _FULL | _DST (| _CREAD, ehhez meg kell oldani, hogy az SPI tudjon fogadni küldés nélkül is) , (?_CSEN,_DRDLY?)
+IO_CTRL_1: default
+IO_CTRL_2: default
+ERROR_EN: default ( vagy _ROM_CRC | _MM_CRC | _ADC_SAT | _ADC_CONV, ha RDY-t regiszterből olvasom )
+CHANNEL_x: default
+CONFIG_0: _128X | _REF1 | _OFF | _BIPOL
+CONFIG_y: default
+FILTER_0: FS[U] |
+FILTER_y: default
+GAIN_x: default
+OFFSET_x: default
+
+
+Filter:
+22 bitet tölt ki 128-as Gainnel az adat
+
+Fast sinc 4 (AVG)
+- FS = 1 (1200SPS)
+- 16.5 (13.7) bit
+- nem lehet gyorsítani
+
+Sinc4 Zero Latency (SINGLE_CYCLE)
+- FS = 4 (1200SPS)
+- 16 (13.2) bit
+- 4800SPS-ig lehet gyorsítani
+
+Sinc4 Zero Latency (SINGLE_CYCLE)
+- FS = 6 (1066.67SPS)
+- 16.3 (13.4) bit
+- 6400SPS-ig lehet gyorsítani
+
+Max effektív zaj:
+0,0051 [mV/N] * 0,05 [N] * 3,6 (V) = 0,918 uV
+
+
+
+Bence feldobox:
+3752820128

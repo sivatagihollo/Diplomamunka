@@ -126,7 +126,7 @@ ellenállás, amit a motorfékpadnál is használunk.\par
 %----------------------------------------------------------------------------
 \label{sec:sebessegmeres}
 A sebesség méréséhez egy kvadratikus enkódert választottam. Ez egy széles körben elterjedt enkóder típus, ami az iparban is 
-bevett technológiának számít. A \ref{sec:encoder} fejezetben részletesen foglalkozok a jelfeldolgozással, ami egyelőre fontos, 
+bevett technológiának számít. A \ref{sec:enc} fejezetben részletesen foglalkozok a jelfeldolgozással, ami egyelőre fontos, 
 hogy az enkóder felbontása 600 és 21600 ppr közé kell, hogy essen. Az alsó korlátozást az adja, hogy az enkódert pozíció mérésre 
 is szeretném használni, például a dugattyúk felső holtpontjának beállításához, vagy a nyomatéklüktetés méréséhez. Ehhez legalább 1°
 pontossággal kell a szöghelyzetet ismerni, és a 600 ppr nagyjából 0,01 radiános felbontást tesz lehetővé. A felső korlátozás a 
@@ -361,19 +361,20 @@ elektronika többi részével egy 1 M$\Omega$ nagyságú ellenállás és egy 10
 		Alkatrész kód & Típus & Tulajdonságok & Db \\
 		\midrule
         \hline
+		C100             & Kerámia kondenzátor     & 1000 pF / 2000 V    \newline SMD1206  & 1 \\
+        \hline
+		R100             & Ellenállás              & 1 M$\Omega$ / 1500 V \newline SMD1206 & 1 \\
+        \hline
+        \hline
 		\textbf{J-BUS1, J-BUS2} & \textbf{Molex Micro-Fit 3.0 csatlakozó} & \textbf{4 pin, 2 sor, 90° \newline 43045-0400} & \textbf{2} \\
         \hline
-		C100             & Kerámia kondenzátor     & 1000 pF / 2000 V  \newline SMD1206  & 1 \\
-        \hline
-		R100             & Ellenállás              & 1 M$\Omega$ / 1500 V \newline SMD1206  & 1 \\
-        \hline
-		F100             & Olvadó biztosító        & 500 mA            \newline SMD2512  & 1 \\
+		F100             & Olvadó biztosító        & 500 mA              \newline SMD2512  & 1 \\
         \hline
 		C101, C102       & Elektrolit kondenzátor  & 47 \textmu F / 35 V \newline D8       & 2 \\
         \hline
-		D101             & TVS dióda               & 15V               \newline SMB      & 1 \\
+		D101             & TVS dióda               & 15V                 \newline SMB      & 1 \\
         \hline
-		D102             & Schottky-dióda          & 100V              \newline SMA      & 1 \\
+		D102             & Schottky-dióda          & 100V                \newline SMA      & 1 \\
         \hline
         \hline
 		\textbf{IC11} & \textbf{MCP254FD} & \textbf{CAN szintillesztő \newline SOIC8 }     & \textbf{1} \\
@@ -496,7 +497,7 @@ ilyenek a választott lábak között, ezt külön nem jelöltem.
 %----------------------------------------------------------------------------
 
 A vezérlőhöz 4db PT100-as ellenállás-hőmérő (RTD) kapcsolható, melyekkel a fékező ellenállások, csapágyak, illetve az erőmérő cella 
-hőmérsékletét lehet mérni biztonsági, illetve hőkompenzációs célból. Erre a feladatra egy ADS1248IPW típusú\cite{} 24 bites precíziós 
+hőmérsékletét lehet mérni biztonsági, illetve hőkompenzációs célból. Erre a feladatra egy ADS1248IPW típusú\cite{} 24 bites, precíziós 
 delta-szigma átalakítót (ADC-t) használok, ami SPI buszon képes kommunikálni a mikrokontrollerrel.\par
 
 Az ADC ugyan olyan ferritgyöngyökből és kondenzátorokból álló tápszűrést kapott, mint a mikrokontroller. Az analóg részének 
@@ -506,8 +507,36 @@ A mikrokontroller és az ADC közötti digitális kommunikációs vonalakra a na
 védelem érdekében 33 $\Omega$-os ellenállásokat tettem. A $\overline{\text{CS}}$ (chip select) és a $\overline{\text{RESET}}$ lábakat 
 a normál működéshez megfelelő logikai szintre húztam 20 k$\Omega$-os fel- illetve lehúzó ellenállások segítségével.\par
 
-A 
+\begin{figure}[!ht]
+    \centering
+    \frame{\includegraphics[width=150mm, keepaspectratio]{figures/RC_filter.png}}
+    \captionsetup{justification=centering}
+    \caption[RC szűrő egy ADC csatornán]{RC szűrő egy ADC csatornán\\\scriptsize SBAA201A 2-1. ábra \cite{}}
+    \label{fig:RC_filter}
+\end{figure}
 
+Az ellenállás-hőmérők analóg illesztésénél a gyártó SBAA275A alkalmazási segédletének\cite{} 2.1-es fejezetében leírt két vezetékes 
+mérést valósítottam meg, alsó ági referencia méréssel. A referenciát egy 1 k$\Omega$ nagyságú, maximum 0,05\% tűréssel rendelkező 
+precíziós ellenálláson mérem, melynek a termikus együtthatója 10 ppm/°C (vagy kevesebb). A hőmérséklet mérést a leírásnak 
+megfelelően áramgerjesztéssel végzem, így a négy ellenállás-hőmérőt sorba kellett kötnöm, hogy mindegyiket ugyan azzal a 
+referenciával tudjam összehasonlítani. A követelményeknél megadott (-20; +350) °C-os tartományon számolva a gerjesztő áramot 
+1000 \textmu A-re, a programozható erősítést pedig 4-szeresre kell beállítani.\par
+
+A zavarások szűréséhez a gyártó SBAA201A alkalmazási segédletében leírt módszert alkalmaztam. Ehhez egy olyan alul áteresztő RC 
+szűrőt kellett terveznem, aminek az általam meghatározott legalább 10 SPS sebességnél az ADC belső FIR szűrőjének vágási 
+frekvenciájánál legalább 10-szer nagyobb a vágási frekvenciája. Az adatlap alapján az ADC -3 dB-hez tartozó vágási frekvenciája 
+4,76 Hz. Így a szűrő minimum vágási frekvenciáját $\text{f}_{\text{-3dB}} \eqsim$ 50 Hz-re kell beállítani. Az alkatrészek 
+kiválasztásánál a fő szempont, hogy a kereskedelmi forgalomban kapható szabványos elenállás és kapacitás értékekből olyan szűrőket 
+hozzak létre, amik az ellenállás-hőmérők ágain és a referencia ágán közel azonos vágási frekvenciával rendelkeznek. Ez garantálja, 
+hogy a referencia és a mért értékek közel azonos hibajellel legyenek terhelve, így a feszültség-arányos mérés megőrzi a pontosságát.\\
+A \ref{fig:RC_filter}. ábra mutatja a szűrő áramkör elvi felépítését. A mérő csatornáknál az R1 és R2 értékeket 5,6 k$\Omega$-nak, 
+a referenciánál pedig 5,1 k$\Omega$-nak választottam. A differenciális zajszűrésért felelős C$_{\text{IN}}$ kondenzátor értékét 
+100 nF-nak választottam meg, a közösmódusú zajszűrésért felelős C$_{\text{CM}}$ kondenzátorokat pedig az alkalmazási segédlet 
+ajánlására 10 nF-nak választottam. Az így kapott $\text{f}_{\text{-3dB}}$ vágási frekvencia a közös módusú zajra 139,25 Hz és 
+140,95 Hz között mozog a mérő csatornák esetében, az ellenállás-hőmérő ellenállás változásának függvényében. A referencia 
+$\text{f}_{\text{-3dB}}$ vágási frekvenciája 142,1 Hz lesz, így a kettő közötti különbség kisebb, mint 1\%.\par
+
+Az itt leírt eredményekhez a részletes számítások megtalálhatók a sematikus ábrákon. 
 
 \begin{table}[!ht]
 	\footnotesize
@@ -554,19 +583,200 @@ A
         \subsection{Erőmérő cella illesztés}
 %----------------------------------------------------------------------------
 
+Az erőmérő cellában egy Wheatston-híd ellenállás mérő kapcsolás található. Ennek feladata a cellában elhelyezett nyúlásmérő bélyeg 
+ellenállásának a mérése, ami a terhelés mértékével megközelítőleg lineárisan változik. Mivel az általam választott mérlegcella 
+méréshatára $\pm$20 kg, névleges érzékenysége pedig \mbox{2 mV/V}, ezért a kimeneti kapcsok között mért feszültséget 
+\mbox{0,05 mV/kg * V$_{\text{ref}}$} vagy \mbox{0,0051 mV/N * V$_{\text{ref}}$} skálázással tudom figyelembe venni. Mivel ez az 
+érték nagyon kicsi, ezért lehetőleg nagy (akár 500-szoros) erősítést kell a mérésnél alkalmazni, hogy a feldolgozó áramkör mérési 
+tartományát ki tudjam használni.\\
+Mindezek mellett a méréseket képesnek kell lennem akár 15 kSPS sebességgel is végeznem, ha a specifikációban szereplő nagyobbik 
+mintavételi frekvencia értéket is teljesíteni szeretném, mindezt legalább 0,01 Nm felbontással. A görgős fékpad esetében az erőmérő 
+cella erőkarja egyelőre még nem ismert paraméter, azonban feltételezhető, hogy a berendezés méretéből adódóan nem lesz hosszabb 
+\mbox{0,2 m}-nél. Így az erőmérés felbontása legalább 0,05 N kell, hogy legyen.\\
+Ezekhez a paraméterekhez választottam az AD7124-4 típusú\cite{} 24 bites, nagy sebességű, precíziós delta-szigma átalakítót (ADC-t), 
+ami akár 19200 SPS mintavételezési sebességgel is képes méréseket végezni. Ennek a belső programozható erősítője legfeljebb 
+\mbox{128-szoros} erősítésre képes, így az ADC teljes mérési tartományának 25,6 \%-át fogja kitölteni az erőmérő cella teljes mérési 
+tartománya.\par
 
+Mivel a mért feszültég értékek nagyon alacsonyak, a mérés robusztusságát azzal lehet növelni, hogy a lehető legnagyobb feszültséget 
+kapcsolom a cella bemeneti kapcsaira. A mérlegcella adatlapja 9-12 V feszültséget ajánl, ekkora feszültséget viszont nem lehet az 
+ADC-re közvetlenül rákötni, így a referencia feszültséget nagyon körülményes lenne előállítani. Az ADC analóg oldalára közvetlenül 
+ráköthető legmagasabb fezsültség 3,6 V, így első körben ezzel a feszültséggel számolva vizsgáltam meg az effektív zaj mértékét. Ezen 
+a feszültségszinten a legnagyobb megengedett effektív zaj 0,918 \textmu V kell, hogy legyen az előírt 0,05 N felbontáshoz. Az ADC 
+rendelkezik több féle digitális szűrővel is. Ezeknek az adatlapi leírása alapján a maximális mintavételi sebesség, ahol az effektív 
+mérési zaj kisebb a megadott értéknél, 4800 SPS és 9600 SPS között helyezkedik el, lineáris interpolációval számolva nagyjából 
+\mbox{7417 SPS}. Ezzel a mintavételi sebességgel 3,236° felbontással tudnék nyomatékot mérni. A megadott 15 kSPS mintevételi 
+sebesség mellett, ahol a felbontásom 1,6°, az effektív mérési zaj 2,1 \textmu V lesz, ami 0,114 N mérési felbontást tesz lehetővé. 
+Ez a rendkívül nagy mintavételi sebességet figyelembe véve még mindig nagyon pontos, így ezt a kialakítást megfelelő kompromusszumos 
+megoldásnak tartom a mérő rendszer egyszerűsége és a mérési pontosság között.\\
+Az elsődlegesen előírt 100 SPS mintavételi sebességnél az effektív zaj és a maximális zaj is kisebb lesz a megengedett 
+\mbox{0,918 \textmu V} értéknél. Az általam választott filter és mintavételezési sebesség által biztosított mérési pontosságról és 
+felbontásról a \ref{sec:whb}. fejezetben írok részletesebben.\par
+
+Az ADC hasonló ferritgyöngyökből és kondenzátorokból álló tápszűrést kapott, mint a mikrokontroller vagy a hőmérséklet méréshez 
+használt ADC. A különbség itt az adja, hogy az ADC analóg részét 3,6 V-ról, míg a digitális busz interfészt 3,3 V-ról tápláltam meg. 
+A 3,6 V feszültség előállításához egy rendkívül alacsony zajszintű lineáris feszültség szabályozót választottam, amiről részletesen 
+a \ref{sec:psu}. fejezetben írok. További zajszűréshez az adatlap előírta egy-egy 100 nF nagyságú kondenzátor beekötését az analóg 
+illetve digitális föld láb, és egy-egy kifejezetten erre a célra használatos láb közé, így ezeket is beépítettem.\par
+
+A digitális kommunikációs vonalakat a hőmérséklet méréshez hasonlóan itt is elláttam 33 $\Omega$ nagyságú ellenállásokkal, valamint 
+a $\overline{\text{SYNC}}$ és $\overline{\text{CS}}$ lábakhoz is bekötöttem a szükséges 20 k$\Omega$-os felhúzó ellenállásokat.\par
+
+A mérő vonalakat ugyan olyan RC szűrővel láttam el, mint ami a \ref{fig:RC_filter}. ábrán is látható. A referencia mérést is ehhez 
+hasonlóan alakítottam ki azzal a különbséggel, hogy mivel az egyik vonal alalpból földpotenciálon van, így a közösmódusú 
+zajszűréshez használt kondenzátorokat elhagyhattam. Itt is fontos szempont volt, hogy a két szűrőnek a vágási frekvenciája közel 
+azonos legyen. A vágási frekvenciák számításához azonban nem találtam megfelelő alkalmazási segédletet, így kénytelen voltam 
+felírni a frekvencia átviteli függvényeket, és abból meghatározni a -3 dB-hez tartozó vágási frekvenciákat.\\
+
+...\\
+*freq átviteli fv-ek*\\
+...\\
+
+Mivel ez az ADC nem rendelkezik bemeneti FIR szűrővel, így a minimális vágási frekvenciát a mintavételi sebesség tízszereseként 
+definiálom.
+
+...\\
+*alkatrész választások*\\
+...\\
+
+
+
+\begin{table}[!ht]
+	\footnotesize
+	\centering
+	\begin{tabular}{ m{3cm} | m{5cm} | m{3.5cm} | m{0.7cm} }
+		\toprule
+		Alkatrész kód & Típus & Tulajdonságok & Db \\
+		\midrule
+        \hline
+		\textbf{IC51} & \textbf{AD7124-4} & \textbf{ 24bit ($\Delta$-$\Sigma$) ADC \newline high speed, TSSOP24} & \textbf{1} \\
+        \hline
+		C511, C512, C521, C522, C531 & Kerámia kondenzátor     & 1 \textmu F / 50 V   \newline SMD0603  & 5 \\
+        \hline
+		C513, C523, C532, C541, C542, C550, C560 & Kerámia kondenzátor & 100 nF / 100 V \newline SMD0603  & 7 \\
+        \hline
+		C524, C561, C562             & Kerámia kondenzátor     & 10 nF / 100 V        \newline SMD0603  & 3 \\
+        \hline
+		R521                         & Ellenállás              & 0 $\Omega$           \newline SMD0603  & 1 \\
+        \hline
+		R543-7                       & Ellenállás              & 33 $\Omega$          \newline SMD0603  & 5 \\
+        \hline
+		R551, R552                   & Ellenállás              & $\Omega$        \newline SMD0603  & 2 \\
+        \hline
+		R561, R562                   & Ellenállás              & $\Omega$        \newline SMD0603  & 2 \\
+        \hline
+		R541, R542                   & Ellenállás              & 20 k$\Omega$         \newline SMD0603  & 2 \\
+        \hline
+		L511, L521                   & Ferritgyöngy            & 1 k$\Omega$ @ 100MHz \newline SMD0603  & 2 \\
+		\hline
+        \hline
+		\textbf{J-WHB} & \textbf{Molex Micro-Fit 3.0 csatlakozó} & \textbf{4 pin, 2 sor, 90° \newline 43045-0400} & \textbf{1} \\
+        \bottomrule
+	\end{tabular}
+	\caption[A választott alkatrészek (WHB)]{A választott alkatrészek: Erőmérő cella analóg illesztése}
+	\label{tab:WHB_alkatreszek}
+\end{table}
+
+\FloatBarrier
 %----------------------------------------------------------------------------
         \subsection{Általános (digitális) bemenetek}
 %----------------------------------------------------------------------------
 
 
 
+
+\begin{table}[!ht]
+	\footnotesize
+	\centering
+	\begin{tabular}{ m{2.5cm} | m{5cm} | m{4cm} | m{0.7cm} }
+		\toprule
+		Alkatrész kód \newline (x = 1 ... 4) & Típus & Tulajdonságok & Db \\
+		\midrule
+        \hline
+		C700    & Kerámia kondenzátor & 1000 pF / 2000 V \newline SMD1206 & 1 \\
+        \hline
+		R700    & Ellenállás          & 1 M$\Omega$ / 1500 V \newline SMD1206 & 1 \\
+        \hline
+        \hline
+		\textbf{OP7x} & \textbf{Toshiba TLP185(GRL-TL,SE} & \textbf{Optocsatoló, 3750 V \newline SOIC6-W4} & \textbf{4} \\
+        \hline
+		C7x1    & Kerámia kondenzátor & 100 nF / 100 V \newline SMD0603  & 4 \\
+        \hline
+		R7x1    & Ellenállás          & 2 k$\Omega$    \newline SMD1206  & 4 \\
+        \hline
+		R7x2    & Ellenállás          & 470 $\Omega$   \newline SMD0603  & 4 \\
+        \hline
+		R7x3    & Ellenállás          & 3,3 k$\Omega$  \newline SMD0603  & 4 \\
+        \hline
+		R7x4   & Ellenállás          & 1 k$\Omega$    \newline SMD0603  & 4 \\
+        \hline 
+		D7x1    & Zener-dióda         & 10 V           \newline MiniMELF & 4 \\
+        \hline 
+		D7x2    & Zener-dióda         & 5.6 V          \newline MiniMELF & 4 \\
+		\hline
+        \hline
+		\textbf{J-INPUT} & \textbf{Sorkapocs} & \textbf{5 pin, 250 V, 24 A \newline 26,4x14,4 mm (p = 5 mm)} & \textbf{1} \\
+        \bottomrule
+	\end{tabular}
+	\caption[A választott alkatrészek (DI)]{A választott alkatrészek: Digitális bemenetek}
+	\label{tab:DI_alkatreszek}
+\end{table}
+
+\FloatBarrier
 %----------------------------------------------------------------------------
         \subsection{Általános (digitális) kimenetek}
 %----------------------------------------------------------------------------
 
 
 
+
+
+\begin{table}[!ht]
+	\footnotesize
+	\centering
+	\begin{tabular}{ m{2.5cm} | m{5cm} | m{4cm} | m{0.7cm} }
+		\toprule
+		Alkatrész kód \newline (x = 1 ... 3) & Típus & Tulajdonságok & Db \\
+		\midrule
+        \hline
+		C800    & Kerámia kondenzátor           & 1000 pF / 2000 V \newline SMD1206 & 1 \\
+        \hline
+		R800    & Ellenállás                    & 1 M$\Omega$ / 1500 V \newline SMD1206 & 1 \\
+        \hline
+        \hline
+		\textbf{OP8x} & \textbf{Toshiba TLP185(GRL-TL,SE} & \textbf{Optocsatoló, 3750 V \newline SOIC6-W4} & \textbf{3} \\
+        \hline
+		R8x1        & Ellenállás                & 3,3 k$\Omega$  \newline SMD0603  & 3 \\
+        \hline
+		R8x2        & Ellenállás                & 430 $\Omega$   \newline SMD0603  & 3 \\
+        \hline
+		R8x3        & Ellenállás                & 2,7 k$\Omega$  \newline SMD1206  & 3 \\
+        \hline
+		R8x4        & Ellenállás                & 2 k$\Omega$    \newline SMD1206  & 3 \\
+        \hline 
+		D8x1        & Schottky-dióda            & 100 V          \newline SMA      & 3 \\
+        \hline 
+		D8x2        & Zener-dióda               & 10 V           \newline MiniMELF & 3 \\
+        \hline 
+		T8x1        & N-MOS FET                 & 30 V           \newline SOT23-3  & 3 \\
+        \hline 
+		T8x2        & P-MOS FET                 & 100 V          \newline TO-220   & 3 \\
+		\hline
+        \hline
+		\textbf{J-OUTPUT} & \textbf{Sorkapocs} & \textbf{5 pin, 250 V, 24 A \newline 26,4x14,4 mm, p = 5 mm} & \textbf{1} \\
+        \hline
+		F801        & Olvadó biztosító          & 500 mA         \newline SMD2512  & 1 \\
+        \hline
+		C801, C802  & Elektrolit kondenzátor    & 47 \textmu F / 35 V \newline D8  & 2 \\
+        \hline
+		D801        & TVS dióda                 & 28V            \newline SMB      & 1 \\
+        \bottomrule
+	\end{tabular}
+	\caption[A választott alkatrészek (DO)]{A választott alkatrészek: Digitális kimenetek}
+	\label{tab:DO_alkatreszek}
+\end{table}
+
+\FloatBarrier
 %----------------------------------------------------------------------------
         \subsection{RS-485 busz interfész}
 %----------------------------------------------------------------------------
@@ -579,6 +789,38 @@ A
 
 
 
+
+\begin{table}[!ht]
+	\footnotesize
+	\centering
+	\begin{tabular}{ m{2.5cm} | m{5cm} | m{3.5cm} | m{0.7cm} }
+		\toprule
+		Alkatrész kód \newline (x = 3 ... 5) & Típus & Tulajdonságok & Db \\
+		\midrule
+        \hline
+		\textbf{OP10x2} & \textbf{ISL3280E} & \textbf{RS-422 szintillesztő \newline SOT23-5} & \textbf{3} \\
+        \hline
+		C10x1       & Kerámia kondenzátor       & 100 nF / 100 V \newline SMD0603  & 3 \\
+        \hline
+		R10x1       & Ellenállás                & 120 $\Omega$   \newline SMD1206  & 3 \\
+        \hline
+		R10x2       & Ellenállás                & 100 $\Omega$   \newline SMD0603  & 3 \\
+        \hline 
+		D10x1       & ESD védő dióda            & 5 V            \newline SOT32-3  & 3 \\
+		\hline
+        \hline
+		\textbf{J-ENC} & \textbf{Molex Micro-Fit 3.0 csatlakozó} & \textbf{12 pin, 2 sor, 90° \newline 43045-1200} & \textbf{1} \\
+        \hline
+		C1061, C1063 & Kerámia kondenzátor      & 1 \textmu F / 50 V \newline SMD0603 & 2 \\
+        \hline
+		C1062, C1064 & Kerámia kondenzátor      & 100 nF / 100 V \newline SMD0603  & 2 \\
+        \bottomrule
+	\end{tabular}
+	\caption[A választott alkatrészek (ENC)]{A választott alkatrészek: Kvadratikus enkóder}
+	\label{tab:ENC_alkatreszek}
+\end{table}
+
+\FloatBarrier
 %----------------------------------------------------------------------------
         \subsection{USB kapcsolat}
 %----------------------------------------------------------------------------
@@ -599,7 +841,7 @@ A
 %----------------------------------------------------------------------------
         \subsection{Tápellátás}
 %----------------------------------------------------------------------------
-
+\label{sec:psu}
 
 
 

@@ -42,3 +42,7 @@ USB - univeral serial bus
 MB - modbus
 ADC - analóg-digitális átalakító
 SPI - 
+SPS - sample / sec
+V$_{\text{ref}}$} - WHB Vref
+LDO - low-dropout voltage regulator
+FET - field effect transistor
