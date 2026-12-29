@@ -326,7 +326,7 @@ alkalmazni. A jelfeldolgozó áramkör védelmének érdekében beépítettem mi
 védő diódát. Továbbá a zajszűrés éredekében elláttam a jelvezetékeket egy közös módusú fojtótekerccsel, és egy-egy 10 pF nagyságú 
 kondenzátorral.\par
 
-A CAN buszon jövő differenciális jel átalakítását egy MCP254FD típusú\cite{} vonalillesztő IC végzi. Ugyan ezt a modell került 
+A CAN buszon jövő differenciális jel átalakítását egy MCP254FD típusú\cite{} vonalillesztő integrált áramkör (IC) végzi. Ugyan ezt a modell került 
 beépítésre a csapat által készített korábbi NYÁK-okba is. Megbízhatóan működik akár 8 Mbps sebességnél is, és a mikrokontroller 
 felőli oldala megtáplálható az 5 V-os buszfeszültségénél alacsonyabb feszültségekről is, egészen 1,7 V-ig. A mostani alkalmazásban 
 mindkét oldala 5 V-os tápfeszültséget kapott. Ennek oka, hogy a CAN interfész galvanikusan le lett választva a NYÁK többi részéről 
@@ -349,7 +349,7 @@ A kimenő ágra az adatlap egy LC szűrő hozzáadását javasolta. Az induktivi
 választottam, a kapacitást pedig 2x22 \textmu F-ról 4x10\textmu F-ra cseréltem azért, hogy az alkatrész költségeken spóroljak.\par
 
 A galvanikus leválasztás egy ADUM131D típusú\cite{} három csatornás induktív csatolóval valósítottam meg. Ez az IC 3,75 kV-ig képes 
-izolálni, és 150 Mbps garantált átviteli sebességgel rendelkezik. A leválasztott CAN interfészt nagyfrekvenciásan összekötöttem az 
+izolálni, és 150 Mbps garantált jelátviteli sebességgel rendelkezik. A leválasztott CAN interfészt nagyfrekvenciásan összekötöttem az 
 elektronika többi részével egy 1 M$\Omega$ nagyságú ellenállás és egy 1000 pF nagyságú kondenzátor segítségével, amik együttesen 
 1,5 kV feszültségkülönbséget képesek elviselni.
 
@@ -418,6 +418,7 @@ elektronika többi részével egy 1 M$\Omega$ nagyságú ellenállás és egy 10
 %----------------------------------------------------------------------------
         \subsection{Mikrokontroller}
 %----------------------------------------------------------------------------
+\label{sec:mcu}
 
 A vezérlő központi eleme egy 32 bites STM32G474MET3 típusú\cite{} mikrokontroller. Ez az eszköz egy Arm\textsuperscript{\textregistered} 
 Cortex\textsuperscript{\textregistered}-M4 maggal, 512 KB flashmemóriával és 128 kB SRAM-mal rendelkezik. Az STM32G4-es sorozatú 
@@ -425,9 +426,9 @@ mikrokontrollerek kifejezetten valós idejű szabályozó rendszerek igényeihez
 nagy felbontású timer (időzítő-számláló) perifériákkal és erős DSP utasítás készlettel vannak felszerelve. Ezt a sorozatot használta 
 a csapat az autókba fejlesztett összes elektronikai eszközben, és erre lett lefejlesztve a csapat által használt funkcióblokkos 
 szoftver rendszer is, amiről bővebben a \ref{sec:funkcioblokk}. fejezetben írok. Így adta magát, hogy ehhez a projekthez is ugyanezt 
-a mikrovezérlő családot használjam.\par
+a mikrokontroller családot használjam.\par
 
-A mikrovezérlőnek egy Würth CFXP-180 típusú\cite{} MHz-es saját frekvenciával rendelkező kvarc kristály oszcillátor adja a külső 
+A mikrokontrollernek egy Würth CFXP-180 típusú\cite{} MHz-es saját frekvenciával rendelkező kvarc kristály oszcillátor adja a külső 
 órajelet, melynek a maximális hibája \mbox{$\pm$50,00 ppm}. Az oszcillátort a mikrokontroller erre a funkcióra kialakított 
 \mbox{OSC-IN} és \mbox{OSC-OUT} lábaira kötöttem rá, és mindkettőt elláttam egy 10 pF-os hangoló kondenzátorral.\par
 
@@ -586,7 +587,7 @@ Az itt leírt eredményekhez a részletes számítások megtalálhatók a semati
 Az erőmérő cellában egy Wheatston-híd ellenállás mérő kapcsolás található. Ennek feladata a cellában elhelyezett nyúlásmérő bélyeg 
 ellenállásának a mérése, ami a terhelés mértékével megközelítőleg lineárisan változik. Mivel az általam választott mérlegcella 
 méréshatára $\pm$20 kg, névleges érzékenysége pedig \mbox{2 mV/V}, ezért a kimeneti kapcsok között mért feszültséget 
-\mbox{0,05 mV/kg * V$_{\text{ref}}$} vagy \mbox{0,0051 mV/N * V$_{\text{ref}}$} skálázással tudom figyelembe venni. Mivel ez az 
+\mbox{0,05 [mV/V\,kg] $\cdot$ V$_{\text{ref}}$} vagy \mbox{0,0051 [mV/V\,N] $\cdot$ V$_{\text{ref}}$} skálázással tudom figyelembe venni. Mivel ez az 
 érték nagyon kicsi, ezért lehetőleg nagy (akár 500-szoros) erősítést kell a mérésnél alkalmazni, hogy a feldolgozó áramkör mérési 
 tartományát ki tudjam használni.\\
 Mindezek mellett a méréseket képesnek kell lennem akár 15 kSPS sebességgel is végeznem, ha a specifikációban szereplő nagyobbik 
@@ -610,7 +611,7 @@ sebesség mellett, ahol a felbontásom 1,6°, az effektív mérési zaj 2,1 \tex
 Ez a rendkívül nagy mintavételi sebességet figyelembe véve még mindig nagyon pontos, így ezt a kialakítást megfelelő kompromusszumos 
 megoldásnak tartom a mérő rendszer egyszerűsége és a mérési pontosság között.\\
 Az elsődlegesen előírt 100 SPS mintavételi sebességnél az effektív zaj és a maximális zaj is kisebb lesz a megengedett 
-\mbox{0,918 \textmu V} értéknél. Az általam választott filter és mintavételezési sebesség által biztosított mérési pontosságról és 
+\mbox{0,918 \textmu V} értéknél. Az általam beprogramozott filter és mintavételezési sebesség által biztosított mérési pontosságról és 
 felbontásról a \ref{sec:whb}. fejezetben írok részletesebben.\par
 
 Az ADC hasonló ferritgyöngyökből és kondenzátorokból álló tápszűrést kapott, mint a mikrokontroller vagy a hőmérséklet méréshez 
@@ -780,13 +781,154 @@ definiálom.
 %----------------------------------------------------------------------------
         \subsection{RS-485 busz interfész}
 %----------------------------------------------------------------------------
+\label{sec:rs485}
+
+Az RS-485 busz interfész a frekvenciaváltóval való kommunikációhoz került beépítésre. A frekvenciaváltó 
+\mbox{1,2 - 115,2 kbps} sebeségekkel képes kommunikálni. Az adatlapból nem derül ki, hogy a frekvenciaváltó busz
+interfésze földfüggetlen-e, így a függetlenítést a vezérlő oldalon mindenképp meg kellett valósítanom. Ezen kívül 
+a frekvenciaváltó nem rendelkezik fix DC tápfeszültség kivezetéssel, így az interfész megtáplálása is a vezérlő 
+felől kellett jöjjön. Ezeket a kritériumokat az Analog Devices ADM2587-E típusú\cite{} vonalillesztő IC maradéktalanul 
+kielégíti. Ez egy galvanikusan leválasztott tápegységet, és három, induktív csatolókkal galvanikusan leválasztott 
+jelvonalat tartalmaz, amely \mbox{15 kV-ig} védve van az elektrosztatikus kisülések ellen, valamint \mbox{2500 V} 
+effektív feszültséget képes izolálni akár egy percig is.\\
+Az IC maximális garantált jelátviteli sebessége 500 kbps, ami bőven elég a frekvenciaváltóval történő kommunikációhoz.\par
+
+Az előállított galvanikusan leválasztott tápfeszültséget illetve a hozzá tartozó földvonalat mindenképp szűrni kell 
+nagyfrekvenciás zaj ellen. Az adatlap pontos instrukciókat ad a tervezéshez, hogy az áramkör az EN55022 rádiófrekvenciás 
+zavarkibocsátást szabályozó szabványnak megfeleljen. Ezek alapján az instrukciók alapján választottam meg az alkatrészeket, 
+valamint az elrendezést is, amit a \ref{sec:elrendezes}. fejezetben részletezek. Az alkatrészek több szűrő kondenzátort, 
+illetve két ferritgyöngyöt is magukban foglalnak, amelyek egy része a mikrokontroller felőli oldalon, a többi pedig az izolált 
+táp felőli oldalon kerültek elhelyezésre.\par
+
+A CAN-FD buszhoz hasonlóan, az RS-485 kommunikáció fizikai rétegének is fontos eleme a vonalak végét lezáró 120 $\Omega$-os 
+ellenállás. A jelfeldolgozó áramkör védelmének érdekében beépítettem mindkét jelvezetékre egy-egy 5 V zárófeszültségű ESD 
+ellen védő diódát. Továbbá a zajszűrés éredekében elláttam a jelvezetékeket egy közös módusú fojtótekerccsel, és egy-egy 
+10 pF nagyságú kondenzátorral.\par
+
+A nagyfrekvenciás összekötést a korábbiakhoz hasonlóan, egy 1 M$\Omega$ nagyságú ellenállás és egy 1000 pF nagyságú kondenzátor 
+segítségével valósítottam meg.
 
 
+\begin{table}[!ht]
+	\footnotesize
+	\centering
+	\begin{tabular}{ m{3cm} | m{5cm} | m{3.5cm} | m{0.7cm} }
+		\toprule
+		Alkatrész kód & Típus & Tulajdonságok & Db \\
+		\midrule
+        \hline
+		C900                    & Kerámia kondenzátor     & 1000 pF / 2000 V    \newline SMD1206  & 1 \\
+        \hline
+		R900                    & Ellenállás              & 1 M$\Omega$ / 1500 V \newline SMD1206 & 1 \\
+        \hline
+        \hline
+		\textbf{IC91} & \textbf{ADM2587-E} & \textbf{RS-485 szintillesztő \newline SOIC20-W} & \textbf{1} \\
+        \hline
+		C914, C917              & Kerámia kondenzátor     & 10 \textmu F / 50 V \newline SMD1206  & 2 \\
+        \hline
+		C913, C915, C918, C919  & Kerámia kondenzátor     & 100 nF / 100 V      \newline SMD0603  & 4 \\
+        \hline
+		C916, C9110             & Kerámia kondenzátor     & 10 nF / 50 V        \newline SMD0603  & 2 \\
+        \hline
+		C911, C912              & Kerámia kondenzátor     & 10 pF / 50 V        \newline SMD0603  & 2 \\
+        \hline
+		R911                    & Ellenállás              & 120 $\Omega$        \newline SMD1206  & 1 \\
+        \hline 
+		D911                    & ESD védő dióda          & 5 V                 \newline SOT23-3  & 1 \\
+        \hline
+		L911                    & Közös módusú fojtótekercs & 1 k$\Omega$ @ 100MHz \newline 2,5x2,0 mm & 1 \\
+        \hline
+		L912, L913              & Ferritgyöngy            & 1 k$\Omega$ @ 100MHz \newline SMD0603 & 2 \\
+		\hline
+        \hline
+		\textbf{J-RS485} & \textbf{Molex Micro-Fit 3.0 csatlakozó} & \textbf{4 pin, 2 sor, 90° \newline 43045-0400} & \textbf{1} \\
+        \bottomrule
+	\end{tabular}
+	\caption[A választott alkatrészek (RS485)]{A választott alkatrészek: RS-485 busz interfész}
+	\label{tab:MB_alkatreszek}
+\end{table}
+ 
+\FloatBarrier
+%----------------------------------------------------------------------------
+        \subsection{USB kapcsolat}
+%----------------------------------------------------------------------------
+\label{sec:usb}
 
+Az STM32G4 mikrokontrollerek fel vannak szerelve teljes sebességű USB 2.0 eszköz interfésszel. Az USB perifériához, ahogy 
+azt a \ref{sec:mcu}. fejezetben is említettem, a mikrokontroller előre meghatározott \mbox{USB-DM} és \mbox{USB-DP} lábain 
+keresztül lehet hozzáférni. Ezek a lábak alkalmasak az USB kommunikációval járó jelszintek tolerálására. Így az ezekhez 
+tartozó jelvezetékekhez 5 V zárófeszültségű ESD ellen védő diódákon kívül semmilyen más szűrő vagy jelfeldolgozó áramkört 
+nem kellett beépítenem.\\
+A vezérlőbe egy USB Type-C csatlakozót terveztem bele, hogy ne kelljen speciális kábelt használni a HMI csatlakoztatásához. 
+A mikrokontroller USB perifériáját UFP (Upstream Facing Port) üzemmódban szeretném működtetni, hogy USB eszközként jelenjen 
+meg egy személyi számítógép eszközkezelőjében. Így a csatlakozó CC1 és CC2 csatornáit a szabvány szerint\cite{} 5,1 k$\Omega$-os 
+ellenállásokkal földpotenciálra húztam.\par
+
+
+\begin{table}[!ht]
+	\footnotesize
+	\centering
+	\begin{tabular}{ m{2.5cm} | m{4cm} | m{4.5cm} | m{0.7cm} }
+		\toprule
+		Alkatrész kód  & Típus & Tulajdonságok & Db \\
+		\midrule
+        \hline
+		\textbf{J-USB} & \textbf{USB-C csatlakozó} & \textbf{16 pin, 5 A \newline TYPE-C 16PIN 2MD(073)} & \textbf{1} \\
+        \hline
+		R1011, R1012   & Ellenállás                & 5,1 k$\Omega$  \newline SMD0603  & 2 \\
+        \hline 
+		D1011          & ESD védő dióda            & 5 V            \newline SOT32-3  & 1 \\
+        \bottomrule
+	\end{tabular}
+	\caption[A választott alkatrészek (USB)]{A választott alkatrészek: USB kapcsolat}
+	\label{tab:USB_alkatreszek}
+\end{table}
+
+\FloatBarrier
+%----------------------------------------------------------------------------
+        \subsection{SD kártya illesztés}
+%----------------------------------------------------------------------------
+\label{sec:sd}
+
+Fontosnak tartottam egy belső adattároló beépítését is, amire nagyobb mennyiségű adatot lehet elmenteni valós időben, mint 
+amennyit az USB kommunikáció adatátviteli sebessége megenged. Ezen kívül belső diagnosztikai funkciót is elláthat ez az 
+adattároló, és az applikáció szintű programkódot is lehet ezen tárolni. Erre a feladatra egy SD kártyát választottam, mivel 
+viszonylag egyszerűen, SPI buszon keresztül lehet hozzáférni, nagy mennyiségű (több GB) adat fér rá, valamint könnyen 
+olvasható és írható személyi számítógépekkel is.\par
+
+Ezért a vezérlőbe beépítettem egy microSD kártya foglalatot, a szükséges kiegészítő elektronikákkal együtt. Ez utóbbiak egy 
+1 \textmu F és egy 100 nF nagyságú tápszűrő kondenzátort, három 20 k$\Omega$ nagyságú felhúzó ellenállást (a $\overline{\text{CS}}$ 
+és a nem használt DAT1 és DAT2 vonalakon) és az SPI vonalakra kötött 3,3 V zárófeszültségű ESD ellen védő diódákat takarnak.
+
+
+\begin{table}[!ht]
+	\footnotesize
+	\centering
+	\begin{tabular}{ m{3.5cm} | m{4cm} | m{3.5cm} | m{0.7cm} }
+		\toprule
+		Alkatrész kód  & Típus & Tulajdonságok & Db \\
+		\midrule
+        \hline
+		\textbf{J-SDCARD} & \textbf{microSD kártya foglalat} & \textbf{kihajtható fedelű \newline Molex 47219-2001} & \textbf{1} \\
+        \hline
+		C1021               & Kerámia kondenzátor       & 1 \textmu F / 16 V    \newline SMD0603  & 1 \\
+        \hline
+		C1022               & Kerámia kondenzátor       & 100 nF / 100 V        \newline SMD0603  & 1 \\
+        \hline
+		R1021, R1022, R1023 & Ellenállás                & 20 k$\Omega$          \newline SMD0603  & 3 \\
+        \hline 
+		D1021, D1022        & ESD védő dióda            & 3,3 V                 \newline SOT32-3  & 2 \\
+        \bottomrule
+	\end{tabular}
+	\caption[A választott alkatrészek (SD)]{A választott alkatrészek: SD kártya illesztés}
+	\label{tab:SD_alkatreszek}
+\end{table}
+
+\FloatBarrier
 %----------------------------------------------------------------------------
         \subsection{Kvadratikus enkóder illesztés}
 %----------------------------------------------------------------------------
-
+\label{sec:qenc}
 
 
 
@@ -822,22 +964,35 @@ definiálom.
 
 \FloatBarrier
 %----------------------------------------------------------------------------
-        \subsection{USB kapcsolat}
-%----------------------------------------------------------------------------
-
-
-%----------------------------------------------------------------------------
-        \subsection{SD kártya illesztés}
-%----------------------------------------------------------------------------
-
-
-
-%----------------------------------------------------------------------------
         \subsection{Teszt és állapot visszajelző LED-ek}
 %----------------------------------------------------------------------------
 
+A mikrokontroller összeszerelés közben történő teszteléséhez, valamint későbbi diagnosztikai funkciókhoz két
+állapot visszajelző LED-et helyeztem el a NYÁK-on. A LED-ek elé 470 $\Omega$ nagyságú áramkorlátozó ellenállást 
+helyeztem, amiknek a mikrokontroller felé eső forrasztási felülete használható mérési pontként, a mikrokontroller 
+helyes működésének ellenőrzéséhez a beültetést követően.\par
 
 
+\begin{table}[!ht]
+	\footnotesize
+	\centering
+	\begin{tabular}{ m{3.5cm} | m{4cm} | m{3.5cm} | m{0.7cm} }
+		\toprule
+		Alkatrész kód  & Típus & Tulajdonságok & Db \\
+		\midrule
+        \hline
+		R1071, R1072    & Ellenállás    & 470 $\Omega$      \newline SMD0603  & 2 \\
+        \hline 
+		D1071           & SMD LED       & 625 nm, 250 mcd   \newline SMD0603  & 1 \\
+        \hline 
+		D1072           & SMD LED       & 520 nm, 430 mcd   \newline SMD0603  & 1 \\
+        \bottomrule
+	\end{tabular}
+	\caption[A választott alkatrészek (LED)]{A választott alkatrészek: Állapot visszajelző LED-ek}
+	\label{tab:LED_alkatreszek}
+\end{table}
+
+\FloatBarrier
 %----------------------------------------------------------------------------
         \subsection{Tápellátás}
 %----------------------------------------------------------------------------
@@ -849,6 +1004,9 @@ definiálom.
 %----------------------------------------------------------------------------
     \section{A nyomtatott áramköri lap elrendezése}
 %----------------------------------------------------------------------------
+\label{sec:elrendezes}
+
+
 miért pont oda hánytam le az alkatrészeket,
 rétegek,
 RS485 földkitöltési része,

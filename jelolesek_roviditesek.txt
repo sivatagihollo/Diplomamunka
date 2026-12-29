@@ -21,7 +21,7 @@ ESD - electro-static discharge
 TVS - transient voltage supressor
 NYÁK -  nyomtatott áramkör
 LED - light emitting diode
-SD (kártya) - 
+SD (kártya) - Secure Digital Card
 CAN-FD - Controll Area Network Flexible Data-rate
 Mbps - Megabit / sec
 IC - integrált áramkör
@@ -46,3 +46,7 @@ SPS - sample / sec
 V$_{\text{ref}}$} - WHB Vref
 LDO - low-dropout voltage regulator
 FET - field effect transistor
+kbps - kilobit/sec
+UFP - Upstream Facing Port (USB device)
+nm -  nanométer
+mcd - mili kandela
