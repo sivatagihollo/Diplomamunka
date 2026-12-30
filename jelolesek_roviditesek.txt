@@ -50,3 +50,4 @@ kbps - kilobit/sec
 UFP - Upstream Facing Port (USB device)
 nm -  nanométer
 mcd - mili kandela
+PSSR - tápzajelnyomási tényező (power supply rejection ratio)

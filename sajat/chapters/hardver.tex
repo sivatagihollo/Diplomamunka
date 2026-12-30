@@ -140,14 +140,15 @@ differenciáis index kimenettel is, ami a pozíció mérés nullpontját képes 
     \centering
     \frame{\includegraphics[width=150mm, keepaspectratio]{figures/blank.png}}
     \captionsetup{justification=centering}
-    \caption[A motofékpad enkóder jelalakjai]{A motofékpad enkóder jelalakja gyári állapotban (balra), és egy ferritgyűrű beépítése után}
+    \caption[A motofékpad enkóder jelalakjai]{A motofékpad enkóder jelalakja külső zajvédelem nélkül (balra), és megfelelő kábelelvezetés és árnyékolás után}
     \label{fig:TTL_hiba}
 \end{figure}
 
-A motorfékpadon jelenleg egy LPA3806-600BM típusú, 600 ppr felbontású enkóder található, ami 5 V tápfeszültségről üzemel, azonban 
-open-collectoros kialakítású. Emiatt, ahogy az a \ref{fig:TTL_hiba}. ábrán is látszik, a jel erősen zajjal terhelt, ebben 
-a környezetben nem alkalmas precíz mérések végzésére. A differenciális jel zajvédettsége sokkal magasabb, így ezen a fékpadon is az általam választott enkóderre tervezem lecserélni a 
-jelenlegit.
+A motorfékpadon jelenleg egy LPA3806-600BM típusú, 600 ppr felbontású enkóder található, ami TTL jelszinten üzemel, 5 V-os 
+tápfeszültségről, és open-collectoros kialakítású. Emiatt, ahogy az a \ref{fig:TTL_hiba}. ábrán is látszik, nagyon érzékeny a külső 
+zavarásokra, rendkívül nagy figyelmet kell fordítani a jelvezetékek árnyékolására, hogy a mérés megbízható maradjon. A 
+differenciális jel zajvédettsége sokkal magasabb, így ezen a fékpadon is az általam választott enkóderre tervezem lecserélni 
+a jelenlegit.
 
 %----------------------------------------------------------------------------
         \subsection{Nyomaték mérés}
@@ -854,7 +855,7 @@ segítségével valósítottam meg.
 %----------------------------------------------------------------------------
 \label{sec:usb}
 
-Az STM32G4 mikrokontrollerek fel vannak szerelve teljes sebességű USB 2.0 eszköz interfésszel. Az USB perifériához, ahogy 
+Az STM32G4 mikrokontrollerek fel vannak szerelve Full Speed\footnote{12 Mbps maximális sebességű} USB 2.0 eszköz interfésszel. Az USB perifériához, ahogy 
 azt a \ref{sec:mcu}. fejezetben is említettem, a mikrokontroller előre meghatározott \mbox{USB-DM} és \mbox{USB-DP} lábain 
 keresztül lehet hozzáférni. Ezek a lábak alkalmasak az USB kommunikációval járó jelszintek tolerálására. Így az ezekhez 
 tartozó jelvezetékekhez 5 V zárófeszültségű ESD ellen védő diódákon kívül semmilyen más szűrő vagy jelfeldolgozó áramkört 
@@ -873,7 +874,7 @@ ellenállásokkal földpotenciálra húztam.\par
 		Alkatrész kód  & Típus & Tulajdonságok & Db \\
 		\midrule
         \hline
-		\textbf{J-USB} & \textbf{USB-C csatlakozó} & \textbf{16 pin, 5 A \newline TYPE-C 16PIN 2MD(073)} & \textbf{1} \\
+		\textbf{J-USB} & \textbf{USB Type-C csatlakozó} & \textbf{16 pin, 5 A \newline TYPE-C 16PIN 2MD(073)} & \textbf{1} \\
         \hline
 		R1011, R1012   & Ellenállás                & 5,1 k$\Omega$  \newline SMD0603  & 2 \\
         \hline 
@@ -930,6 +931,36 @@ Ezért a vezérlőbe beépítettem egy microSD kártya foglalatot, a szükséges
 %----------------------------------------------------------------------------
 \label{sec:qenc}
 
+A kvadratikus enkódereket két különböző típusú kiemeneti jelszint egyikével szokták gyártani. Zajos ipari környezetben 
+általában a differenciális RS-422 jelszintet részesítik előnyben, mivel ez immunis a közös módusú zavarásokra. A másik 
+lehetőség, hogy TTL (0 - 5 V) vagy LVTTL (0 - 3,3 V) jelszinttel vannak felszerelve. Az enkóderhez tartozó áramkörben 
+helyet kaptak mindkét féle kimenő jel feldolgozásához szükséges alkatrészek. Az adott enkóder típus használatához a 
+megfelelő áramköri elemeket szükséges beépíteni, a többinek a helyét pedig üresen kell hagyni.\par
+
+A két típus közül a differenciális jelszintet adókat részesítem előnyben, a robosztusságuk miatt. Ezeknek minden 
+csatornájához két jelvezeték tartozik. A két vezeték közé egy 120 $\Omega$-os lezáró ellenállást helyeztem el, valamint 
+mindkét vezetéket elláttam 5 V zárófeszültségű ESD ellen védő diódákkal. A mikrokontroller felé menő logikai jelszint 
+előállítását egy ISL3280E típusú\cite{} vonali szintillesztő végzi. Ennek a megtáplálása 3,3 V-ról történik, a tápszűrést 
+egy 100 nF nagyságú kondenzátor látja el.\\
+A TTL vagy LVTTL jelszintet adó enkóderek között megkülönböztetünk push-pull és open-collector üzemmódúakat. Az előbbiek az 
+adott alacsony és magas jelszinteken is meghajtják a kimenő vonalat, az utóbbiak csak a földre húzzák le, vagy elengedik azt. 
+A push-pull üzemmódban működő enkóderek közül így csak az LVTTL jelszintet adók csatlakoztathatók a vezérlőhöz, mivel a 
+mikrokontroller erre a célra használt lábai nem képesek tolerálni a TTL 5 V-os magas jelszintjét. A tervezés során elkövettem 
+azt a hibát, hogy nem hagytam helyet felhúzó ellenállásnak, így az open-collectoros enkóderek csak úgy képesek a vezérlővel 
+együttműködni, ha a csatlakozóba, vagy a vezetékbe beépítésre kerül egy néhány k$\Omega$ nagyságú ellenállás minden egyes 
+kimenő vonal és a 3,3 V-os táp közé.\\
+A TTL vagy LVTTL jelszintet adó enkóderek használatához a szintillesztő IC helyett a 100 $\Omega$-os soros ellenállás kell, hogy 
+beépítésre kerüljön. Ebben az esetben a 120 $\Omega$-os ellenállás és a 100 nF-os kondenzátor is elhagyható, az ESD ellen védő 
+diódát pedig ki kell cserélni egy 3,3 V-osra. Ezen kívül az ilyen enkódereknél különös figyelmet kell fordítani a jelvezeték 
+árnyékolására, hosszára, és az elvezetés módjára, mivel (ahogy a \ref{fig:TTL_hiba}. ábrán is látható) nagyon érzékenyek a 
+külső zavarásokra.\par
+
+Az enkódereknek alapvetően két csatornája van (A és B), de egyes típusokon megjelenik egy index (I vagy Z) csatorna is. A 
+vezérlő áramkörében is hagytam helyet egy I csatornának, így az előbb említett összes áramköri elem háromszor került 
+beépítésre, a három csatornához.\par
+
+Az enkóder csatlakozójára kivezettem az 5 V-os és a 3,3 V-os tápfeszültséget is, mindkettőt egy 100 nF és egy 1 \textmu F 
+nagyságú kondenzáttoral szűrtem a csatlakozó közelében.\par
 
 
 \begin{table}[!ht]
@@ -998,9 +1029,90 @@ helyes működésének ellenőrzéséhez a beültetést követően.\par
 %----------------------------------------------------------------------------
 \label{sec:psu}
 
+Ahogy azt korábban is írtam, a NYÁK 24 V egyenáramú megtáplálást kap. Az enkóder számára szükséges 5 V feszültséget előállítani, 
+ezen kívül a többi segédtápfeszültséget is 5 V-ból állítom elő. A mikrokontroller és a hozzá csatolt digitális áramkörök 
+\mbox{3,3 V} feszültségről üzemelnek. A nyomaték mérésehez használt ADC analóg oldalához szükséges 3,6 V-os segédtápfeszültséget 
+egy alacsony zajszintű lineáris feszültség szabályozóval állítom elő.\par
 
+Az 5 V-os tápfeszültség előállítását a CAN busz interfésznél már bemutatott AP63205 típusú\cite{} Buck-konverterrel oldottam meg. 
+A szűrést és a villamos védelmeket is hasonlóan alakítottam ki. A bemenetre itt is egy 500 mA-es olvadó biztosítót terveztem be. 
+A túlfeszültség és negatív tápfeszültség ellen védő TVS diódát egy 28 V maximális záróirányú üzemi feszültségű modellre cseréltem 
+le. A nagyfrekvenciás zajszűrésre, és a tápfeszültség ingadozások kiegyensúlyozására ugyan olyan értékű kondenzátorokat illetve 
+induktivitást használtam.\\
+Az engedélyező bemenet ellenállás-osztójában nem változtattam meg az ellenállás értékeket. Így a bekapcsoláshoz szükséges 
+feszültség szint ugyan úgy 6,93 V, míg a kikapcsolás továbbra is 6,05 V bemeneti feszültség alatt történik.\par
 
+A 3,3V-os tápfeszültség előállításához egy MCP1603T típusú\cite{} Buck-konvertert használtam. Az IC bekötését és tápszűrését az 
+adatlap ajánlásai szerint végeztem. A bemenetén 2x10 \textmu F kapacitást helyeztem el. Ez bőven meghaladja a minimálisan előírt 
+4,7 \textmu F-os értéket, így képes jól kiegészíteni az 5 V-os táp kimeneti oldalán lévő (az ajánlott 2x22 \textmu F helyett) 
+4x10 \textmu F nagyságú szűrő kondenzátorokat. A kimeneti oldalra is 2x10 \textmu F kapacitást terveztem, ami éppen nem éri el 
+az ajámlott maximális 22 \textmu F értéket. Az 5 V-os táphoz hasonlóan ezen a Buck-konverteren is egy LC szűrőt kell a kimenetre 
+beépíteni, így itt is felhasználtam még egy 4,7 \textmu H nagyságú induktivitást is.\par
 
+A nyomatékmérés analóg tápfeszültségét előállító lineáris feszültség szabályozó (LDO) egy TPS7A2036PDBV típusú\cite{}, 
+\mbox{7 \textmu V} névleges effektív zajjal rendelkező, 3,6 V fix feszültséget előállító eszköz. A terhelése a 350 $\Omega$ 
+névleges ellenállású erőmérő cellával 10 mA lesz, amivel az eszköz kimeneti feszültsége a névleges effektív zaj érték alatt 
+marad, amennyiben megfelelő kimeneti szűrőkondenzátorral van ellátva.\\
+A kimeneti szűrő kondenzátor értékét 10 \textmu F-nak választottam, mivel az adatlap szerint ezzel tudja az LDO legjobban 
+elnyomni az 5 V-os táp 1,1 MHz-es kapcsolási frekvanciáját. Így a tápzajelnyomási tényező (PSSR) több, mint 70 dB lesz. A 
+bemeneti kapacitásnak egy azonos méretű kondenzátort választottam.\par
+
+A 24 V-os busz és az 5 V-os tápkonverter földelését külön választottam az általános földeléstől, hogy csökkentsem az esetleges 
+kívülről jövő zavarások mértékét, valamint megakadályozzam földhurkok létrejöttét a DC táp és a mikrokontroller digitális 
+áramkörei között.\par
+
+\begin{table}[!ht]
+	\footnotesize
+	\centering
+	\begin{tabular}{ m{3.5cm} | m{4cm} | m{4.5cm} | m{0.7cm} }
+		\toprule
+		Alkatrész kód & Típus & Tulajdonságok & Db \\
+		\midrule
+        \hline
+		R1100            	& Ellenállás              & 0 $\Omega$ 		 	\newline SMD1206 & 1 \\
+        \hline
+        \hline
+		\textbf{J-DC-IN} 	& \textbf{Sorkapocs} & \textbf{2 pin, 176 V, 23 A \newline 11,4x14,4 mm, p = 5 mm} & \textbf{1} \\
+        \hline
+		F1101            	& Olvadó biztosító        & 500 mA              \newline SMD2512  & 1 \\
+        \hline
+		C1101, C1102     	& Elektrolit kondenzátor  & 47 \textmu F / 35 V \newline D8       & 2 \\
+        \hline
+		D1101            	& TVS dióda               & 28V                 \newline SMB      & 1 \\
+        \hline
+        \hline
+		\textbf{IC111} & \textbf{AP63205}  & \textbf{Buck-konverter (5V) \newline SOT23-6 } & \textbf{1} \\
+        \hline
+		C1112            	& Kerámia kondenzátor     & 100 nF / 100 V      \newline SMD0603  & 1 \\
+        \hline
+		C1111, C1113, C1114	& Kerámia kondenzátor     & 10 \textmu F / 50 V \newline SMD1206  & 6 \\
+        \hline
+		R1111            	& Ellenállás              & 100 k$\Omega$       \newline SMD0603  & 1 \\
+        \hline
+		R1112             	& Ellenállás              & 20 k$\Omega$        \newline SMD0603  & 1 \\
+        \hline
+		D1111            	& Schottky-dióda          & 100V                \newline SMA      & 1 \\
+        \hline
+		L1111             	& Tekercs                 & 4,7 \textmu H       \newline 2,5x2,0 mm & 1 \\
+        \hline
+        \hline
+		\textbf{IC112} & \textbf{MCP1603T}  & \textbf{Buck-konverter (3V3) \newline SOT23-5 } & \textbf{1} \\
+        \hline
+		C1121-24			& Kerámia kondenzátor     & 10 \textmu F / 50 V \newline SMD1206  & 4 \\
+        \hline
+		L1121             	& Tekercs                 & 4,7 \textmu H       \newline 2,5x2,0 mm & 1 \\
+        \hline
+        \hline
+		\textbf{IC113} & \textbf{TPS7A2036PDBV}  & \textbf{LDO (3,6V), 7 \textmu V RMS noise \newline SOT23-5} & \textbf{1} \\
+        \hline
+		C1131, C1132		& Kerámia kondenzátor     & 10 \textmu F / 50 V \newline SMD1206  & 2 \\
+		\bottomrule
+	\end{tabular}
+	\caption[A választott alkatrészek (PSU)]{A választott alkatrészek: Segédtápfeszültségek}
+	\label{tab:PSU_alkatreszek}
+\end{table}
+
+\FloatBarrier
 %----------------------------------------------------------------------------
     \section{A nyomtatott áramköri lap elrendezése}
 %----------------------------------------------------------------------------
