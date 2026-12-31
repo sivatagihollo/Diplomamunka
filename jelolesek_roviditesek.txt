@@ -51,3 +51,5 @@ UFP - Upstream Facing Port (USB device)
 nm -  nanométer
 mcd - mili kandela
 PSSR - tápzajelnyomási tényező (power supply rejection ratio)
+CTR - current transfer ratio (áramátviteli tényező, optokapunál)
+MOSFET - metal oxide semiconductor field effect transistor

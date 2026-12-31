@@ -22,11 +22,12 @@ feladatát, a sebességmérést egy kvadratikus enkóder végzi, a nyomatékot p
     \label{fig:motorfekpad}
 \end{figure}
 
-Az aszinkron gép típusa Transtechno T3A 90L1-2\cite{}, kétpólusú, illetve 2,2 kW a névleges teljesítménye. A vezérlését egy 
-Yaskawa CIMR-VZ4A0038FAA frekvenciaváltó végzi, melynek a maximális terhelhetősége 18,5 kW, névleges árama 38 A és  
-háromfázisú villamos hálózatról üzemel. A frekvenciaváltó egy V1000 sorozatú kompakt, általános célú ipari frekvenciaváltó, 
-amely aszinkron és jeladó nélküli állandó mágneses motorok vektoros frekvencia-szabályozására szolgál. Ezt a típust a 
-Yaskawa és az Omron is sokáig gyártotta többféle kivitelben is\cite{}\cite{}, és a legtöbb modell a mai napig kapható.\\
+Az aszinkron gép típusa Transtechno T3A 90L1-2\cite{transtecno_t3a_90l1_2}, kétpólusú, illetve 2,2 kW a névleges teljesítménye. 
+A vezérlését egy Yaskawa CIMR-VZ4A0038FAA frekvenciaváltó végzi, melynek a maximális terhelhetősége 18,5 kW, névleges árama 
+38 A és háromfázisú villamos hálózatról üzemel. A frekvenciaváltó egy V1000 sorozatú kompakt, általános célú ipari 
+frekvenciaváltó, amely aszinkron és jeladó nélküli állandó mágneses motorok vektoros frekvencia-szabályozására szolgál. Ezt a 
+típust a Yaskawa és az Omron is sokáig gyártotta többféle kivitelben is\cite{yaskawa_v1000}\cite{omron_v1000}, és a legtöbb 
+modell a mai napig kapható.\\
 A frekvenciaváltó rendelkezik Modbus RTU kommunikációs interfésszel, ami RS-485 szabványú fizikai interfész felett működik. 
 Ezen kívül több más funkció mellett, rendelkezik vészleállító (STO) funkcióval, és lehet rá kapcsolni dinamikus 
 fékezőellenállást is. Ezeket a funkciókat találtam elengedhetetlennek a fékpad működéséhez, így egyrészt ezeket kerestem a 
@@ -76,9 +77,9 @@ ellenállással használtuk.\par
 A görgős fékpadba választott frekvenciaváltó azonban sokkal kisebb teljesítményű. Itt a folyamatos üzemben maximálisan leadható 
 átlagos fékező teljesítmény 260 W, ami közel sem elegendő a jelenlegi alkalmazásban. Ezért ebben az esetben egy külső dinamikus 
 fékező tranzisztor modult választottam, a frekvenciaváltó adatlapjában található ajánlás alapján. A választásom így a Yaskawa 
-CDBR-2022D modulra\cite{} esett. Ennek a maximális teljesítménye 22 kW, a névleges folyamatos árama 20 A, megengedett maximális 
-árama 60 A és az ajánlott feszültség érték 230 V-os hálózat esetén, amikor a fékező tranzisztornak el kell kezdenie működni 
-380 V. Ezek alapján a fékező ellenállás értéke:
+CDBR-2022D modulra\cite{yaskawa_cdbr_2022d} esett. Ennek a maximális teljesítménye 22 kW, a névleges folyamatos árama 20 A, 
+megengedett maximális árama 60 A és az ajánlott feszültség érték 230 V-os hálózat esetén, amikor a fékező tranzisztornak el kell 
+kezdenie működni 380 V. Ezek alapján a fékező ellenállás értéke:
 
 \[
     R_{ch,min} = \frac{U_{BTR}}{I_{max}} = \frac{380 [\text{V}] }{60 [\text{A}]} = 6,33 [\Omega]
@@ -132,9 +133,9 @@ is szeretném használni, például a dugattyúk felső holtpontjának beállít
 pontossággal kell a szöghelyzetet ismerni, és a 600 ppr nagyjából 0,01 radiános felbontást tesz lehetővé. A felső korlátozás a 
 mintavételezési időből, és a jelfeldolgozás módjából adódik, de ilyen nagy felbontásra közel sem lesz szükség.\par
 
-A választásom egy Autonics E40S6-1024-6-L-5 típusú\cite{} enkóderre esett. Ennek a felbontása 1024 ppr, 5 V tápfeszültségről 
-üzemel, és RS-422 szabványnak megfelelő jelszinteket ad a csatornáin. Az A, A' illetve B, B' csatornák mellett rendelkezik I, I' 
-differenciáis index kimenettel is, ami a pozíció mérés nullpontját képes megadni.\par
+A választásom egy Autonics E40S6-1024-6-L-5 típusú\cite{autonics_e40s6} enkóderre esett. Ennek a felbontása 1024 ppr, 5 V 
+tápfeszültségről üzemel, és RS-422 szabványnak megfelelő jelszinteket ad a csatornáin. Az A, A' illetve B, B' csatornák mellett 
+rendelkezik I, I' differenciáis index kimenettel is, ami a pozíció mérés nullpontját képes megadni.\par
 
 \begin{figure}[!ht]
     \centering
@@ -173,24 +174,25 @@ a konzol által meghatározott erőkaron. A motorfékpadon az erőkar és a mér
 megkapni, a görgős fékpadon pedig a konzol erőkarja és a görgő sugara adják meg az arányt a versenyautó kerekéről átadódó erő 
 számításához.\par
 
-A motorfékpadra szerelt Kaliber 8961 típusú\cite{} mérlegcella $\pm$20 kg méréshatárral rendelkezik, 2 mV/V a névleges érzékenysége 
-és 350 $\Omega$ a hídellenállása. Ipari környezetben a 350 $\Omega$-os cellák széleskörben elterjedtek, de 1000 $\Omega$ hídellenállású 
-cellákat is gyártanak, így egy ilyen cella választását is megfontoltam. Végül egy 350 $\Omega$-os cella mellett döntöttem, mivel 
-az elektromágneses zajra való érzékenysége ezeknek a celláknak kisebb. Az alacsony ellánállás érték okozta esetleges melegedést, 
-és az ebből adódó mérési hibát a cella hőmérsékletének mérésével, és egy ebből számolt hibataggal kompenzálom.\par
+A motorfékpadra szerelt Kaliber 8961 típusú\cite{kaliber_8961} mérlegcella $\pm$20 kg méréshatárral rendelkezik, 2 mV/V a 
+névleges érzékenysége és 350 $\Omega$ a hídellenállása. Ipari környezetben a 350 $\Omega$-os cellák széleskörben elterjedtek, de 
+1000 $\Omega$ hídellenállású cellákat is gyártanak, így egy ilyen cella választását is megfontoltam. Végül egy 350 $\Omega$-os 
+cella mellett döntöttem, mivel az elektromágneses zajra való érzékenysége ezeknek a celláknak kisebb. Az alacsony ellánállás 
+érték okozta esetleges melegedést, és az ebből adódó mérési hibát a cella hőmérsékletének mérésével, és egy ebből számolt 
+hibataggal kompenzálom.\par
 
 Mivel a görgős fékpad mechanikai tervei még nincsenek kész, a méréshatárt nem tudom pontosan megállapítani. Feltételezve, hogy 
-közel azonos méréshatárokra lehet számítani, a Sauter CP 20-2Y1 típusú mérlegcelláját választottam. Ennek a méréshatára 
-$\pm$20 kg, viszont a CP Y1 sorozaton belül $\pm$3-30 kg-os méréshatárig lehet cellákat választani, így mindenképp fogunk majd 
-találni megfelelőt, ha a mechanikai tervek is elkészülnek. Ezeknek a celláknak is 2mV/V a névleges érzékenysége.
+közel azonos méréshatárokra lehet számítani, a Sauter CP 20-2Y1 típusú\cite{sauter_cp_20_2y1} mérlegcelláját választottam. Ennek 
+a méréshatára $\pm$20 kg, viszont a CP Y1 sorozaton belül $\pm$3-30 kg-os méréshatárig lehet cellákat választani, így mindenképp 
+fogunk majd találni megfelelőt, ha a mechanikai tervek is elkészülnek. Ezeknek a celláknak is 2mV/V a névleges érzékenysége.
 
 %----------------------------------------------------------------------------
         \subsection{Egyéb alkatrészek}
 %----------------------------------------------------------------------------
 
-A saját tervezésű vezérlő elektronikámat egy Phoenix Contact QUINT-PS-100-240AC/24DC/5 típusú 24 V-os DIN sínre szerelhető 
-egyenáramú tápegységről hajtom meg. A vezetékezéshez DIN sínre szerelehtő sorkapcsokat illetve biztonsági berendezéseket 
-használok.\par
+A saját tervezésű vezérlő elektronikámat egy Phoenix Contact QUINT-PS-100-240AC/24DC/5 típusú\cite{phoenix_quint_ps_24dc_5} 
+24 V-os DIN sínre szerelhető egyenáramú tápegységről hajtom meg. A vezetékezéshez DIN sínre szerelehtő sorkapcsokat illetve 
+biztonsági berendezéseket használok.\par
 
 A fékpadba szerelendő egyéb elektronikai alkatrészek közé tartozik egy 230 V 16 A vagy ennél nagyobb névleges terhelhetőségű 
 főkapcsoló, és egy ugyan ilyen terhelhetőségre tervezett tápcsatlakozó is. Ez utóbbi egy CEE17 szabványú külső csatlakozó dugó 
@@ -308,8 +310,8 @@ ahhoz közvetlenül kapcsolódó áramkörök mellett a vezérlő áramkör a k�
     \item Tápellátás 
 \end{itemize}
 
-A következőkben ezeket az áramköröket fogom részletesen bemutatni abban a sorrendben, ahogy a \ref{} mellékletben található 
-sematikus ábrákon is következnek. A sematikus ábrákon az invertált jeleket \#-el jelöltem az elnevezésükben.
+A következőkben ezeket az áramköröket fogom részletesen bemutatni abban a sorrendben, ahogy az \ref{apx:schematics} mellékletben 
+található sematikus ábrákon is következnek. A sematikus ábrákon az invertált jeleket \#-el jelöltem az elnevezésükben.
 
 %----------------------------------------------------------------------------
         \subsection{CAN-FD busz interfész}
@@ -327,16 +329,16 @@ alkalmazni. A jelfeldolgozó áramkör védelmének érdekében beépítettem mi
 védő diódát. Továbbá a zajszűrés éredekében elláttam a jelvezetékeket egy közös módusú fojtótekerccsel, és egy-egy 10 pF nagyságú 
 kondenzátorral.\par
 
-A CAN buszon jövő differenciális jel átalakítását egy MCP254FD típusú\cite{} vonalillesztő integrált áramkör (IC) végzi. Ugyan ezt a modell került 
+A CAN buszon jövő differenciális jel átalakítását egy MCP254FD típusú\cite{mcp2542fd} vonalillesztő integrált áramkör (IC) végzi. Ugyan ezt a modell került 
 beépítésre a csapat által készített korábbi NYÁK-okba is. Megbízhatóan működik akár 8 Mbps sebességnél is, és a mikrokontroller 
 felőli oldala megtáplálható az 5 V-os buszfeszültségénél alacsonyabb feszültségekről is, egészen 1,7 V-ig. A mostani alkalmazásban 
 mindkét oldala 5 V-os tápfeszültséget kapott. Ennek oka, hogy a CAN interfész galvanikusan le lett választva a NYÁK többi részéről 
 egy esetleges földhurok kialakításának elkerülése érdekében, így nem kapcsolódik közvetlenül a mikrokontroller 3,3 V-os rendszeréhez.\par 
 
-Az 5 V-os tápfeszültség előállítását egy AP63205 típusú\cite{} Buck-konverterrel oldottam meg. Ez is egy jól bevált típus, ami 
+Az 5 V-os tápfeszültség előállítását egy AP63205 típusú\cite{ap63205} Buck-konverterrel oldottam meg. Ez is egy jól bevált típus, ami 
 máshol is elő fog még fordulni a NYÁK tervben. Ez az IC 3,8-32 V feszültségből képes 5 V feszültséget előállítani\footnote{Az 
 adatlap nem specifikálja, hogy mi az a legalacsonyabb feszültség, ahol az IC az 5V-ot már stabilan képes előállítani. Saját feltételezésem 
-szerint ez nagyjából 6 V lehet.}, és egészen \mbox{2 A} áramerősségig terhelhető. Az adatlap ad ajánlásokat a bemenet és a kimenet 
+szerint ez 5 V és 6 V között lehet.}, és egészen \mbox{2 A} áramerősségig terhelhető. Az adatlap ad ajánlásokat a bemenet és a kimenet 
 szűrésére. Ezeket az ajánlásokat igyekeztem betartani, illetve kiegészíteni további védő áramkörökkel.\\
 A bemenetre így került egy 500 mA-es olvadó biztosító túláram védelem gyanánt, egy Schottky-dióda negatív tápfeszültség elleni 
 védelemként, és egy 15 V maximális záróirányú üzemi feszültségű TVS dióda a túlfeszültség, illetve a negatív tápfeszültség elvezetése 
@@ -349,7 +351,7 @@ feszültség alatt történik.\\
 A kimenő ágra az adatlap egy LC szűrő hozzáadását javasolta. Az induktivitást az adatlap ajánlása szerint 4,7 \textmu H nagyságúra 
 választottam, a kapacitást pedig 2x22 \textmu F-ról 4x10\textmu F-ra cseréltem azért, hogy az alkatrész költségeken spóroljak.\par
 
-A galvanikus leválasztás egy ADUM131D típusú\cite{} három csatornás induktív csatolóval valósítottam meg. Ez az IC 3,75 kV-ig képes 
+A galvanikus leválasztás egy ADUM131D típusú\cite{adum131d} három csatornás induktív csatolóval valósítottam meg. Ez az IC 3,75 kV-ig képes 
 izolálni, és 150 Mbps garantált jelátviteli sebességgel rendelkezik. A leválasztott CAN interfészt nagyfrekvenciásan összekötöttem az 
 elektronika többi részével egy 1 M$\Omega$ nagyságú ellenállás és egy 1000 pF nagyságú kondenzátor segítségével, amik együttesen 
 1,5 kV feszültségkülönbséget képesek elviselni.
@@ -421,7 +423,7 @@ elektronika többi részével egy 1 M$\Omega$ nagyságú ellenállás és egy 10
 %----------------------------------------------------------------------------
 \label{sec:mcu}
 
-A vezérlő központi eleme egy 32 bites STM32G474MET3 típusú\cite{} mikrokontroller. Ez az eszköz egy Arm\textsuperscript{\textregistered} 
+A vezérlő központi eleme egy 32 bites STM32G474MET3 típusú\cite{stm32g474me} mikrokontroller. Ez az eszköz egy Arm\textsuperscript{\textregistered} 
 Cortex\textsuperscript{\textregistered}-M4 maggal, 512 KB flashmemóriával és 128 kB SRAM-mal rendelkezik. Az STM32G4-es sorozatú 
 mikrokontrollerek kifejezetten valós idejű szabályozó rendszerek igényeihez lettek fejlesztve, nagy mennyiségű analóg perifériával, 
 nagy felbontású timer (időzítő-számláló) perifériákkal és erős DSP utasítás készlettel vannak felszerelve. Ezt a sorozatot használta 
@@ -429,8 +431,8 @@ a csapat az autókba fejlesztett összes elektronikai eszközben, és erre lett 
 szoftver rendszer is, amiről bővebben a \ref{sec:funkcioblokk}. fejezetben írok. Így adta magát, hogy ehhez a projekthez is ugyanezt 
 a mikrokontroller családot használjam.\par
 
-A mikrokontrollernek egy Würth CFXP-180 típusú\cite{} MHz-es saját frekvenciával rendelkező kvarc kristály oszcillátor adja a külső 
-órajelet, melynek a maximális hibája \mbox{$\pm$50,00 ppm}. Az oszcillátort a mikrokontroller erre a funkcióra kialakított 
+A mikrokontrollernek egy Würth CFXP-180 típusú\cite{wurth_cfxp_180}, 8 MHz-es saját frekvenciával rendelkező kvarc kristály oszcillátor adja a 
+külső órajelet, melynek a maximális hibája \mbox{$\pm$50,00 ppm}. Az oszcillátort a mikrokontroller erre a funkcióra kialakított 
 \mbox{OSC-IN} és \mbox{OSC-OUT} lábaira kötöttem rá, és mindkettőt elláttam egy 10 pF-os hangoló kondenzátorral.\par
 
 A boot mód hardveresen történő kiválasztásához a BOOT0 lábat egy 1 k$\Omega$-os ellenállással földpotenciálra húztam.\par
@@ -499,7 +501,7 @@ ilyenek a választott lábak között, ezt külön nem jelöltem.
 %----------------------------------------------------------------------------
 
 A vezérlőhöz 4db PT100-as ellenállás-hőmérő (RTD) kapcsolható, melyekkel a fékező ellenállások, csapágyak, illetve az erőmérő cella 
-hőmérsékletét lehet mérni biztonsági, illetve hőkompenzációs célból. Erre a feladatra egy ADS1248IPW típusú\cite{} 24 bites, precíziós 
+hőmérsékletét lehet mérni biztonsági, illetve hőkompenzációs célból. Erre a feladatra egy ADS1248IPW típusú\cite{ads1248} 24 bites, precíziós 
 delta-szigma átalakítót (ADC-t) használok, ami SPI buszon képes kommunikálni a mikrokontrollerrel.\par
 
 Az ADC ugyan olyan ferritgyöngyökből és kondenzátorokból álló tápszűrést kapott, mint a mikrokontroller. Az analóg részének 
@@ -513,16 +515,16 @@ a normál működéshez megfelelő logikai szintre húztam 20 k$\Omega$-os fel- 
     \centering
     \frame{\includegraphics[width=150mm, keepaspectratio]{figures/RC_filter.png}}
     \captionsetup{justification=centering}
-    \caption[RC szűrő egy ADC csatornán]{RC szűrő egy ADC csatornán\\\scriptsize SBAA201A 2-1. ábra \cite{}}
+    \caption[RC szűrő egy ADC csatornán]{RC szűrő egy ADC csatornán\\\scriptsize SBAA201A 2-1. ábra \cite{ti_sbaa201a}}
     \label{fig:RC_filter}
 \end{figure}
 
-Az ellenállás-hőmérők analóg illesztésénél a gyártó SBAA275A alkalmazási segédletének\cite{} 2.1-es fejezetében leírt két vezetékes 
-mérést valósítottam meg, alsó ági referencia méréssel. A referenciát egy 1 k$\Omega$ nagyságú, maximum 0,05\% tűréssel rendelkező 
-precíziós ellenálláson mérem, melynek a termikus együtthatója 10 ppm/°C (vagy kevesebb). A hőmérséklet mérést a leírásnak 
-megfelelően áramgerjesztéssel végzem, így a négy ellenállás-hőmérőt sorba kellett kötnöm, hogy mindegyiket ugyan azzal a 
-referenciával tudjam összehasonlítani. A követelményeknél megadott (-20; +350) °C-os tartományon számolva a gerjesztő áramot 
-1000 \textmu A-re, a programozható erősítést pedig 4-szeresre kell beállítani.\par
+Az ellenállás-hőmérők analóg illesztésénél a gyártó SBAA275A alkalmazási segédletének\cite{ti_sbaa275a} 2.1-es fejezetében leírt 
+két vezetékes mérést valósítottam meg, alsó ági referencia méréssel. A referenciát egy 1 k$\Omega$ nagyságú, maximum 0,05\% 
+tűréssel rendelkező precíziós ellenálláson mérem, melynek a termikus együtthatója 10 ppm/°C (vagy kevesebb). A hőmérséklet mérést 
+a leírásnak megfelelően áramgerjesztéssel végzem, így a négy ellenállás-hőmérőt sorba kellett kötnöm, hogy mindegyiket ugyan 
+azzal a referenciával tudjam összehasonlítani. A követelményeknél megadott (-20; +350) °C-os tartományon számolva a gerjesztő 
+áramot 1000 \textmu A-re, a programozható erősítést pedig 4-szeresre kell beállítani.\par
 
 A zavarások szűréséhez a gyártó SBAA201A alkalmazási segédletében leírt módszert alkalmaztam. Ehhez egy olyan alul áteresztő RC 
 szűrőt kellett terveznem, aminek az általam meghatározott legalább 10 SPS sebességnél az ADC belső FIR szűrőjének vágási 
@@ -595,7 +597,7 @@ Mindezek mellett a méréseket képesnek kell lennem akár 15 kSPS sebességgel 
 mintavételi frekvencia értéket is teljesíteni szeretném, mindezt legalább 0,01 Nm felbontással. A görgős fékpad esetében az erőmérő 
 cella erőkarja egyelőre még nem ismert paraméter, azonban feltételezhető, hogy a berendezés méretéből adódóan nem lesz hosszabb 
 \mbox{0,2 m}-nél. Így az erőmérés felbontása legalább 0,05 N kell, hogy legyen.\\
-Ezekhez a paraméterekhez választottam az AD7124-4 típusú\cite{} 24 bites, nagy sebességű, precíziós delta-szigma átalakítót (ADC-t), 
+Ezekhez a paraméterekhez választottam az AD7124-4 típusú\cite{ad7124_4} 24 bites, nagy sebességű, precíziós delta-szigma átalakítót (ADC-t), 
 ami akár 19200 SPS mintavételezési sebességgel is képes méréseket végezni. Ennek a belső programozható erősítője legfeljebb 
 \mbox{128-szoros} erősítésre képes, így az ADC teljes mérési tartományának 25,6 \%-át fogja kitölteni az erőmérő cella teljes mérési 
 tartománya.\par
@@ -684,7 +686,24 @@ definiálom.
         \subsection{Általános (digitális) bemenetek}
 %----------------------------------------------------------------------------
 
+A vezérlőbe épített négy darab általános digitális bemenetnek nincs előre definiált feladata. Ezeket később felmerülő funkciók ellátására 
+szántam. Mivel így nincs pontos követendő bemeneti karakterisztika, a kétértékű, 24 V-os PLC bemenetekre vonatkozó IEC 61131-2 
+szabvány követelményei alapján dolgoztam.\par
 
+A bemeneteket pozitív logikásra terveztem, azaz nyelő típusúak. A bemeneteket egy Toshiba 757-TLP185(GRL-TLSE típusú\cite{tlp185} 
+optocsatoló választja el a mikrokontroller áramkörétől. A bemeneten több ellenállás, illetve Zener-dióda gondoskodik a pontos 
+kapcsolási karakterisztikák kialakításáról.\\
+Az áramkör az \textit{alacsony} logikai szintet 9 V-nál alacsonyabb bemenő feszültség, illetve 1,7 mA-nél alacsonyabb bemenő áram 
+érték esetén éri el. A \textit{magas} logikai szintet 16,4 V vagy 4,35 mA felett éri el. A \textit{maximális} terhelhetőség 41,6 V 
+illetve 15,8 mA. %Valójában csak 0.25W-os ellenállás => 11mA, nem teljesíti a szabvány követelményt
+Az optocsatoló LED-je maximum 5 V nagyságú záróirányú feszültséget képes elviselni, így a minimális elviselhető feszültség -5 V.\\
+Így ezek a bemeneti csatornák megfelelnek az IEC 61131-2 szabvány Type 1 és Type 3 típusú bemeneteire előírt kapcsolási 
+tartományok (kikapcsolt, átmeneti és bekapcsolt állapotok) feszültség- és áramhatárértékeinek\cite{iec_61131_2_2007}.\par
+
+A bemeneti csatornákon egy 100 nF nagyságú kondenzátor is helyet kapott, ami a nagyfrekvenciás zajokat szűri. A bemenet -3 dB-es 
+vágási frekvenciája 7575,76 Hz, illetve időállandója 132 \textmu s. Ez azt jelenti, hogy nagyjából 3700 Hz-ig képes peridoikus 
+jeleket fogadni. Ezeknek a feldolgozását a mikrokontroller TIM1 timerének PWM input üzemmódjával lehet megtenni. Ebben az 
+üzemmódban frekvenciát és kitöltési tényezőt is lehet mérni.\par
 
 
 \begin{table}[!ht]
@@ -729,6 +748,17 @@ definiálom.
         \subsection{Általános (digitális) kimenetek}
 %----------------------------------------------------------------------------
 
+A vezérlőbe épített három darab álatlános digitális kimenetet az általános digitális bemenetekhez hasonlóan az IEC 61131-2 
+szabvány\cite{iec_61131_2_2007} követelményeit követve terveztem meg. A kimenetek meghajtását egy IRF9510 típusú\cite{irf9510}, 100 V és 4 A maximális 
+terhelhetőségű P-csatornás MOSFET végzi. A MOSFET Gate-jét a digitális bemeneteknél már megismert optocsatoló vezérli. Ezt 
+egy kisebb teljesítményű N-csatornás MOSFET segítségével irányítja a mikrokontroller.\par
+
+Az egyes csatornák névleges terhelhetősége 0,5 A. Így a szabvány szerint a három csatorna együtt 3x0,6 A terhelést kell tudjon 
+felvenni, amit az áarmkör képes teljesíteni. A csatornákat egy 2 A-es olvadó biztosító védi, így az egyes csatornák külön-külön 
+eddig az értékig túlterhelhetők. Induktív terhelés esetén a Schottky-dióda vezeti az áramot.\\
+A bemenetek teljesítik a maximum 3 V feszültségesésre vonatkozó követelményt és a maximum 0,5 mA szivárgási áramra vonatkozó 
+követelményt is. Így a digitális kimeneti csatornák 0,5 A névleges árammal megfelelnek az IEC 61131-2 szabvány követelményeinek.\par
+
 
 
 
@@ -756,11 +786,11 @@ definiálom.
         \hline
 		R8x4        & Ellenállás                & 2 k$\Omega$    \newline SMD1206  & 3 \\
         \hline 
-		D8x1        & Schottky-dióda            & 100 V          \newline SMA      & 3 \\
+		D8x1        & Schottky-dióda            & 100 V, 4 A     \newline SMA      & 3 \\
         \hline 
 		D8x2        & Zener-dióda               & 10 V           \newline MiniMELF & 3 \\
         \hline 
-		T8x1        & N-MOS FET                 & 30 V           \newline SOT23-3  & 3 \\
+		T8x1        & N-MOS FET                 & 30 V, 4 A      \newline SOT23-3  & 3 \\
         \hline 
 		T8x2        & P-MOS FET                 & 100 V          \newline TO-220   & 3 \\
 		\hline
@@ -788,7 +818,7 @@ Az RS-485 busz interfész a frekvenciaváltóval való kommunikációhoz került
 \mbox{1,2 - 115,2 kbps} sebeségekkel képes kommunikálni. Az adatlapból nem derül ki, hogy a frekvenciaváltó busz
 interfésze földfüggetlen-e, így a függetlenítést a vezérlő oldalon mindenképp meg kellett valósítanom. Ezen kívül 
 a frekvenciaváltó nem rendelkezik fix DC tápfeszültség kivezetéssel, így az interfész megtáplálása is a vezérlő 
-felől kellett jöjjön. Ezeket a kritériumokat az Analog Devices ADM2587-E típusú\cite{} vonalillesztő IC maradéktalanul 
+felől kellett jöjjön. Ezeket a kritériumokat az Analog Devices ADM2587-E típusú\cite{adm2587e} vonalillesztő IC maradéktalanul 
 kielégíti. Ez egy galvanikusan leválasztott tápegységet, és három, induktív csatolókkal galvanikusan leválasztott 
 jelvonalat tartalmaz, amely \mbox{15 kV-ig} védve van az elektrosztatikus kisülések ellen, valamint \mbox{2500 V} 
 effektív feszültséget képes izolálni akár egy percig is.\\
@@ -862,8 +892,8 @@ tartozó jelvezetékekhez 5 V zárófeszültségű ESD ellen védő diódákon k
 nem kellett beépítenem.\\
 A vezérlőbe egy USB Type-C csatlakozót terveztem bele, hogy ne kelljen speciális kábelt használni a HMI csatlakoztatásához. 
 A mikrokontroller USB perifériáját UFP (Upstream Facing Port) üzemmódban szeretném működtetni, hogy USB eszközként jelenjen 
-meg egy személyi számítógép eszközkezelőjében. Így a csatlakozó CC1 és CC2 csatornáit a szabvány szerint\cite{} 5,1 k$\Omega$-os 
-ellenállásokkal földpotenciálra húztam.\par
+meg egy személyi számítógép eszközkezelőjében. Így a csatlakozó CC1 és CC2 csatornáit a szabvány szerint\cite{usb_type_c_spec} 
+5,1 k$\Omega$-os ellenállásokkal földpotenciálra húztam.\par
 
 
 \begin{table}[!ht]
@@ -895,7 +925,7 @@ Fontosnak tartottam egy belső adattároló beépítését is, amire nagyobb men
 amennyit az USB kommunikáció adatátviteli sebessége megenged. Ezen kívül belső diagnosztikai funkciót is elláthat ez az 
 adattároló, és az applikáció szintű programkódot is lehet ezen tárolni. Erre a feladatra egy SD kártyát választottam, mivel 
 viszonylag egyszerűen, SPI buszon keresztül lehet hozzáférni, nagy mennyiségű (több GB) adat fér rá, valamint könnyen 
-olvasható és írható személyi számítógépekkel is.\par
+olvasható és írható személyi számítógéppel is.\par
 
 Ezért a vezérlőbe beépítettem egy microSD kártya foglalatot, a szükséges kiegészítő elektronikákkal együtt. Ez utóbbiak egy 
 1 \textmu F és egy 100 nF nagyságú tápszűrő kondenzátort, három 20 k$\Omega$ nagyságú felhúzó ellenállást (a $\overline{\text{CS}}$ 
@@ -940,8 +970,8 @@ megfelelő áramköri elemeket szükséges beépíteni, a többinek a helyét pe
 A két típus közül a differenciális jelszintet adókat részesítem előnyben, a robosztusságuk miatt. Ezeknek minden 
 csatornájához két jelvezeték tartozik. A két vezeték közé egy 120 $\Omega$-os lezáró ellenállást helyeztem el, valamint 
 mindkét vezetéket elláttam 5 V zárófeszültségű ESD ellen védő diódákkal. A mikrokontroller felé menő logikai jelszint 
-előállítását egy ISL3280E típusú\cite{} vonali szintillesztő végzi. Ennek a megtáplálása 3,3 V-ról történik, a tápszűrést 
-egy 100 nF nagyságú kondenzátor látja el.\\
+előállítását egy ISL3280E típusú\cite{isl3280e} vonali szintillesztő végzi. Ennek a megtáplálása 3,3 V-ról történik, a 
+tápszűrést egy 100 nF nagyságú kondenzátor látja el.\\
 A TTL vagy LVTTL jelszintet adó enkóderek között megkülönböztetünk push-pull és open-collector üzemmódúakat. Az előbbiek az 
 adott alacsony és magas jelszinteken is meghajtják a kimenő vonalat, az utóbbiak csak a földre húzzák le, vagy elengedik azt. 
 A push-pull üzemmódban működő enkóderek közül így csak az LVTTL jelszintet adók csatlakoztathatók a vezérlőhöz, mivel a 
@@ -1034,7 +1064,7 @@ ezen kívül a többi segédtápfeszültséget is 5 V-ból állítom elő. A mik
 \mbox{3,3 V} feszültségről üzemelnek. A nyomaték mérésehez használt ADC analóg oldalához szükséges 3,6 V-os segédtápfeszültséget 
 egy alacsony zajszintű lineáris feszültség szabályozóval állítom elő.\par
 
-Az 5 V-os tápfeszültség előállítását a CAN busz interfésznél már bemutatott AP63205 típusú\cite{} Buck-konverterrel oldottam meg. 
+Az 5 V-os tápfeszültség előállítását a CAN busz interfésznél már bemutatott AP63205 típusú\cite{ap63205} Buck-konverterrel oldottam meg. 
 A szűrést és a villamos védelmeket is hasonlóan alakítottam ki. A bemenetre itt is egy 500 mA-es olvadó biztosítót terveztem be. 
 A túlfeszültség és negatív tápfeszültség ellen védő TVS diódát egy 28 V maximális záróirányú üzemi feszültségű modellre cseréltem 
 le. A nagyfrekvenciás zajszűrésre, és a tápfeszültség ingadozások kiegyensúlyozására ugyan olyan értékű kondenzátorokat illetve 
@@ -1042,14 +1072,14 @@ induktivitást használtam.\\
 Az engedélyező bemenet ellenállás-osztójában nem változtattam meg az ellenállás értékeket. Így a bekapcsoláshoz szükséges 
 feszültség szint ugyan úgy 6,93 V, míg a kikapcsolás továbbra is 6,05 V bemeneti feszültség alatt történik.\par
 
-A 3,3V-os tápfeszültség előállításához egy MCP1603T típusú\cite{} Buck-konvertert használtam. Az IC bekötését és tápszűrését az 
+A 3,3V-os tápfeszültség előállításához egy MCP1603T típusú\cite{mcp1603t} Buck-konvertert használtam. Az IC bekötését és tápszűrését az 
 adatlap ajánlásai szerint végeztem. A bemenetén 2x10 \textmu F kapacitást helyeztem el. Ez bőven meghaladja a minimálisan előírt 
 4,7 \textmu F-os értéket, így képes jól kiegészíteni az 5 V-os táp kimeneti oldalán lévő (az ajánlott 2x22 \textmu F helyett) 
 4x10 \textmu F nagyságú szűrő kondenzátorokat. A kimeneti oldalra is 2x10 \textmu F kapacitást terveztem, ami éppen nem éri el 
 az ajámlott maximális 22 \textmu F értéket. Az 5 V-os táphoz hasonlóan ezen a Buck-konverteren is egy LC szűrőt kell a kimenetre 
 beépíteni, így itt is felhasználtam még egy 4,7 \textmu H nagyságú induktivitást is.\par
 
-A nyomatékmérés analóg tápfeszültségét előállító lineáris feszültség szabályozó (LDO) egy TPS7A2036PDBV típusú\cite{}, 
+A nyomatékmérés analóg tápfeszültségét előállító lineáris feszültség szabályozó (LDO) egy TPS7A2036PDBV típusú\cite{tps7a20}, 
 \mbox{7 \textmu V} névleges effektív zajjal rendelkező, 3,6 V fix feszültséget előállító eszköz. A terhelése a 350 $\Omega$ 
 névleges ellenállású erőmérő cellával 10 mA lesz, amivel az eszköz kimeneti feszültsége a névleges effektív zaj érték alatt 
 marad, amennyiben megfelelő kimeneti szűrőkondenzátorral van ellátva.\\
