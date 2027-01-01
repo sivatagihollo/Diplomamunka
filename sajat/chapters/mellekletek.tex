@@ -18,6 +18,77 @@
 
 A rajzok és az azokból generált gyártási fájlok Altium Designer Professional 24.8.2 szoftverrel készültek.
 
+\includepdf[pages=1-15, fitpaper=true]{../irodalom/PCB_SharkTestingBench.pdf}
+
+%----------------------------------------------------------------------------
+\clearpage
+\section{Nyomaték mérés analóg bemeneti fokozatának számításai} 
+%----------------------------------------------------------------------------
+\label{apx:whb_afe}
+
+A számítások elvégzéséhez Matlab R2024b szoftvert használtam.\\
+\vspace{0.5cm}
+
+\begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\scriptsize, caption={WhbCalculatorUI.m}]
+%% Sample Matlab code
+!mv test.txt test2.txt
+A = [1, 2, 3;... foo
+     4, 5, 6];
+s = 'abcd';
+for k = 1:4
+  Disp(s(k)) % bar
+end
+%{
+create row vector x, then reverse it
+%}
+x = linspace(0,1,101);
+y = x(end:-1:1);
+\end{lstlisting}
+
+
+\begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\scriptsize, caption={WCreator.m}]
+%% Sample Matlab code
+!mv test.txt test2.txt
+A = [1, 2, 3;... foo
+     4, 5, 6];
+s = 'abcd';
+for k = 1:4
+  Disp(s(k)) % bar
+end
+%{
+create row vector x, then reverse it
+%}
+x = linspace(0,1,101);
+y = x(end:-1:1);
+\end{lstlisting}
+
+
+\begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\scriptsize, caption={TfCreator.m}]
+%% Sample Matlab code
+!mv test.txt test2.txt
+A = [1, 2, 3;... foo
+     4, 5, 6];
+s = 'abcd';
+for k = 1:4
+  Disp(s(k)) % bar
+end
+%{
+create row vector x, then reverse it
+%}
+x = linspace(0,1,101);
+y = x(end:-1:1);
+\end{lstlisting}
+
+
+
+%----------------------------------------------------------------------------
+\clearpage
+\section{Mikrokontroller kód példák} 
+%----------------------------------------------------------------------------
+\label{apx:drivers_fbs}
+
+
+
 
 \begin{table}[!ht]
   \centering 
@@ -65,50 +136,8 @@ A rajzok és az azokból generált gyártási fájlok Altium Designer Profession
 \end{table}
 
 
-\begin{table}[!ht]
-  \centering 
-  \begin{tabular}[t]{|c|c|c|c|}
-      \hline
-      \rowcolor{lightgray}
-      \multicolumn{2}{|c|}{c1}&\multicolumn{2}{|c|}{c2}\\
-      \hline
-      \rowcolor{lightgray}
-      $x$ [mm]&$x_g$ [mm]&$x$ [mm]&$x_g$ [mm]\\
-      \hline
-      -   & -    &-155& 0,89 \\\hline
-      -   & -    &-153& 2,89 \\\hline
-      -167&  2,35&-132&23,89 \\\hline
-      \hline
-      \multicolumn{1}{|r|}{\cellcolor{lightgray}      átlag:}&-3,56&\multicolumn{1}{|r|}{\cellcolor{lightgray}      átlag:}& 6,65\\\hline
-      \multicolumn{1}{|r|}{\cellcolor{lightgray}     szórás:}& 6,27&\multicolumn{1}{|r|}{\cellcolor{lightgray}     szórás:}&13,79\\\hline
-      \multicolumn{1}{|r|}{\cellcolor{lightgray}$\Delta$max:}& 24  &\multicolumn{1}{|r|}{\cellcolor{lightgray}$\Delta$max:}&  52 \\\hline
-  \end{tabular}
-  \captionsetup{justification=centering}
-  \caption[A rover pályájának mért adatai]{A rover pályájának mért adatai (jelölések: \ref{fig:meres_kepek1}. ábra)}
-  \label{tab:rover_meres}
-\end{table}
 
-\begin{figure}[!ht]
-  \centering
-  \begin{subfigure}{0.28\textwidth}
-    \frame{\includegraphics[width=\textwidth, keepaspectratio]{figures/blank.png}}
-  \end{subfigure}
-  \begin{subfigure}{0.29\textwidth}
-    \frame{\includegraphics[width=\textwidth, keepaspectratio]{figures/blank.png}}
-  \end{subfigure}
-  \begin{subfigure}{0.325\textwidth}
-    \frame{\includegraphics[width=\textwidth, keepaspectratio]{figures/blank.png}}
-  \end{subfigure}
-  \captionsetup{justification=centering}
-  \caption[\quad A mérés képei]{A mérés képei\\\scriptsize A szálkereszt-lézer c2 távolságba beállítva (balra), 
-  a leszorító görgő rugója bal oldalt beakasztva (középen), a1 és a2 értékek feljelölve a getout előtt (jobbra)}
-  \label{fig:meres_kepek1}
-\end{figure}
 
-%----------------------------------------------------------------------------
-\clearpage
-\section{A képek és mélység adatok készítését, és küldését végző program} \label{sec:Camera-tcp-cs}
-%----------------------------------------------------------------------------
 
 \begin{lstlisting}[language={[Sharp]C}, caption={Camera\_TCP.cs}]
 using System.Net;
@@ -156,10 +185,53 @@ public class MyListener : MonoBehaviour
 }
 \end{lstlisting}
 
-%----------------------------------------------------------------------------
-\clearpage
-\section{Detector() osztály a feature-pontok kereséséhez} \label{sec:DetectFeatures.py}
-%----------------------------------------------------------------------------
+
+
+
+
+\begin{table}[!ht]
+  \centering 
+  \begin{tabular}[t]{|c|c|c|c|}
+      \hline
+      \rowcolor{lightgray}
+      \multicolumn{2}{|c|}{c1}&\multicolumn{2}{|c|}{c2}\\
+      \hline
+      \rowcolor{lightgray}
+      $x$ [mm]&$x_g$ [mm]&$x$ [mm]&$x_g$ [mm]\\
+      \hline
+      -   & -    &-155& 0,89 \\\hline
+      -   & -    &-153& 2,89 \\\hline
+      -167&  2,35&-132&23,89 \\\hline
+      \hline
+      \multicolumn{1}{|r|}{\cellcolor{lightgray}      átlag:}&-3,56&\multicolumn{1}{|r|}{\cellcolor{lightgray}      átlag:}& 6,65\\\hline
+      \multicolumn{1}{|r|}{\cellcolor{lightgray}     szórás:}& 6,27&\multicolumn{1}{|r|}{\cellcolor{lightgray}     szórás:}&13,79\\\hline
+      \multicolumn{1}{|r|}{\cellcolor{lightgray}$\Delta$max:}& 24  &\multicolumn{1}{|r|}{\cellcolor{lightgray}$\Delta$max:}&  52 \\\hline
+  \end{tabular}
+  \captionsetup{justification=centering}
+  \caption[A rover pályájának mért adatai]{A rover pályájának mért adatai (jelölések: \ref{fig:meres_kepek1}. ábra)}
+  \label{tab:rover_meres}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}{0.28\textwidth}
+    \frame{\includegraphics[width=\textwidth, keepaspectratio]{figures/blank.png}}
+  \end{subfigure}
+  \begin{subfigure}{0.29\textwidth}
+    \frame{\includegraphics[width=\textwidth, keepaspectratio]{figures/blank.png}}
+  \end{subfigure}
+  \begin{subfigure}{0.325\textwidth}
+    \frame{\includegraphics[width=\textwidth, keepaspectratio]{figures/blank.png}}
+  \end{subfigure}
+  \captionsetup{justification=centering}
+  \caption[\quad A mérés képei]{A mérés képei\\\scriptsize A szálkereszt-lézer c2 távolságba beállítva (balra), 
+  a leszorító görgő rugója bal oldalt beakasztva (középen), a1 és a2 értékek feljelölve a getout előtt (jobbra)}
+  \label{fig:meres_kepek1}
+\end{figure}
+
+
+
+
 
 \begin{lstlisting}[language={Python}, caption={DetectFeatures.py}]
 import cv2 as cv

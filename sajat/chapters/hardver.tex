@@ -630,21 +630,85 @@ a $\overline{\text{SYNC}}$ és $\overline{\text{CS}}$ lábakhoz is bekötöttem 
 
 A mérő vonalakat ugyan olyan RC szűrővel láttam el, mint ami a \ref{fig:RC_filter}. ábrán is látható. A referencia mérést is ehhez 
 hasonlóan alakítottam ki azzal a különbséggel, hogy mivel az egyik vonal alalpból földpotenciálon van, így a közösmódusú 
-zajszűréshez használt kondenzátorokat elhagyhattam. Itt is fontos szempont volt, hogy a két szűrőnek a vágási frekvenciája közel 
-azonos legyen. A vágási frekvenciák számításához azonban nem találtam megfelelő alkalmazási segédletet, így kénytelen voltam 
-felírni a frekvencia átviteli függvényeket, és abból meghatározni a -3 dB-hez tartozó vágási frekvenciákat.\\
+zajszűréshez használt kondenzátorokat elhagyhattam. Itt is fontos szempont volt, hogy a két szűrőnek a differenciális zaj 
+átvitelre vonatkozó vágási frekvenciája közel azonos legyen. A vágási frekvenciák számításához nem találtam megfelelő alkalmazási 
+segédletet, így felírtam a frekvencia-átviteli függvényeket, és abból határoztam meg a -3 dB-hez tartozó vágási frekvenciákat.\\
+Az átviteli függvényekhez először a rendszer egyenleteket kellett felírnom. A rendszeren kétféle zavarást modelleztem. Egyrészt 
+az $U_{d,p}$ táp felől érkező zavarást, amit a tápfeszültség forrás helyére raktam be a rendszerbe. Mivel ez egy feszültség 
+kényszert ad a mérőhíd bemeneti kapcsaira, ezért ennél fogva ketté lehet bontani a rendszert. Az egyik oldalon a feszültség 
+referencia szűrő áramköre marad, amin a táp felől érkező zavarás differenciáis zavarásként jelenik meg. A másik oldalon 
+marad a mérő híd és a mérésen található szűrő áramkör, amin ez a zavarás közös módusú zavarásként jelenik meg.\\
+A másik féle zavarás az egyik mérő vezetéken megjelenő $U_{d,l}$ zavarás. Ezt a mérő híd egyik kimeneti kapcsán, a mérő 
+vezetékkel sorba kötve helyeztem el. Ekkor a bemeneti kapcsokon a feszzültségforrást rövidzárral helyettesítettem.\par
 
-...\\
-*freq átviteli fv-ek*\\
-...\\
+A közös módusú zavarásból származhat differenciális zajkomponens, és a differenciális zavarásnál is megjelenhet átadódó 
+közös módusú zaj. Tetszőleges zavaró jellel terhelt rendszerben, adott $U_+$ és $U_-$ mérési pontok között a differenciáis 
+és a közös módusú zaj alakja:
 
-Mivel ez az ADC nem rendelkezik bemeneti FIR szűrővel, így a minimális vágási frekvenciát a mintavételi sebesség tízszereseként 
-definiálom.
+\begin{equation}
+	W_{DM} = \frac{U_+ - U_-}{2\cdot U_{d}}
+	\label{eq:W_dm}
+\end{equation}
+
+\begin{equation}
+	W_{CM} = \frac{U_+ + U_-}{2\cdot U_{d}}
+	\label{eq:W_cm}
+\end{equation}
+
+A rendszeregyenleteket a Kirchhoff-féle csomóponti törvény alapján írtam fel. Az egyenletrendszert Matlab segítségével 
+rendeztem, a programkód a \ref{apx:whb_afe}. mellékletben található, WCreator.m fájlnéven. Rendezés után felírhatók a 
+különböző zavarásokból származó átviteli függvények a \ref{eq:W_dm}. és \ref{eq:W_cm}. egyenletek alapján. A táp felől 
+érkező zavarásból:
+
+\[
+    W_{ref,dm} = \frac{U_{ref+} - U_{ref-}}{2\cdot U_{d,p}}
+\]
+\[
+    W_{ref,dm\to cm} = \frac{U_{ref+} + U_{ref-}}{2\cdot U_{d,p}}
+\]
+
+\[
+    W_{cm\to dm} = \frac{U_{meas+} - U_{meas-}}{2\cdot U_{d,p}}
+\]
+\[
+    W_{cm} = \frac{U_{meas+} + U_{meas-}}{2\cdot U_{d,p}}
+\]
+
+illetve a mérő vezeték felől érkező zavarásból:
+
+\[
+    W_{dm} = \frac{U_{meas+} - U_{meas-}}{2\cdot U_{d,l}}
+\]
+\[
+    W_{dm\to cm} = \frac{U_{meas+} + U_{meas-}}{2\cdot U_{d,l}}
+\]
+
+Ezek közül a $W_{ref,dm}$ és a $W_{dm}$ függvények -3 dB vágási frekvenciája kell, hogy megközelítőleg megegyezzen. Ez az 
+ADC nem rendelkezik bemeneti FIR szűrővel, így a minimális vágási frekvenciát a vizsgált jelenség legkisebb időállandója 
+határozza meg. Mivel első körben másodperces nagyságrendű időállandókkal kellett számolnom, ezért a legkisebb 
+időállandót $\tau_{\text{min}}$ = 1 s-nek vettem. Egy tízszeres biztonsági tényezővel így a minimális vágási frekvencia 
+f$_{\text{s,min}}$ = $\frac{1}{10\cdot\tau_{\text{min}}}$ = 10 Hz lett.\\
+A maximális vágási frekvenciát a mintavételi sebesség korlátozza. Az általam használt mintavételi sebesség 1 kSPS, azaz 
+1 kHz nagyságú a mintavételi frekvencia. A szűrő áramkör vágási frekvenciája nem lehet nagyobb, mint ennek a fele, azaz 
+\mbox{f$_{\text{s,max}}$ = $\frac{1\text{kHz}}{2}$ = 500 Hz}.\\
+Amennyiben a motor nyomatéklüktetésének mérése lesz a cél, magasabb mintavételi frekvenciát és új korlátokat kell beállítani, 
+és ezek alapján újra méretezni az RC filtereket.\par
 
 ...\\
 *alkatrész választások*\\
 ...\\
 
+\begin{figure}[!ht]
+    \centering
+    \frame{\includegraphics[width=150mm, keepaspectratio]{figures/Bode.png}}
+    \captionsetup{justification=centering}
+    \caption[Differenciális zajátvitel]{A referencia és a mérés differenciális zajátviteli függvénye}
+    \label{fig:bode}
+\end{figure}
+
+Mivel a referencia és a mérés szűrő áramköre nem egyforma, fontos szempont, hogy ne csak a vágási frekvenciák egyezzenek meg, 
+hanem az amplitúdó- és frekvencia-átviteli függvények is nagyjából fedjék egymást. A \ref{fig:bode}. ábrán jól látszik, hogy 
+a referencia és a mérés differenciáis zaj átviteli függvénye majdnem fedésben van az erősítési- és a fázistartományban is.\par
 
 
 \begin{table}[!ht]
