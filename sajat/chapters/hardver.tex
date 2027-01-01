@@ -135,7 +135,7 @@ mintavételezési időből, és a jelfeldolgozás módjából adódik, de ilyen 
 
 A választásom egy Autonics E40S6-1024-6-L-5 típusú\cite{autonics_e40s6} enkóderre esett. Ennek a felbontása 1024 ppr, 5 V 
 tápfeszültségről üzemel, és RS-422 szabványnak megfelelő jelszinteket ad a csatornáin. Az A, A' illetve B, B' csatornák mellett 
-rendelkezik I, I' differenciáis index kimenettel is, ami a pozíció mérés nullpontját képes megadni.\par
+rendelkezik I, I' differenciális index kimenettel is, ami a pozíció mérés nullpontját képes megadni.\par
 
 \begin{figure}[!ht]
     \centering
@@ -535,11 +535,11 @@ frekvenciájánál legalább 10-szer nagyobb a vágási frekvenciája. Az adatla
 kiválasztásánál a fő szempont, hogy a kereskedelmi forgalomban kapható szabványos elenállás és kapacitás értékekből olyan szűrőket 
 hozzak létre, amik az ellenállás-hőmérők ágain és a referencia ágán közel azonos vágási frekvenciával rendelkeznek. Ez garantálja, 
 hogy a referencia és a mért értékek közel azonos hibajellel legyenek terhelve, így a feszültség-arányos mérés megőrzi a pontosságát.\\
-A \ref{fig:RC_filter}. ábra mutatja a szűrő áramkör elvi felépítését. A mérő csatornáknál az R1 és R2 értékeket 5,6 k$\Omega$-nak, 
+A \ref{fig:RC_filter}. ábra mutatja a szűrő áramkör elvi felépítését. A mérőcsatornáknál az R1 és R2 értékeket 5,6 k$\Omega$-nak, 
 a referenciánál pedig 5,1 k$\Omega$-nak választottam. A differenciális zajszűrésért felelős C$_{\text{IN}}$ kondenzátor értékét 
 100 nF-nak választottam meg, a közösmódusú zajszűrésért felelős C$_{\text{CM}}$ kondenzátorokat pedig az alkalmazási segédlet 
 ajánlására 10 nF-nak választottam. Az így kapott $\text{f}_{\text{-3dB}}$ vágási frekvencia a közös módusú zajra 139,25 Hz és 
-140,95 Hz között mozog a mérő csatornák esetében, az ellenállás-hőmérő ellenállás változásának függvényében. A referencia 
+140,95 Hz között mozog a mérőcsatornák esetében, az ellenállás-hőmérő ellenállás változásának függvényében. A referencia 
 $\text{f}_{\text{-3dB}}$ vágási frekvenciája 142,1 Hz lesz, így a kettő közötti különbség kisebb, mint 1\%.\par
 
 Az itt leírt eredményekhez a részletes számítások megtalálhatók a sematikus ábrákon. 
@@ -589,7 +589,7 @@ Az itt leírt eredményekhez a részletes számítások megtalálhatók a semati
         \subsection{Erőmérő cella illesztés}
 %----------------------------------------------------------------------------
 
-Az erőmérő cellában egy Wheatston-híd ellenállás mérő kapcsolás található. Ennek feladata a cellában elhelyezett nyúlásmérő bélyeg 
+Az erőmérő cellában egy Wheatston-híd ellenállás mérőkapcsolás található. Ennek feladata a cellában elhelyezett nyúlásmérő bélyeg 
 ellenállásának a mérése, ami a terhelés mértékével megközelítőleg lineárisan változik. Mivel az általam választott mérlegcella 
 méréshatára $\pm$20 kg, névleges érzékenysége pedig \mbox{2 mV/V}, ezért a kimeneti kapcsok között mért feszültséget 
 \mbox{0,05 [mV/V\,kg] $\cdot$ V$_{\text{ref}}$} vagy \mbox{0,0051 [mV/V\,N] $\cdot$ V$_{\text{ref}}$} skálázással tudom figyelembe venni. Mivel ez az 
@@ -614,7 +614,7 @@ mérési zaj kisebb a megadott értéknél, 4800 SPS és 9600 SPS között helye
 \mbox{7417 SPS}. Ezzel a mintavételi sebességgel 3,236° felbontással tudnék nyomatékot mérni. A megadott 15 kSPS mintevételi 
 sebesség mellett, ahol a felbontásom 1,6°, az effektív mérési zaj 2,1 \textmu V lesz, ami 0,114 N mérési felbontást tesz lehetővé. 
 Ez a rendkívül nagy mintavételi sebességet figyelembe véve még mindig nagyon pontos, így ezt a kialakítást megfelelő kompromusszumos 
-megoldásnak tartom a mérő rendszer egyszerűsége és a mérési pontosság között.\\
+megoldásnak tartom a mérőrendszer egyszerűsége és a mérési pontosság között.\\
 Az elsődlegesen előírt 100 SPS mintavételi sebességnél az effektív zaj és a maximális zaj is kisebb lesz a megengedett 
 \mbox{0,918 \textmu V} értéknél. Az általam beprogramozott filter és mintavételezési sebesség által biztosított mérési pontosságról és 
 felbontásról a \ref{sec:whb}. fejezetben írok részletesebben.\par
@@ -628,7 +628,7 @@ illetve digitális föld láb, és egy-egy kifejezetten erre a célra használat
 A digitális kommunikációs vonalakat a hőmérséklet méréshez hasonlóan itt is elláttam 33 $\Omega$ nagyságú ellenállásokkal, valamint 
 a $\overline{\text{SYNC}}$ és $\overline{\text{CS}}$ lábakhoz is bekötöttem a szükséges 20 k$\Omega$-os felhúzó ellenállásokat.\par
 
-A mérő vonalakat ugyan olyan RC szűrővel láttam el, mint ami a \ref{fig:RC_filter}. ábrán is látható. A referencia mérést is ehhez 
+A mérővonalakat ugyan olyan RC szűrővel láttam el, mint ami a \ref{fig:RC_filter}. ábrán is látható. A referencia mérést is ehhez 
 hasonlóan alakítottam ki azzal a különbséggel, hogy mivel az egyik vonal alalpból földpotenciálon van, így a közösmódusú 
 zajszűréshez használt kondenzátorokat elhagyhattam. Itt is fontos szempont volt, hogy a két szűrőnek a differenciális zaj 
 átvitelre vonatkozó vágási frekvenciája közel azonos legyen. A vágási frekvenciák számításához nem találtam megfelelő alkalmazási 
@@ -636,13 +636,14 @@ segédletet, így felírtam a frekvencia-átviteli függvényeket, és abból ha
 Az átviteli függvényekhez először a rendszer egyenleteket kellett felírnom. A rendszeren kétféle zavarást modelleztem. Egyrészt 
 az $U_{d,p}$ táp felől érkező zavarást, amit a tápfeszültség forrás helyére raktam be a rendszerbe. Mivel ez egy feszültség 
 kényszert ad a mérőhíd bemeneti kapcsaira, ezért ennél fogva ketté lehet bontani a rendszert. Az egyik oldalon a feszültség 
-referencia szűrő áramköre marad, amin a táp felől érkező zavarás differenciáis zavarásként jelenik meg. A másik oldalon 
-marad a mérő híd és a mérésen található szűrő áramkör, amin ez a zavarás közös módusú zavarásként jelenik meg.\\
-A másik féle zavarás az egyik mérő vezetéken megjelenő $U_{d,l}$ zavarás. Ezt a mérő híd egyik kimeneti kapcsán, a mérő 
-vezetékkel sorba kötve helyeztem el. Ekkor a bemeneti kapcsokon a feszzültségforrást rövidzárral helyettesítettem.\par
+referencia szűrő áramköre marad, amin a táp felől érkező zavarás differenciális zavarásként jelenik meg. A másik oldalon 
+marad a mérőhíd és a mérésen található szűrő áramkör, amin ez a zavarás közös módusú zavarásként jelenik meg.\\
+A másik féle zavarás az egyik mérővezetéken megjelenő $U_{d,l}$ zavarás. Ezt a mérőhíd egyik kimeneti kapcsán, a 
+mérővezetékkel sorba kötve helyeztem el. Ekkor a bemeneti kapcsokon a feszzültségforrást rövidzárral helyettesítettem. Ez a 
+zavarás differenciális zavarásként jelenik meg az áramkörben.\par
 
 A közös módusú zavarásból származhat differenciális zajkomponens, és a differenciális zavarásnál is megjelenhet átadódó 
-közös módusú zaj. Tetszőleges zavaró jellel terhelt rendszerben, adott $U_+$ és $U_-$ mérési pontok között a differenciáis 
+közös módusú zaj. Tetszőleges zavaró jellel terhelt rendszerben, adott $U_+$ és $U_-$ mérési pontok között a differenciális 
 és a közös módusú zaj alakja:
 
 \begin{equation}
@@ -655,48 +656,91 @@ közös módusú zaj. Tetszőleges zavaró jellel terhelt rendszerben, adott $U_
 	\label{eq:W_cm}
 \end{equation}
 
-A rendszeregyenleteket a Kirchhoff-féle csomóponti törvény alapján írtam fel. Az egyenletrendszert Matlab segítségével 
-rendeztem, a programkód a \ref{apx:whb_afe}. mellékletben található, WCreator.m fájlnéven. Rendezés után felírhatók a 
+A rendszeregyenleteket a Kirchhoff-féle csomóponti törvényből írtam fel. Az egyenletrendszert Matlab segítségével 
+rendeztem, a programkód az \ref{apx:whb_afe} mellékletben található, WCreator.m fájlnéven. Rendezés után felírhatók a 
 különböző zavarásokból származó átviteli függvények a \ref{eq:W_dm}. és \ref{eq:W_cm}. egyenletek alapján. A táp felől 
 érkező zavarásból:
 
 \[
-    W_{ref,dm} = \frac{U_{ref+} - U_{ref-}}{2\cdot U_{d,p}}
-\]
-\[
-    W_{ref,dm\to cm} = \frac{U_{ref+} + U_{ref-}}{2\cdot U_{d,p}}
+	\hspace{0.8cm}
+    W_{ref,dm} = \frac{U_{ref+} - U_{ref-}}{2\cdot U_{d,p}} 
+	\hspace{1.5cm}
+	W_{ref,dm\to cm} = \frac{U_{ref+} + U_{ref-}}{2\cdot U_{d,p}}
 \]
 
 \[
     W_{cm\to dm} = \frac{U_{meas+} - U_{meas-}}{2\cdot U_{d,p}}
-\]
-\[
-    W_{cm} = \frac{U_{meas+} + U_{meas-}}{2\cdot U_{d,p}}
+	\hspace{1cm}
+	W_{cm} = \frac{U_{meas+} + U_{meas-}}{2\cdot U_{d,p}}
 \]
 
-illetve a mérő vezeték felől érkező zavarásból:
+illetve a mérővezeték felől érkező zavarásból:
 
 \[
+	\hspace{0.8cm}
     W_{dm} = \frac{U_{meas+} - U_{meas-}}{2\cdot U_{d,l}}
-\]
-\[
+	\hspace{1.6cm}
     W_{dm\to cm} = \frac{U_{meas+} + U_{meas-}}{2\cdot U_{d,l}}
 \]
 
-Ezek közül a $W_{ref,dm}$ és a $W_{dm}$ függvények -3 dB vágási frekvenciája kell, hogy megközelítőleg megegyezzen. Ez az 
-ADC nem rendelkezik bemeneti FIR szűrővel, így a minimális vágási frekvenciát a vizsgált jelenség legkisebb időállandója 
-határozza meg. Mivel első körben másodperces nagyságrendű időállandókkal kellett számolnom, ezért a legkisebb 
+Ezek közül a $W_{ref,dm}$ és a $W_{dm}$ átvitlei függvények -3 dB vágási frekvenciája kell, hogy megközelítőleg megegyezzen. 
+Ez az ADC nem rendelkezik bemeneti FIR szűrővel, így a minimális vágási frekvenciát a vizsgált jelenség legkisebb 
+időállandója határozza meg. Mivel első körben másodperces nagyságrendű időállandókkal kellett számolnom, ezért a legkisebb 
 időállandót $\tau_{\text{min}}$ = 1 s-nek vettem. Egy tízszeres biztonsági tényezővel így a minimális vágási frekvencia 
-f$_{\text{s,min}}$ = $\frac{1}{10\cdot\tau_{\text{min}}}$ = 10 Hz lett.\\
+f$_{\text{s,min}}$ = $\frac{10}{\tau_{\text{min}}}$ = 10 Hz lett.\\
 A maximális vágási frekvenciát a mintavételi sebesség korlátozza. Az általam használt mintavételi sebesség 1 kSPS, azaz 
 1 kHz nagyságú a mintavételi frekvencia. A szűrő áramkör vágási frekvenciája nem lehet nagyobb, mint ennek a fele, azaz 
 \mbox{f$_{\text{s,max}}$ = $\frac{1\text{kHz}}{2}$ = 500 Hz}.\\
-Amennyiben a motor nyomatéklüktetésének mérése lesz a cél, magasabb mintavételi frekvenciát és új korlátokat kell beállítani, 
-és ezek alapján újra méretezni az RC filtereket.\par
+Amennyiben később a motor nyomatéklüktetésének mérése lesz a cél, magasabb mintavételi frekvenciát és új korlátokat kell 
+beállítani, és ezek alapján újra méretezni az RC filtereket.\par
 
-...\\
-*alkatrész választások*\\
-...\\
+A $W_{ref,dm\to cm}$ átvitlei függvény értéke konstans, így ennek nem lesz sehol vágási frekvenciája. Kiegyensúlyozott 
+mérőhíd esetén a $W_{ref,cm\to dm}$ átvitlei függvény értéke zérus, viszont kiegyensúlyozatlan esetben már megjelenik 
+valamilyen függvény-karakterisztika. Ezért az átviteli függvényeket méréshatárig kitérített állapotban vizsgáltam. Ez 
+a többi átviteli függvényt érdemileg nem befolyásolta. A 350 $\Omega$ hídellenállású és 2mV/V érzékenységű teljes 
+mérőhíd ellenállásai $\pm$0,7 $\Omega$-al változnak a két méréshatár között.\par
+
+Az \ref{apx:whb_afe} mellékletben található WhbCalculatorUI.m segítségével vizualizáltam a különböző átviteli függvények 
+vágási frekvenciáit, és a $W_{ref,dm}$ és $W_{dm}$ átvitlei függvények esetében a vágási frekvenciák eltérését is különböző 
+szabványos kondenzátor kapacitás és ellenállás értékekre. A tervezénél a C550 és C560 kondenzátorok kapacitását azonosnak 
+vettem, valamint a C551 és C552 kondenzzátorok kapacitását egytized akkorára terveztem. Emögött az a megfontolás állt, hogy 
+a kondenzátorok gyártási pontatlanságából álló eltérések differenciális zavarássá tudják változtatni a közös módusú zavarást, 
+ha a differenciális zajszűrésre használt kondenzátor nem sokkal nagyobb náluk.\\
+Ezekből az előzetes kritériumokból kiindulva C550-nek egy 100 nF értékű kondenzátort választottam. Ez az érték nem túl kicsi 
+ahhoz, hogy nagyobb amplitúdóval rendelkező zavaró jeleket ne tudjon kiszűrni, ugyan akkor nem is túl nagy, hogy a vizsgált 
+jel kisebb változásait teljesen elnyelje. Ezen kívül 87 Hz és 79 kHz között széles skálán lehet a vágási frekvenciát 
+megválasztani. A választásom 2 k$\Omega$ nagyságú ellenállásokra esett mindkét RC filter esetében. Ezzel a szűrők differenciális 
+zaj -3 dB vágási frekvenciája \mbox{f$_{\text{s}}$ ~= 385 Hz} lett, 4,76\% eltéréssel. A pontos értékek, és a többi zajra 
+vett vágási frekvenciák a \ref{tab:WHB_fs}. táblázatban találhatók. Az így megalkotott szűrőnek a közös módusú elnyomási 
+tényezője nagyjából konstans, és kellő képpen nagy:
+
+\[
+	\text{CMRR}_{\text{dB}} = 20\cdot log_{10}\left(\frac{W_{dm}}{W_{cm\to dm}}\right) \simeq 55 [\text{dB}]
+\]
+
+\begin{table}[!ht]
+	\footnotesize
+	\centering
+	\begin{tabular}{ m{3cm} | m{2.5cm} }
+		\toprule
+		Átviteli függvény & -3 dB vágási \newline fekvencia [Hz] \\
+		\midrule
+		$W_{ref,dm}$ 		& 396,94 \\
+        \hline
+		$W_{ref,dm\to cm}$ & - \\
+        \hline
+		$W_{cm\to dm}$ 	& 347,62 \\
+        \hline
+		$W_{cm}$ 			& 7300 \\
+        \hline
+		$W_{dm}$ 			& 378,04 \\
+        \hline
+		$W_{dm\to cm}$ 	& 7940 \\
+        \bottomrule
+	\end{tabular}
+	\caption[Az analóg bemeneti fokozat vágási frekvenciái]{Az analóg bemeneti fokozat vágási frekvenciái}
+	\label{tab:WHB_fs}
+\end{table}
 
 \begin{figure}[!ht]
     \centering
@@ -706,9 +750,11 @@ Amennyiben a motor nyomatéklüktetésének mérése lesz a cél, magasabb minta
     \label{fig:bode}
 \end{figure}
 
-Mivel a referencia és a mérés szűrő áramköre nem egyforma, fontos szempont, hogy ne csak a vágási frekvenciák egyezzenek meg, 
-hanem az amplitúdó- és frekvencia-átviteli függvények is nagyjából fedjék egymást. A \ref{fig:bode}. ábrán jól látszik, hogy 
-a referencia és a mérés differenciáis zaj átviteli függvénye majdnem fedésben van az erősítési- és a fázistartományban is.\par
+Mivel a referencia és a mérés szűrő áramköre nem teljesen egyforma, fontos szempont, hogy ne csak a vágási frekvenciák 
+egyezzenek meg, hanem az amplitúdó- és frekvencia-átviteli függvények is nagyjából fedjék egymást. A \ref{fig:bode}. ábrán 
+jól látszik, hogy a referencia és a mérés differenciális zaj átviteli függvénye majdnem fedésben van az erősítési- és a 
+fázistartományban is.\par
+
 
 
 \begin{table}[!ht]
@@ -824,9 +870,6 @@ felvenni, amit az áarmkör képes teljesíteni. A csatornákat egy 2 A-es olvad
 eddig az értékig túlterhelhetők. Induktív terhelés esetén a Schottky-dióda vezeti az áramot.\\
 A bemenetek teljesítik a maximum 3 V feszültségesésre vonatkozó követelményt és a maximum 0,5 mA szivárgási áramra vonatkozó 
 követelményt is. Így a digitális kimeneti csatornák 0,5 A névleges árammal megfelelnek az IEC 61131-2 szabvány követelményeinek.\par
-
-
-
 
 
 \begin{table}[!ht]
@@ -1214,21 +1257,74 @@ kívülről jövő zavarások mértékét, valamint megakadályozzam földhurkok
 %----------------------------------------------------------------------------
 \label{sec:elrendezes}
 
+Az alkatrészeket segédáramkörök szerint csoportosítva helyeztem el a NYÁK-on. A segédáramkörök helyének megválasztásánál 
+több dolog is szerepet játszott. Először is a csatlakozók a NYÁK szélén kaptak helyet, és legalább az egyik oldalt szabadon 
+akartam hagyni, hogy a NYÁK beépítését megkönnyítsem. Ezen kívül az érzékeny analóg méréseket lehetőleg távol akartam 
+elhelyezni a nagyobb elektromágneses zajt generáló komponensektől, így az RS-485 vonalillesztő IC-től, és a digitális 
+kimenetek nagy teljesítményű tranzisztoraitól.\par
 
-miért pont oda hánytam le az alkatrészeket,
-rétegek,
-RS485 földkitöltési része,
-szűrőkondik közel,
-ne legyen nagy földhurok,
-DRC (földkitöltés levéve)
+\begin{figure}[!ht]
+    \centering
+    \frame{\includegraphics[width=150mm, keepaspectratio]{figures/blank.png}}
+    \captionsetup{justification=centering}
+    \caption[A NYÁK elrendezése]{A segédáramkörök elrendezése a nyomtatott áramkörön}
+    \label{fig:NYAK_elrendezes}
+\end{figure}
+
+Ezek alapján született a \ref{fig:NYAK_elrendezes}. ábrán látható végleges elrendezés. Az egyik hosszanti oldal mentén kaptak 
+helyet a sorkapcsok, amikhez így egy irányból lehet hozzáférni. Az egyik szélen kaptak helyet a digitális kimenetek, a másikon 
+a tápellátást biztosító bemenet. A kettő közötti helyet a digitális bemenetek foglalják el. A táphoz közelebbi rövidebbik 
+oldalon kapott helyet a hőmérséklet mérés és a nyomaték mérés. Az utóbbinak a 3,6 V-os tápja így közel helyezkedik el az 
+azt használó mérés analóg bementi fokozatához is, és az 5 V-os tápforráshoz is. A mikrokontrollert is ezekhez a mérésekhez 
+közel helyeztem el a NYÁK középvonalában, hogy az SPI és a kiegészítő IO-k vezetékeit ne kelljen messzire vinni. A NYÁK-nak 
+ugyan ezen a rövidebbik oldalán kapott helyet még az enkóder bemenet is. A NYÁK másik hosszabbik oldala mentén helyeztem el az 
+összes többi segédáramkört. Az analóg mérésekkel ellentétes sarokban kapott helyet az RS-485 busz interfész. Mellette a 
+CAN-FD busz interfész található. A mikrokontrollerhez a lehető legközelebb helyzetem el a microSD kártya foglalatot, itt is 
+azért, hogy az SPI jelvezetékeket röviden tartsam. A programozó port és az állapot jelző LED-ek a microSD kártya két oldalán 
+kaptak helyet. Az USB csatlakozó az egyetlen fennmaradó helyre került az enkóder bemenet és a microSD kártya közé.\\
+A mikrokontroller lábainak kiosztásánál ügyeltem arra, hogy a lehető legkevesebb jelvezetéknek kelljen kereszteznie egymást. 
+A segédáramköröknek ez az elrendezése nagyjából követi az áramkörökhöz tartozó mikrokontroller lábak eloszlását is, így az 
+egymást keresztező jelvezetékek számát sikerült alacsonyan tartani.\par
+
+A különböző segédáramkörök legtöbbje tartalmazott valami féle szűrő kondenzátort. Ezeket a lehető legközelebb helyeztem el 
+az adott IC betáp lábaihoz, hogy a köztük lévő vezeték parazita induktivitását minimalizáljam. Ahol a szűrő kondenzátorok 
+kimenő vagy bejövő tápvonalakhoz csatlakoztak, ott a csatlakozóhoz közel helyeztem el őket.\par
+
+A NYÁK-ot négy rétegűre terveztem. A két külső TOP és BOTTOM jelrétegen, kaptak helyet az alkatrészek. A főkomponensek 
+túlnyomó része, és az összes csatlakozó a TOP rétegre került. A BOTTOM rétegre nem került 2,7 mm-nél magasabb alkatrész, 
+hogy könnyebb legyen a NYÁK-ot rögzíteni, beépíteni. A két közbülső réteg közül a PWR jelöléső a tápfeszültséget szállítja, 
+a GND jelölésű pedig a földelést. A NYÁK rétegei részekre vannak bontva aszerint, hogy a rajtuk lévő alkatrészek izolált 
+illetve szűrt földeléssel és táppal vannak-e ellátva. Egyes segédáramkörök alkatrészei nem lógnak át egy olyan segédáramkör 
+alkatrészei közé, amelyek más jelölésű táppal vagy földdel vannak ellátva. Izolált vezetékek helyett minden réteg poligon 
+kitöltésekkel lett létrehozva. A TOP, BOTTOM és GND rétegek az adott részhez tartozó földeléssel vannak kitöltve, a PWR réteg 
+pedig az adott részhez tartozó táppal. A földkitöltések létrehozásánál különös figyelmet fordítottam arra, hogy minden 
+alkatrész megfelelően nagy felületen érintkezzen a hozzá tartozó föld poligonnal. Ehhez a manuális ellenőrzésen kívül, az 
+Altium Designer DRC (Design Rule Check) funkcióját használtam fel. A polygonok és az egyéb alkatrészek közötti minimális 
+térközt felvettem 1 mm-re és így kerestettem a DRC-vel be nem huzalozott összeköttetéseket. Adott esetben megfelelő 
+vastagságú vezetékkel manuálisan is bekötöttem ezeket a végpontokat egy másik már földelt pontba. Ezzel azt is tudtam 
+ellenőrizni, hogy vannak-e a táp és föld poligonoknak olyan részei, ahol a tápegység kivezetései és a NYÁK egyik régiója 
+csak egy keskeny szakaszon kapcsolódnak egymáshoz, vagy nem kapcsolódnak egyáltalán (sziget alakul ki). Ezeket a hibákat az 
+alkatrészek elrendezésének módosításával, új vezetékek behúzásával, vagy viák lehelyezésével oldottam meg.\par
+
+Az RS-485 vonalillesztő IC adatlapja külön instrukciókat ad a földkitöltés kialakítására, hogy a beépített leválasztott 
+tápegység nagyfrekvenciás zaját ne tudja átvenni a rendszer többi része. Ennek alapján az IC alatt teljesen elhagytam a 
+földkitöltést, valamint a táp szűrő ferritgyöngyök és csatoló kondenzátorok forrasztási felületei és az azokat összekötő 
+vezetékek 4 mm-es körzetében is.\par
 
 
 %----------------------------------------------------------------------------
     \section{Gyártási és összeszerelési megfontolások}
 %----------------------------------------------------------------------------
-kézi összeszereelés,
-JLC ellenőrző
 
+Mivel a felhasznált alkatrészek többsége a csapat korábbi tervezéseiben szerepelt már, ezért a legtöbb alkatrészek lenyomata 
+(footprintje) már eleve meg volt rajzolva, csak néhány alkatrészhez kellett új lenyomatot rajzolnom. A NYÁK-okat 
+forrasztópáka illetve hőlégfúvó segítségével manuálisan szoktuk összeszerelni. Ennek fényében az alkatrészek lenyomatai 
+mindenhol az ajánlottnál nagyobbra lettek tervezve, hogy a forrasztópáka hegye elférjen a behelyezett alkatrészek mellett.\par
 
+A NYÁK-ot a JLC PCB-nek küldtem el gyártásra. A gyártó honlapján\cite{JLC} vannak kikötések a vezetékek és viák minimális 
+méretére, és a köztük lévő biztonsági távolságra. A tervezés során 0,3 mm átmérőjű viákat használtam, 0,6 mm átmérőjű kör 
+maradékgyűrűvel. A legkisebb vezeték szélesség 0,25 mm (~10 mil), a két vezeték közötti távolság is legalább ennyi. A NYÁK 
+szélén egy 0,2 mm széles üres sávot hagytam, ahova sem alkatrészt sem viát sem vezetéket nem tettem. Ezek az értékek minden 
+esetben elérik vagy felülmúlják a gyártó által ajánlott értékeket.\par
 
 \FloatBarrier

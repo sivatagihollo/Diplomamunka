@@ -53,6 +53,9 @@ mcd - mili kandela
 PSSR - tápzajelnyomási tényező (power supply rejection ratio)
 CTR - current transfer ratio (áramátviteli tényező, optokapunál)
 MOSFET - metal oxide semiconductor field effect transistor
+CMRR - közös módusú elnyomási tényező (common mode rejection ratio)
+via - átvezetés
+mil - ezred inch
 
 W - frequency domain weight function (transfer function)
 alsó index:
@@ -62,4 +65,7 @@ p - power supply
 l - line
 ref - reference
 meas - measurement
+
+footprint - alkatrész lábnyom/lenyomat
+
 
