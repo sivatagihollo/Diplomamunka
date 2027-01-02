@@ -3,9 +3,9 @@
 \chapter*{\jelolesek}\addcontentsline{toc}{chapter}{\jelolesek}
 %----------------------------------------------------------------------------
 
-A táblázatban a többször előforduló jelölések magyar és angol nyelvű elnevezése, 
-valamint a fizikai mennyiségek esetén annak mértékegysége található. Az egyes 
-mennyiségek jelölése – ahol lehetséges – megegyezik hazai és a nemzetközi 
+A táblázatban a többször előforduló jelölések, rövidítések magyar és angol nyelvű 
+elnevezése, valamint a fizikai mennyiségek esetén annak mértékegysége található. 
+Az egyes mennyiségek jelölése – ahol lehetséges – megegyezik hazai és a nemzetközi 
 szakirodalomban elfogadott jelölésekkel. A ritkán alkalmazott jelölések 
 magyarázata első előfordulási helyüknél található.
 
@@ -30,27 +30,60 @@ magyarázata első előfordulási helyüknél található.
 
 \subsubsection*{Latin betűk}
 \begin{center}
-    \begin{tabular}{lp{10cm}l}
+    \begin{tabular}{lp{7cm}p{6.5cm}}
         \hline
         Jelölés & Megnevezés, megjegyzés, érték & Mértékegység \\ 
         \hline
-        $g$     & gravitációs gyorsulás (9.81)  & m/s\tss{2}     \\
-        $p$     & nyomás                        & bar           \\
-        $s$     & fajlagos entrópia             & J/(kg$\cdot$K)\\
+        $A$     & amplitúdó/erősítés            & dB (decibell)                         \\
+        $c_d$   & közegellenállási tényező      & 1                                     \\
+        $c_r$   & gördülési ellenállási tényező & 1                                     \\
+        $C$     & kapacitás                     & F (farád), pF, nF, \textmu F          \\
+        $E$     & energia                       & J (joule), mJ                         \\
+        $f$     & frekvencia                    & Hz (hertz), kHz, MHz                  \\
+        $f_c$   & vágási frekvencia             & Hz (hertz), kHz, MHz                  \\
+        $f_s$   & mintavételezési sebesség      & SPS (minta/szekundum / sample per secundum) \\
+        $F$     & erő                           & N (newton), mN, kN                    \\
+        $g$     & gravitációs gyorsulás, 9,81   & m/$\text{s}^2$ (méter/szekundum négyzet) \\
+        $I$     & áram                          & A (amper), mA                         \\
+        $I_v$   & fényerősség                   & cd (kandela), mcd                     \\
+        $L$     & induktivitás                  & H (henri), \textmu H, mH              \\
+        \hline
+    \end{tabular}    
+\end{center}
+
+\begin{center}
+    \begin{tabular}{lp{7cm}p{6.5cm}}
+        \hline
+        Jelölés & Megnevezés, megjegyzés, érték & Mértékegység \\ 
+        \hline
+        $m$     & tömeg                         & kg (kilogram), g                      \\
+        $M$     & forgató nyomaték              & Nm (newton-méter), Nmm, kNm           \\
+        $n$     & fordulatszám                  & rpm (fordulat/perc)                   \\
+        $N$     & fordulatonkénti impulzusok száma & ppr (impulzus/körbefordulás)       \\
+        $N$     & másodpercenkénti impulzusok száma & pps (impulzus/szekundum)          \\
+        $N$     & előfordulások száma           & ppm (egység egymillió egységre vetítve / part per million) \\
+        $P$     & teljesítmény                  & W (watt), mW, kW                      \\
+        $R$     & ellenállás                    & $\Omega$ (ohm), k$\Omega$, M$\Omega$  \\
+        $R_b$   & adatátviteli sebesség (bit rate) & bps (bit/szekundum), kbps, Mbps\newline Bps (byte/szekundum), kBps \\
+        $s$     & távolság                      & m (méter), nm, mm, km                     \\
+        $T$     & hőmérséklet                   & °C (celsius-fok)                      \\
+        $U$     & feszültség                    & V (volt), mV                          \\
+        $v, w$  & sebesség                      & m/s (méter/szekundum), km/h           \\
+        $W$     & átviteli függvény             & 1                                     \\
         \hline
     \end{tabular}    
 \end{center}
 
 
-
 \subsubsection*{Görög betűk}
 \begin{center}
-    \begin{tabular}{lp{10cm}l}
+    \begin{tabular}{lp{7cm}p{5.5cm}}
         \hline
         Jelölés & Megnevezés, megjegyzés, érték & Mértékegység \\ 
         \hline
-        $\eta$  & hatásfok                      & 1             \\      
-        $\rho$  & sűrűség                       & kg/m\tss{3}    \\
+        $\varphi, \gamma, \Phi, \Theta$ & szöghelyzet/szögelfordulás & rad (radián), ° (fok) \\
+        $\tau$    & időállandó                    & s (másodperc), ns, \textmu s, ms    \\
+        $\omega$  & szögsebesség                  & rad/s (radián/szekundum)            \\
         \hline
     \end{tabular}
 \end{center}
@@ -61,14 +94,88 @@ magyarázata első előfordulási helyüknél található.
 \begin{center}
     \begin{tabular}{lp{12.8cm}}
         \hline
-        Jelölés & Megnevezés, értelmezés\\ 
+        Jelölés & Megnevezés, értelmezés                \\ 
         \hline
-        $i$     & általános futóindex (egész szám)  \\
-        nom     & névleges (nominális) érték        \\
-        opt     & legkedvezőbb (optimális) érték    \\
+        $cm$    & közös módusú (common-mode)            \\
+        $dm$    & differenciális (differential-mode)    \\
+        $i$     & általános futóindex (egész szám)      \\
+        $l$     & vonali (line)                         \\
+        max     & maximális érték                       \\
+        $meas$  & mérés (measurement)                   \\
+        min     & minimális érték                       \\
+        $p$     & táp (power)                           \\
+        $ref$   & referencia (reference)                \\
         \hline
     \end{tabular}    
 \end{center}
 
+
+\subsubsection*{Rövidítések}
+\begin{center}
+    \begin{tabular}{lp{12.8cm}}
+        \hline
+        Rövidítés & Megnevezés, értelmezés\\ 
+        \hline
+        ADC     & Analóg-digitális átalakító (Analog-to-Digital Converter)      \\
+        BTR     & Fékező tranzisztor (Braking Transistor)                       \\
+        CAN-FD  & Control Area Network with Flexible Data-Rate                  \\
+        CMRR    & Közös módusú elnyomási tényező (Common Mode Rejection Ratio)  \\
+        CTR     & Áramátviteli tényező (Current Transfer Ratio)                 \\
+        DFP     & Downstream Facing Port (USB Type-C)                           \\
+        DI      & Digitális bemenet (Digital Input)                             \\
+        DO      & Digitális kimenet (Digital Output)                            \\
+        DSP     & Digitális jelfeldolgozó (Digital Signal Processor)            \\
+        ED      & Kitöltési tényező (Einschlachtdauer)                          \\
+        ENC     & Enkóder (Encoder)                                             \\
+        ESD     & Elektrosztatikus kisülés (Electrostatic Discharge)            \\
+        \hline
+    \end{tabular}    
+\end{center}
+
+\begin{center}
+    \begin{tabular}{lp{12.8cm}}
+        \hline
+        Rövidítés & Megnevezés, értelmezés\\ 
+        \hline
+        FET     & Térvezérlésű tranzisztor (Field-Effect Transistor)            \\
+        HMI     & Kezelőfelület (Human-Machine Interface)                       \\
+        IC      & Integrált áramkör (Integrated Circuit)                        \\
+        LDO     & Lineáris feszültségszabályozó (Low-Dropout Voltage Regulator) \\
+        LED     & Világító dióda (Light-Emitting Diode)                         \\
+        MB      & Modbus / Modbus RTU                                           \\
+        MCU     & Mikrokontroller (Microcontroller Unit)                        \\
+        MOS     & Fém-oxid félvezető (Metal-Oxide-Semiconductor),               \\
+        NC      & Alaphelyzetben zárt (Normally Closed)                         \\
+        NYÁK    & Nyomtatott áramkör (Printed Circuit Board)                    \\
+        NO      & Alaphelyzetben nyitott (Normally Open)                        \\
+        PC      & Személyi számítógép (Personal Computer)                       \\
+        PSU     & Tápegység, táp áramkör (Power Supply Unit)                    \\
+        PSRR    & Tápzajelnyomási tényező (Power Supply Rejection Ratio)        \\
+        PWM     & Impulzus szélesség moduláció (Pulse Width Modulation)         \\
+        RTD     & Ellenállás-hőmérő (Resistance Temperature Detector)           \\
+        SD      & SD kártya, microSD (Secure Digital Card)                      \\
+        SPI     & Serial Peripheral Interface                                   \\
+        SWD     & Serial Wire Debugger                                          \\
+        TIM     & Időzítő-számláló periféria (Timer Peripheral)                 \\
+        TTL, LVTTL & (Alacsony feszültségű) tranzisztor-tranzisztor logika \newline
+                     ((Low Voltage) Transistor-Transistor Logic) \\
+        TVS     & Szupresszor (dióda) (Transient-Voltage-Supression (Diode))    \\
+        UFP     & Upstream Facing Port (USB Type-C)                             \\
+        USART   & Universal Synchronous/Asynchronous Receiver/Transmitter       \\
+        \hline
+    \end{tabular}    
+\end{center}
+
+\begin{center}
+    \begin{tabular}{lp{12.8cm}}
+        \hline
+        Rövidítés & Megnevezés, értelmezés\\ 
+        \hline
+        USB     & Universal Serial Bus                                          \\
+        via     & átvezetés, NYÁK-on (Vertical Interconnect Access)             \\
+        WHB     & Wheatstone-híd (Wheatstone Bridge)                            \\
+        \hline
+    \end{tabular}    
+\end{center}
 
 \def\arraystretch{1}%  vertical cell padding

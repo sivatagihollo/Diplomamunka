@@ -18,7 +18,7 @@
 
 A rajzok és az azokból generált gyártási fájlok Altium Designer Professional 24.8.2 szoftverrel készültek.
 
-\includepdf[pages=1-15, fitpaper=true]{../irodalom/PCB_SharkTestingBench.pdf}
+\includepdf[pages={1-}, fitpaper=true]{../irodalom/PCB_SharkTestingBench.pdf}
 
 %----------------------------------------------------------------------------
 \clearpage
@@ -29,57 +29,434 @@ A rajzok és az azokból generált gyártási fájlok Altium Designer Profession
 A számítások elvégzéséhez Matlab R2024b szoftvert használtam.\\
 \vspace{0.5cm}
 
-\begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\scriptsize, caption={WhbCalculatorUI.m}]
-%% Sample Matlab code
-!mv test.txt test2.txt
-A = [1, 2, 3;... foo
-     4, 5, 6];
-s = 'abcd';
-for k = 1:4
-  Disp(s(k)) % bar
+\begin{lstlisting}[style=Matlab, caption={WhbCalculatorUI.m}]
+function WhbCalculatorUI()
+    %% Create systme equations
+    [Wrefd, Wrefcm, Wpsd, Wpscm, Wdld, Wdlcm] = WCreator();
+
+    %% Standard E24 resistors
+    E24 = [1.0 1.1 1.2 1.3 1.5 1.6 1.8 2.0 ...
+           2.2 2.4 2.7 3.0 3.3 3.6 3.9 4.3 ...
+           4.7 5.1 5.6 6.2 6.8 7.5 8.2 9.1];
+
+    R = [];
+    for decade = 1:3
+        R = [R, E24 * 10^decade];
+    end
+    R = unique(R(R >= 10 & R <= 10000));
+
+    %% Standard E12 capacitors
+    E12 = [1.0 1.2 1.5 1.8 2.2 2.7 ...
+           3.3 3.9 4.7 5.6 6.8 8.2];
+
+    C = [];
+    for decade = 0:3
+        C = [C, E12 * 1e-9 * 10^decade];
+    end
+    C = unique(C(C >= 1e-9 & C <= 4.7e-6));
+
+    %% Capacitor's desplayed name
+    CLabels = arrayfun(@formatCap, C, ...
+        'UniformOutput', false);
+
+    %% Resistor's desplayed name
+    RLabels = arrayfun(@formatRes, R, ...
+        'UniformOutput', false);
+
+    %% Create UI
+    fig = uifigure( ...
+        'Name', 'Wheatstone Bridge - RC Filter Optimizer', ...
+        'Position', [100 100 1250 850]);
+
+    mainGrid = uigridlayout(fig, [2 1]);
+    mainGrid.RowHeight = {45, '1x'};
+    mainGrid.Padding = [10 10 10 10];
+    mainGrid.RowSpacing = 5;
+
+    %% Choose capacitor
+    controlGrid = uigridlayout(mainGrid, [1 2]);
+    controlGrid.ColumnWidth = {180, 150};
+
+    uilabel(controlGrid, ...
+        'Text', 'C550 = C560:', ...
+        'FontWeight', 'bold', ...
+        'HorizontalAlignment', 'right');
+
+    defaultC = find(abs(C - 100e-9) < 1e-15, 1);
+
+    if isempty(defaultC)
+        defaultC = 10e-7;
+    end
+
+    capDropDown = uidropdown(controlGrid, ...
+        'Items', CLabels, ...
+        'ItemsData', 1:numel(C), ...
+        'Value', defaultC);
+
+    %% Main matrix
+    % First data column: reference differential fs
+    % Rows: R551 (R552)
+    % Cols: R561 (R562)
+    % Matrix: differential fs matching error
+
+    nR = numel(R);
+
+    tableData = cell(nR + 4, nR + 1);
+
+    mainTable = uitable(mainGrid, ...
+        'Data', tableData, ...
+        'RowName', [{'fCM->DM [Hz]'}, {'fCM [Hz]'}, {'fDM [Hz]'}, {'fDM->CM [Hz]'}, RLabels], ...
+        'ColumnName', [{'fDM,ref [Hz]'}, RLabels], ...
+        'ColumnWidth', num2cell([125 repmat(78, 1, nR)]), ...
+        'RowStriping', 'off');
+
+    %% Capacitor selection hook
+    capDropDown.ValueChangedFcn = @(src, event) updateTable(Wrefd, Wrefcm, Wpsd, Wpscm, Wdld, Wdlcm);
+
+    %% First calculation
+    updateTable(Wrefd, Wrefcm, Wpsd, Wpscm, Wdld, Wdlcm);
+
+    %% ---------------------------------------------------------
+    %  Refresh table
+    %  ---------------------------------------------------------
+
+    function updateTable(Wrefd, Wrefcm, Wpsd, Wpscm, Wdld, Wdlcm)
+        Cmain = C(capDropDown.Value);
+
+        % C550 = C560 = C
+        % C551 = C552 = C/10
+
+        try
+            %% Calculate cutoff frequencies (fs)
+
+            fRefD = zeros(numel(R), 1);
+            fPsD = zeros(numel(R), 1);
+            fPsCm = zeros(numel(R), 1);
+            fLineD = zeros(numel(R), 1);
+            fLineCm = zeros(numel(R), 1);
+
+            % Reference - differential noise
+            for i = 1:numel(R)
+                Hd = TfCreator(R(i), Cmain, Wrefd);
+                fRefD(i) = fc_3db(Hd);
+            end
+
+            % Measurement - differential and common mode noise
+            for j = 1:numel(R)
+                try
+                    Hpsd = TfCreator(R(j), Cmain, Wpsd);
+                    fPsD(j) = fc_3db(Hpsd);
+                catch
+                    disp("Hpsd null")
+                end
+                Hpscm = TfCreator(R(j), Cmain, Wpscm);
+                Hlined = TfCreator(R(j), Cmain, Wdld);
+                Hlinecm = TfCreator(R(j), Cmain, Wdlcm);
+
+                fPsCm(j) = fc_3db(Hpscm);
+                fLineD(j) = fc_3db(Hlined);
+                fLineCm(j) = fc_3db(Hlinecm);
+            end
+
+            %% Calculate matrix
+
+            % Row: R551 (R552)
+            % Col: R561 (R562)
+
+            errorMatrix = zeros(numel(R), numel(R));
+
+            for i = 1:numel(R)
+                for j = 1:numel(R)
+
+                    errorMatrix(i,j) = ...
+                        abs(fRefD(i) - fLineD(j)) ...
+                        / fRefD(i) * 100;
+                end
+            end
+
+            %% Assemble table
+
+            n = numel(R);
+
+            data = cell(n+4, n+1);
+
+            for i = 1:n
+                % Reference fs dm
+                data{i+4,1} = formatFreq(fRefD(i));
+
+                for j = 1:n
+                    data{i+4,j+1} = ...
+                        sprintf('%.2f %%', errorMatrix(i,j));
+
+                    % fs cm->dm
+                    data{1,j+1} = formatFreq(fPsD(j));
+                    % fs cm
+                    data{2,j+1} = formatFreq(fPsCm(j));
+                    % fs dm
+                    data{3,j+1} = formatFreq(fLineD(j));
+                    % fs dm->cm
+                    data{4,j+1} = formatFreq(fLineCm(j));
+                end
+            end
+
+            mainTable.Data = data;
+
+            %% Coloring
+
+            greenStyle = uistyle( ...
+                'BackgroundColor', [0.72 0.92 0.72], ...
+                'FontColor', [0.0 0.3 0.0]);
+
+            redStyle = uistyle( ...
+                'BackgroundColor', [1.0 0.68 0.68], ...
+                'FontColor', [0.5 0.0 0.0]);
+
+            % Values below 1%
+            [greenRow, greenCol] = find(errorMatrix < 1);
+
+            % Values above 5%
+            [redRow, redCol] = find(errorMatrix > 5);
+
+
+            greenCells = [greenRow + 4, greenCol + 1];
+            redCells = [redRow + 4, redCol + 1];
+
+            if ~isempty(greenCells)
+                addStyle(mainTable, greenStyle, ...
+                    'cell', greenCells);
+            end
+
+            if ~isempty(redCells)
+                addStyle(mainTable, redStyle, ...
+                    'cell', redCells);
+            end
+
+            % Update window name
+            fig.Name = sprintf( ...
+                'Wheatstone Filter Optimizer - C = %s', ...
+                formatCap(Cmain));
+
+        catch ME
+            uialert(fig, ME.message, ...
+                'Error during calculation');
+        end
+    end
 end
-%{
-create row vector x, then reverse it
-%}
-x = linspace(0,1,101);
-y = x(end:-1:1);
+
+%% =============================================================
+%  Calculate -3 dB cutoff frequency
+%  =============================================================
+
+function fc = fc_3db(H)
+    % A MATLAB bandwidth() function
+    % calculates in rad/s
+
+    bw = bandwidth(H);
+
+    fc = bw / (2*pi);
+
+    if ~isfinite(fc) || fc <= 0
+        error('Ivalid -3 dB cutoff frequency.');
+    end
+end
+
+%% =============================================================
+%  Formatting functions
+%  =============================================================
+
+function s = formatFreq(f)
+    if f >= 1e6
+        s = sprintf('%.3f MHz', f/1e6);
+    elseif f >= 1e3
+        s = sprintf('%.2f kHz', f/1e3);
+    else
+        s = sprintf('%.2f Hz', f);
+    end
+end
+
+function s = formatRes(R)
+    if R >= 1000
+        s = sprintf('%g kOhm', R/1000);
+    else
+        s = sprintf('%g Ohm', R);
+    end
+end
+
+function s = formatCap(C)
+    if C >= 1e-6
+        s = sprintf('%g uF', C*1e6);
+    elseif C >= 1e-9
+        s = sprintf('%g nF', C*1e9);
+    else
+        s = sprintf('%g pF', C*1e12);
+    end
+end
 \end{lstlisting}
 
 
-\begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\scriptsize, caption={WCreator.m}]
-%% Sample Matlab code
-!mv test.txt test2.txt
-A = [1, 2, 3;... foo
-     4, 5, 6];
-s = 'abcd';
-for k = 1:4
-  Disp(s(k)) % bar
+\begin{lstlisting}[style=Matlab, caption={WCreator.m}]
+function [Wrefd, Wrefcm, Wpsd, Wpscm, Wdld, Wdlcm] = WCreator()
+    s = sym('s');
+    syms U1 U2 U3 U4 Ud;
+    syms R551 R552 R561 R562 C550 C560 C561 C562;
+    U0 = 0;
+    R001 = 350.7;
+    R002 = 349.3;
+    R003 = 350.7;
+    R004 = 349.3;
+% --- Power supply disturbance (ref measurement) ---
+    % --- System equations ---
+    ref1 = ( Ud - U1 ) / R551 == ( U1 - U2 ) * s * C550;
+    ref2 = ( U1 - U2 ) * s * C550 == ( U2 - U0 ) / R552;
+
+    % --- Substitution ---
+    ref1 = subs( ref1, U2, solve( ref2, U2 ) );
+    Yrefu1 = solve( ref1, U1 );
+    ref2 = subs( ref2, U1, Yrefu1 );
+    Yrefu2 = solve( ref2, U2 );
+
+    % --- Transfer functions ---
+    Wrefu1 = simplify( Yrefu1 / Ud );
+    Wrefu2 = simplify( Yrefu2 / Ud );
+
+    Wrefcm = simplify( ( Wrefu1 + Wrefu2 ) / 2 );
+    Wrefd  = simplify( ( Wrefu1 - Wrefu2 ) / 2 );
+
+% --- Power supply disturbance ---
+    % --- System equations ---
+    ps1 = ( Ud - U1 ) / R002 + ( U3 - U1 ) / R561 == ( U1 - U0 ) / R001;
+    ps2 = ( Ud - U2 ) / R003 + ( U4 - U2 ) / R562 == ( U2 - U0 ) / R004;
+    ps3 = ( U3 - U4 ) * s * C560 == ( U4 - U2 ) / R562 + ( U4 - U0 ) * s  * C562;
+    ps4 = ( U4 - U3 ) * s * C560 == ( U3 - U1 ) / R561 + ( U3 - U0 ) * s  * C561;
+    
+    % --- Substitution ---
+    ps3 = subs( ps3, U2, solve( ps2, U2 ) );
+    ps4 = subs( ps4, U1, solve( ps1, U1 ) );
+    ps4 = subs( ps4, U3, solve( ps3, U3 ) );
+    Ypsu4 = solve( ps4, U4 );
+    ps3 = subs( ps3, U4, Ypsu4 );
+    Ypsu3 = solve( ps3, U3 );
+
+    % --- Transfer functions ---
+    Wpsu3 = simplify( Ypsu3 / Ud );
+    Wpsu4 = simplify( Ypsu4 / Ud );
+
+    Wpscm = simplify( ( Wpsu3 + Wpsu4 ) / 2 );
+    Wpsd  = simplify( ( Wpsu3 - Wpsu4 ) / 2 );
+
+% --- (Differential) Line disturbance ---
+    % --- System equations ---
+    dl1 = ( U2 - U1 ) * R003 * R004 / ( R003 + R004 ) + ( U4 - U1 ) * s * C562 + ( U3 - U1 ) * s * C561 == ( U1 - U0 ) * R001 * R002 / ( R001 + R002 );
+    dl2 = ( U4 - U2 ) / R562 == ( U2 - U1 ) * R003 * R004 / ( R003 + R004 );
+    dl3 = ( U3 - U4 ) * s * C560 + ( U2  - U4 ) / R562 == ( U4 - U1 ) * s  * C562;
+    dl4 = ( U4 - U3 ) * s * C560 + ( Ud - U3 ) / R561 == ( U3 - U1 ) * s  * C561;
+
+    % --- Substitution ---
+    dl3 = subs( dl3, U1, solve( dl4, U1 ) );
+    dl2 = subs( dl2, [ U2, U1 ], [ solve( dl3, U2 ), solve( dl4, U1 ) ] );
+    dl1 = subs( dl1, [ U2, U1 ], [ solve( dl3, U2 ), solve( dl4, U1 ) ] );
+    dl1 = subs( dl1, U3, solve( dl2, U3 ) );
+    Ydlu4 = simplify( solve( dl1, U4 ) );
+    dl2 = subs( dl2, U4, Ydlu4 );
+    Ydlu3 = simplify( solve( dl2, U3 ) );
+
+    % --- Transfer functions ---
+    Wdlu3 = simplify( Ydlu3 / Ud );
+    Wdlu4 = simplify( Ydlu4 / Ud );
+
+    Wdlcm = simplify( ( Wdlu3 + Wdlu4 ) / 2 );
+    Wdld  = simplify( ( Wdlu3 - Wdlu4 ) / 2 );
 end
-%{
-create row vector x, then reverse it
-%}
-x = linspace(0,1,101);
-y = x(end:-1:1);
 \end{lstlisting}
 
 
-\begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\scriptsize, caption={TfCreator.m}]
-%% Sample Matlab code
-!mv test.txt test2.txt
-A = [1, 2, 3;... foo
-     4, 5, 6];
-s = 'abcd';
-for k = 1:4
-  Disp(s(k)) % bar
+\begin{lstlisting}[style=Matlab, caption={TfCreator.m}]
+function sys = TfCreator( R, C, W )
+    s = sym('s');
+    syms R551 R552 C550 R561 R562 C560 C561 C562;
+    vR551 = R;
+    vR552 = R;
+    vC550 = C;
+    vR561 = R;
+    vR562 = R;
+    vC560 = C;
+    vC561 = C / 10;
+    vC562 = C / 10;
+
+    eq = simplify( subs( W, [ R561, R562, C560, C561, C562, R551, R552, C550 ], [ vR561, vR562, vC560, vC561, vC562, vR551, vR552, vC550 ] ) );
+
+    [ tf_num, tf_den ] = numden( eq );
+    num_coeffs = coeffs(tf_num, s, 'all');
+    den_coeffs = coeffs(tf_den, s, 'all');
+    sys = tf(double(num_coeffs), double(den_coeffs));
 end
-%{
-create row vector x, then reverse it
-%}
-x = linspace(0,1,101);
-y = x(end:-1:1);
 \end{lstlisting}
 
 
+\begin{lstlisting}[style=Matlab, caption={Abrazolas.m}]
+clear; clc;
+R = 2000;
+C = 1e-7;
+%% 1. Calculate transfer functions
+[Wrefd, Wrefcm, Wpsd, Wpscm, Wdld, Wdlcm] = WCreator();
+TfRefDm = TfCreator( R, C, Wrefd);
+TfPsDm  = TfCreator( R, C, Wpsd);
+TfPsCm  = TfCreator( R, C, Wpscm);
+TfLnDm  = TfCreator( R, C, Wdld);
+TfLnCm  = TfCreator( R, C, Wdlcm);
+
+%% 2. CMRR transfer function
+CMRR_tf = TfLnDm / TfPsCm;
+
+f = logspace(0.1, 6, 100);   % 1 Hz ... 100 kHz
+w = 2*pi*f;
+
+% 'eps' prevents division by zero
+mag_LnDm   = squeeze(abs(freqresp(TfLnDm, w)));
+mag_PsDm   = squeeze(abs(freqresp(TfPsDm, w)));
+cmrr_lin = mag_LnDm ./ max(mag_PsDm, eps);
+cmrr_dB  = 20 * log10(cmrr_lin);
+
+%% 3. Display CMRR value at given frequency (e.g. 1 kHz)
+f_check = 1000;
+w_check = 2*pi*f_check;
+cmrr_at_f = abs(evalfr(TfLnDm, 1j*w_check)) / max(abs(evalfr(TfPsDm, 1j*w_check)), eps);
+fprintf('CMRR @ %.1f Hz = %.2f dB (%.0f : 1)\n', ...
+    f_check, 20*log10(cmrr_at_f), cmrr_at_f);
+
+%% 4. Visualization
+% CMMR amplitude-diagram
+figure;
+semilogx(f, cmrr_dB, 'LineWidth', 1.8);
+grid on;
+xlabel('Frekvencia [Hz]');
+ylabel('CMRR [dB]');
+title('Frekvenciaf`\mstr{\"u}`gg`\mstr{\H{o}}` CMRR');
+
+
+% Bode-plot
+figure;
+h = bodeplot(TfRefDm,TfLnDm,TfPsDm);
+
+% Get options and turn it to hungarian
+opt = getoptions(h);
+opt.Title.String = 'Bode-diagram';
+opt.XLabel.String = 'Frekvencia';
+opt.YLabel.String = {'Er`\mstr{\H{o}}`s`\mstr{\'i}`t`\mstr{\'e}`s', 'F`\mstr{\'a}`zis'}; % Order: 1. amplitude, 2. phase
+
+% Select units of measurement
+opt.MagUnits = 'dB';
+opt.PhaseUnits = 'deg';
+opt.FreqUnits = 'Hz';
+opt.Grid
+
+% Apply settings
+setoptions(h, opt);
+grid on;
+grid minor;
+
+legend('$W_{ref,dm}$', '$W_{dm}$', '$W_{cm\to dm}$', 'Location', 'best', 'interpreter','latex');
+\end{lstlisting}
 
 %----------------------------------------------------------------------------
 \clearpage

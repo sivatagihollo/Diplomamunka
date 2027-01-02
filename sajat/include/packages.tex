@@ -26,6 +26,15 @@
 
 \usepackage{matlab-prettifier} % Nicer matlab code in listings
 
+\definecolor{matlabstr}{RGB}{160,32,240}
+\newcommand{\mstr}[1]{\textcolor{matlabstr}{#1}}
+
+\lstdefinestyle{Matlab}{       % Matlab code style
+    style=Matlab-editor,
+    basicstyle=\ttfamily\scriptsize,
+     escapechar=`
+}
+
 \usepackage[numbers]{natbib} % Bibliography
 
 
